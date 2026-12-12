@@ -1,0 +1,18 @@
+{
+  "name": "algoritmz",
+  "version": "0.0.1",
+  "description": "Learn algorithms by watching them run: the 26 lessons of the algoritmz desktop app (sorting, searching, data structures, graphs, dynamic programming, recursion) with identical results.",
+  "type": "module",
+  "main": "js/index.js",
+  "exports": "./js/index.js",
+  "bin": { "algoritmz": "js/cli.js" },
+  "files": ["js/index.js", "js/cli.js", "README.md", "LICENSE"],
+  "scripts": { "test": "node --test js/test.js" },
+  "engines": { "node": ">=18" },
+  "keywords": ["algorithms", "data structures", "sorting", "graphs", "dynamic programming", "education"],
+  "author": "Bayram Kotan",
+  "license": "MIT",
+  "homepage": "https://github.com/bayramkotan/algoritmz",
+  "repository": { "type": "git", "url": "git+https://github.com/bayramkotan/algoritmz.git" },
+  "bugs": { "url": "https://github.com/bayramkotan/algoritmz/issues" }
+}

@@ -1,0 +1,3138 @@
+{
+ "rng": {
+  "seed": 2024,
+  "values": [
+   3486492848,
+   3052955074,
+   2793987405,
+   2943453892,
+   2228833736,
+   2858743618,
+   1547667217,
+   681987076
+  ]
+ },
+ "array": [
+  62,
+  30,
+  24,
+  30,
+  55,
+  78,
+  89,
+  87,
+  43,
+  78
+ ],
+ "topics": {
+  "bubble": [
+   {
+    "params": {},
+    "result": {
+     "final": [
+      24,
+      30,
+      30,
+      43,
+      55,
+      62,
+      78,
+      78,
+      87,
+      89
+     ],
+     "cmp": 39,
+     "swp": 13
+    }
+   },
+   {
+    "params": {
+     "order": "reversed",
+     "size": 12
+    },
+    "result": {
+     "final": [
+      24,
+      30,
+      30,
+      43,
+      55,
+      62,
+      78,
+      78,
+      83,
+      83,
+      87,
+      89
+     ],
+     "cmp": 66,
+     "swp": 63
+    }
+   },
+   {
+    "params": {
+     "order": "sorted",
+     "size": 8
+    },
+    "result": {
+     "final": [
+      24,
+      30,
+      30,
+      55,
+      62,
+      78,
+      87,
+      89
+     ],
+     "cmp": 7,
+     "swp": 0
+    }
+   },
+   {
+    "params": {
+     "order": "nearly",
+     "size": 15,
+     "seed": 3
+    },
+    "result": {
+     "final": [
+      15,
+      21,
+      25,
+      25,
+      31,
+      48,
+      53,
+      56,
+      73,
+      82,
+      87,
+      91,
+      92,
+      97,
+      98
+     ],
+     "cmp": 105,
+     "swp": 37
+    }
+   },
+   {
+    "params": {
+     "order": "few",
+     "size": 14,
+     "seed": 21
+    },
+    "result": {
+     "final": [
+      15,
+      15,
+      15,
+      30,
+      30,
+      30,
+      30,
+      45,
+      45,
+      45,
+      60,
+      75,
+      75,
+      75
+     ],
+     "cmp": 70,
+     "swp": 29
+    }
+   },
+   {
+    "params": {
+     "array": "38, 27, 43, 3, 9, 82, 10"
+    },
+    "result": {
+     "final": [
+      3,
+      9,
+      10,
+      27,
+      38,
+      43,
+      82
+     ],
+     "cmp": 20,
+     "swp": 11
+    }
+   },
+   {
+    "params": {
+     "size": 20,
+     "seed": 99
+    },
+    "result": {
+     "final": [
+      14,
+      22,
+      22,
+      25,
+      26,
+      35,
+      39,
+      40,
+      42,
+      45,
+      47,
+      52,
+      54,
+      61,
+      74,
+      76,
+      78,
+      78,
+      85,
+      94
+     ],
+     "cmp": 184,
+     "swp": 110
+    }
+   },
+   {
+    "params": {
+     "array": "170, 45, 75, 90, 802, 24, 2, 66"
+    },
+    "result": {
+     "final": [
+      2,
+      24,
+      45,
+      66,
+      75,
+      90,
+      170,
+      802
+     ],
+     "cmp": 28,
+     "swp": 18
+    }
+   }
+  ],
+  "selection": [
+   {
+    "params": {},
+    "result": {
+     "final": [
+      24,
+      30,
+      30,
+      43,
+      55,
+      62,
+      78,
+      78,
+      87,
+      89
+     ],
+     "cmp": 45,
+     "swp": 7
+    }
+   },
+   {
+    "params": {
+     "order": "reversed",
+     "size": 12
+    },
+    "result": {
+     "final": [
+      24,
+      30,
+      30,
+      43,
+      55,
+      62,
+      78,
+      78,
+      83,
+      83,
+      87,
+      89
+     ],
+     "cmp": 66,
+     "swp": 7
+    }
+   },
+   {
+    "params": {
+     "order": "sorted",
+     "size": 8
+    },
+    "result": {
+     "final": [
+      24,
+      30,
+      30,
+      55,
+      62,
+      78,
+      87,
+      89
+     ],
+     "cmp": 28,
+     "swp": 0
+    }
+   },
+   {
+    "params": {
+     "order": "nearly",
+     "size": 15,
+     "seed": 3
+    },
+    "result": {
+     "final": [
+      15,
+      21,
+      25,
+      25,
+      31,
+      48,
+      53,
+      56,
+      73,
+      82,
+      87,
+      91,
+      92,
+      97,
+      98
+     ],
+     "cmp": 105,
+     "swp": 3
+    }
+   },
+   {
+    "params": {
+     "order": "few",
+     "size": 14,
+     "seed": 21
+    },
+    "result": {
+     "final": [
+      15,
+      15,
+      15,
+      30,
+      30,
+      30,
+      30,
+      45,
+      45,
+      45,
+      60,
+      75,
+      75,
+      75
+     ],
+     "cmp": 91,
+     "swp": 9
+    }
+   },
+   {
+    "params": {
+     "array": "38, 27, 43, 3, 9, 82, 10"
+    },
+    "result": {
+     "final": [
+      3,
+      9,
+      10,
+      27,
+      38,
+      43,
+      82
+     ],
+     "cmp": 21,
+     "swp": 5
+    }
+   },
+   {
+    "params": {
+     "size": 20,
+     "seed": 99
+    },
+    "result": {
+     "final": [
+      14,
+      22,
+      22,
+      25,
+      26,
+      35,
+      39,
+      40,
+      42,
+      45,
+      47,
+      52,
+      54,
+      61,
+      74,
+      76,
+      78,
+      78,
+      85,
+      94
+     ],
+     "cmp": 190,
+     "swp": 15
+    }
+   },
+   {
+    "params": {
+     "array": "170, 45, 75, 90, 802, 24, 2, 66"
+    },
+    "result": {
+     "final": [
+      2,
+      24,
+      45,
+      66,
+      75,
+      90,
+      170,
+      802
+     ],
+     "cmp": 28,
+     "swp": 6
+    }
+   }
+  ],
+  "insertion": [
+   {
+    "params": {},
+    "result": {
+     "final": [
+      24,
+      30,
+      30,
+      43,
+      55,
+      62,
+      78,
+      78,
+      87,
+      89
+     ],
+     "cmp": 20,
+     "swp": 22
+    }
+   },
+   {
+    "params": {
+     "order": "reversed",
+     "size": 12
+    },
+    "result": {
+     "final": [
+      24,
+      30,
+      30,
+      43,
+      55,
+      62,
+      78,
+      78,
+      83,
+      83,
+      87,
+      89
+     ],
+     "cmp": 66,
+     "swp": 74
+    }
+   },
+   {
+    "params": {
+     "order": "sorted",
+     "size": 8
+    },
+    "result": {
+     "final": [
+      24,
+      30,
+      30,
+      55,
+      62,
+      78,
+      87,
+      89
+     ],
+     "cmp": 7,
+     "swp": 7
+    }
+   },
+   {
+    "params": {
+     "order": "nearly",
+     "size": 15,
+     "seed": 3
+    },
+    "result": {
+     "final": [
+      15,
+      21,
+      25,
+      25,
+      31,
+      48,
+      53,
+      56,
+      73,
+      82,
+      87,
+      91,
+      92,
+      97,
+      98
+     ],
+     "cmp": 49,
+     "swp": 51
+    }
+   },
+   {
+    "params": {
+     "order": "few",
+     "size": 14,
+     "seed": 21
+    },
+    "result": {
+     "final": [
+      15,
+      15,
+      15,
+      30,
+      30,
+      30,
+      30,
+      45,
+      45,
+      45,
+      60,
+      75,
+      75,
+      75
+     ],
+     "cmp": 40,
+     "swp": 42
+    }
+   },
+   {
+    "params": {
+     "array": "38, 27, 43, 3, 9, 82, 10"
+    },
+    "result": {
+     "final": [
+      3,
+      9,
+      10,
+      27,
+      38,
+      43,
+      82
+     ],
+     "cmp": 15,
+     "swp": 17
+    }
+   },
+   {
+    "params": {
+     "size": 20,
+     "seed": 99
+    },
+    "result": {
+     "final": [
+      14,
+      22,
+      22,
+      25,
+      26,
+      35,
+      39,
+      40,
+      42,
+      45,
+      47,
+      52,
+      54,
+      61,
+      74,
+      76,
+      78,
+      78,
+      85,
+      94
+     ],
+     "cmp": 127,
+     "swp": 129
+    }
+   },
+   {
+    "params": {
+     "array": "170, 45, 75, 90, 802, 24, 2, 66"
+    },
+    "result": {
+     "final": [
+      2,
+      24,
+      45,
+      66,
+      75,
+      90,
+      170,
+      802
+     ],
+     "cmp": 22,
+     "swp": 25
+    }
+   }
+  ],
+  "merge": [
+   {
+    "params": {},
+    "result": {
+     "final": [
+      24,
+      30,
+      30,
+      43,
+      55,
+      62,
+      78,
+      78,
+      87,
+      89
+     ],
+     "cmp": 21,
+     "swp": 34
+    }
+   },
+   {
+    "params": {
+     "order": "reversed",
+     "size": 12
+    },
+    "result": {
+     "final": [
+      24,
+      30,
+      30,
+      43,
+      55,
+      62,
+      78,
+      78,
+      83,
+      83,
+      87,
+      89
+     ],
+     "cmp": 25,
+     "swp": 44
+    }
+   },
+   {
+    "params": {
+     "order": "sorted",
+     "size": 8
+    },
+    "result": {
+     "final": [
+      24,
+      30,
+      30,
+      55,
+      62,
+      78,
+      87,
+      89
+     ],
+     "cmp": 12,
+     "swp": 24
+    }
+   },
+   {
+    "params": {
+     "order": "nearly",
+     "size": 15,
+     "seed": 3
+    },
+    "result": {
+     "final": [
+      15,
+      21,
+      25,
+      25,
+      31,
+      48,
+      53,
+      56,
+      73,
+      82,
+      87,
+      91,
+      92,
+      97,
+      98
+     ],
+     "cmp": 40,
+     "swp": 59
+    }
+   },
+   {
+    "params": {
+     "order": "few",
+     "size": 14,
+     "seed": 21
+    },
+    "result": {
+     "final": [
+      15,
+      15,
+      15,
+      30,
+      30,
+      30,
+      30,
+      45,
+      45,
+      45,
+      60,
+      75,
+      75,
+      75
+     ],
+     "cmp": 38,
+     "swp": 54
+    }
+   },
+   {
+    "params": {
+     "array": "38, 27, 43, 3, 9, 82, 10"
+    },
+    "result": {
+     "final": [
+      3,
+      9,
+      10,
+      27,
+      38,
+      43,
+      82
+     ],
+     "cmp": 13,
+     "swp": 20
+    }
+   },
+   {
+    "params": {
+     "size": 20,
+     "seed": 99
+    },
+    "result": {
+     "final": [
+      14,
+      22,
+      22,
+      25,
+      26,
+      35,
+      39,
+      40,
+      42,
+      45,
+      47,
+      52,
+      54,
+      61,
+      74,
+      76,
+      78,
+      78,
+      85,
+      94
+     ],
+     "cmp": 58,
+     "swp": 88
+    }
+   },
+   {
+    "params": {
+     "array": "170, 45, 75, 90, 802, 24, 2, 66"
+    },
+    "result": {
+     "final": [
+      2,
+      24,
+      45,
+      66,
+      75,
+      90,
+      170,
+      802
+     ],
+     "cmp": 17,
+     "swp": 24
+    }
+   }
+  ],
+  "quick": [
+   {
+    "params": {},
+    "result": {
+     "final": [
+      24,
+      30,
+      30,
+      43,
+      55,
+      62,
+      78,
+      78,
+      87,
+      89
+     ],
+     "cmp": 21,
+     "swp": 9
+    }
+   },
+   {
+    "params": {
+     "order": "reversed",
+     "size": 12
+    },
+    "result": {
+     "final": [
+      24,
+      30,
+      30,
+      43,
+      55,
+      62,
+      78,
+      78,
+      83,
+      83,
+      87,
+      89
+     ],
+     "cmp": 52,
+     "swp": 7
+    }
+   },
+   {
+    "params": {
+     "order": "sorted",
+     "size": 8
+    },
+    "result": {
+     "final": [
+      24,
+      30,
+      30,
+      55,
+      62,
+      78,
+      87,
+      89
+     ],
+     "cmp": 28,
+     "swp": 0
+    }
+   },
+   {
+    "params": {
+     "order": "nearly",
+     "size": 15,
+     "seed": 3
+    },
+    "result": {
+     "final": [
+      15,
+      21,
+      25,
+      25,
+      31,
+      48,
+      53,
+      56,
+      73,
+      82,
+      87,
+      91,
+      92,
+      97,
+      98
+     ],
+     "cmp": 95,
+     "swp": 3
+    }
+   },
+   {
+    "params": {
+     "order": "few",
+     "size": 14,
+     "seed": 21
+    },
+    "result": {
+     "final": [
+      15,
+      15,
+      15,
+      30,
+      30,
+      30,
+      30,
+      45,
+      45,
+      45,
+      60,
+      75,
+      75,
+      75
+     ],
+     "cmp": 55,
+     "swp": 11
+    }
+   },
+   {
+    "params": {
+     "array": "38, 27, 43, 3, 9, 82, 10"
+    },
+    "result": {
+     "final": [
+      3,
+      9,
+      10,
+      27,
+      38,
+      43,
+      82
+     ],
+     "cmp": 11,
+     "swp": 5
+    }
+   },
+   {
+    "params": {
+     "size": 20,
+     "seed": 99
+    },
+    "result": {
+     "final": [
+      14,
+      22,
+      22,
+      25,
+      26,
+      35,
+      39,
+      40,
+      42,
+      45,
+      47,
+      52,
+      54,
+      61,
+      74,
+      76,
+      78,
+      78,
+      85,
+      94
+     ],
+     "cmp": 82,
+     "swp": 28
+    }
+   },
+   {
+    "params": {
+     "array": "170, 45, 75, 90, 802, 24, 2, 66"
+    },
+    "result": {
+     "final": [
+      2,
+      24,
+      45,
+      66,
+      75,
+      90,
+      170,
+      802
+     ],
+     "cmp": 14,
+     "swp": 8
+    }
+   },
+   {
+    "params": {
+     "pivot": "middle"
+    },
+    "result": {
+     "final": [
+      24,
+      30,
+      30,
+      43,
+      55,
+      62,
+      78,
+      78,
+      87,
+      89
+     ],
+     "cmp": 21,
+     "swp": 17
+    }
+   },
+   {
+    "params": {
+     "pivot": "middle",
+     "order": "sorted",
+     "size": 16
+    },
+    "result": {
+     "final": [
+      15,
+      20,
+      24,
+      30,
+      30,
+      43,
+      55,
+      55,
+      62,
+      74,
+      78,
+      78,
+      83,
+      83,
+      87,
+      89
+     ],
+     "cmp": 39,
+     "swp": 19
+    }
+   }
+  ],
+  "heap": [
+   {
+    "params": {},
+    "result": {
+     "final": [
+      24,
+      30,
+      30,
+      43,
+      55,
+      62,
+      78,
+      78,
+      87,
+      89
+     ],
+     "cmp": 38,
+     "swp": 28
+    }
+   },
+   {
+    "params": {
+     "order": "reversed",
+     "size": 12
+    },
+    "result": {
+     "final": [
+      24,
+      30,
+      30,
+      43,
+      55,
+      62,
+      78,
+      78,
+      83,
+      83,
+      87,
+      89
+     ],
+     "cmp": 48,
+     "swp": 28
+    }
+   },
+   {
+    "params": {
+     "order": "sorted",
+     "size": 8
+    },
+    "result": {
+     "final": [
+      24,
+      30,
+      30,
+      55,
+      62,
+      78,
+      87,
+      89
+     ],
+     "cmp": 27,
+     "swp": 21
+    }
+   },
+   {
+    "params": {
+     "order": "nearly",
+     "size": 15,
+     "seed": 3
+    },
+    "result": {
+     "final": [
+      15,
+      21,
+      25,
+      25,
+      31,
+      48,
+      53,
+      56,
+      73,
+      82,
+      87,
+      91,
+      92,
+      97,
+      98
+     ],
+     "cmp": 70,
+     "swp": 45
+    }
+   },
+   {
+    "params": {
+     "order": "few",
+     "size": 14,
+     "seed": 21
+    },
+    "result": {
+     "final": [
+      15,
+      15,
+      15,
+      30,
+      30,
+      30,
+      30,
+      45,
+      45,
+      45,
+      60,
+      75,
+      75,
+      75
+     ],
+     "cmp": 62,
+     "swp": 40
+    }
+   },
+   {
+    "params": {
+     "array": "38, 27, 43, 3, 9, 82, 10"
+    },
+    "result": {
+     "final": [
+      3,
+      9,
+      10,
+      27,
+      38,
+      43,
+      82
+     ],
+     "cmp": 19,
+     "swp": 15
+    }
+   },
+   {
+    "params": {
+     "size": 20,
+     "seed": 99
+    },
+    "result": {
+     "final": [
+      14,
+      22,
+      22,
+      25,
+      26,
+      35,
+      39,
+      40,
+      42,
+      45,
+      47,
+      52,
+      54,
+      61,
+      74,
+      76,
+      78,
+      78,
+      85,
+      94
+     ],
+     "cmp": 113,
+     "swp": 68
+    }
+   },
+   {
+    "params": {
+     "array": "170, 45, 75, 90, 802, 24, 2, 66"
+    },
+    "result": {
+     "final": [
+      2,
+      24,
+      45,
+      66,
+      75,
+      90,
+      170,
+      802
+     ],
+     "cmp": 25,
+     "swp": 16
+    }
+   }
+  ],
+  "radix": [
+   {
+    "params": {},
+    "result": {
+     "final": [
+      24,
+      30,
+      30,
+      43,
+      55,
+      62,
+      78,
+      78,
+      87,
+      89
+     ],
+     "cmp": 0,
+     "swp": 40
+    }
+   },
+   {
+    "params": {
+     "order": "reversed",
+     "size": 12
+    },
+    "result": {
+     "final": [
+      24,
+      30,
+      30,
+      43,
+      55,
+      62,
+      78,
+      78,
+      83,
+      83,
+      87,
+      89
+     ],
+     "cmp": 0,
+     "swp": 48
+    }
+   },
+   {
+    "params": {
+     "order": "sorted",
+     "size": 8
+    },
+    "result": {
+     "final": [
+      24,
+      30,
+      30,
+      55,
+      62,
+      78,
+      87,
+      89
+     ],
+     "cmp": 0,
+     "swp": 32
+    }
+   },
+   {
+    "params": {
+     "order": "nearly",
+     "size": 15,
+     "seed": 3
+    },
+    "result": {
+     "final": [
+      15,
+      21,
+      25,
+      25,
+      31,
+      48,
+      53,
+      56,
+      73,
+      82,
+      87,
+      91,
+      92,
+      97,
+      98
+     ],
+     "cmp": 0,
+     "swp": 60
+    }
+   },
+   {
+    "params": {
+     "order": "few",
+     "size": 14,
+     "seed": 21
+    },
+    "result": {
+     "final": [
+      15,
+      15,
+      15,
+      30,
+      30,
+      30,
+      30,
+      45,
+      45,
+      45,
+      60,
+      75,
+      75,
+      75
+     ],
+     "cmp": 0,
+     "swp": 56
+    }
+   },
+   {
+    "params": {
+     "array": "38, 27, 43, 3, 9, 82, 10"
+    },
+    "result": {
+     "final": [
+      3,
+      9,
+      10,
+      27,
+      38,
+      43,
+      82
+     ],
+     "cmp": 0,
+     "swp": 28
+    }
+   },
+   {
+    "params": {
+     "size": 20,
+     "seed": 99
+    },
+    "result": {
+     "final": [
+      14,
+      22,
+      22,
+      25,
+      26,
+      35,
+      39,
+      40,
+      42,
+      45,
+      47,
+      52,
+      54,
+      61,
+      74,
+      76,
+      78,
+      78,
+      85,
+      94
+     ],
+     "cmp": 0,
+     "swp": 80
+    }
+   },
+   {
+    "params": {
+     "array": "170, 45, 75, 90, 802, 24, 2, 66"
+    },
+    "result": {
+     "final": [
+      2,
+      24,
+      45,
+      66,
+      75,
+      90,
+      170,
+      802
+     ],
+     "cmp": 0,
+     "swp": 48
+    }
+   }
+  ],
+  "linear": [
+   {
+    "params": {},
+    "result": {
+     "index": 4,
+     "cmp": 5,
+     "target": 55
+    }
+   },
+   {
+    "params": {
+     "target": 500
+    },
+    "result": {
+     "index": -1,
+     "cmp": 10,
+     "target": 500
+    }
+   },
+   {
+    "params": {
+     "seed": 12,
+     "size": 18
+    },
+    "result": {
+     "index": 10,
+     "cmp": 11,
+     "target": 67
+    }
+   },
+   {
+    "params": {
+     "array": "4, 8, 15, 16, 23, 42",
+     "target": 23
+    },
+    "result": {
+     "index": 4,
+     "cmp": 5,
+     "target": 23
+    }
+   }
+  ],
+  "binary": [
+   {
+    "params": {},
+    "result": {
+     "index": 2,
+     "cmp": 2,
+     "target": 30,
+     "array": [
+      24,
+      30,
+      30,
+      43,
+      55,
+      62,
+      78,
+      78,
+      83,
+      83,
+      87,
+      89
+     ]
+    }
+   },
+   {
+    "params": {
+     "target": 1
+    },
+    "result": {
+     "index": -1,
+     "cmp": 3,
+     "target": 1,
+     "array": [
+      24,
+      30,
+      30,
+      43,
+      55,
+      62,
+      78,
+      78,
+      83,
+      83,
+      87,
+      89
+     ]
+    }
+   },
+   {
+    "params": {
+     "seed": 12,
+     "size": 20
+    },
+    "result": {
+     "index": 12,
+     "cmp": 4,
+     "target": 53,
+     "array": [
+      14,
+      15,
+      26,
+      29,
+      30,
+      30,
+      35,
+      36,
+      38,
+      42,
+      50,
+      52,
+      53,
+      57,
+      67,
+      68,
+      73,
+      75,
+      78,
+      79
+     ]
+    }
+   },
+   {
+    "params": {
+     "array": "4, 8, 15, 16, 23, 42",
+     "target": 42
+    },
+    "result": {
+     "index": 5,
+     "cmp": 3,
+     "target": 42,
+     "array": [
+      4,
+      8,
+      15,
+      16,
+      23,
+      42
+     ]
+    }
+   },
+   {
+    "params": {
+     "target": 999
+    },
+    "result": {
+     "index": -1,
+     "cmp": 4,
+     "target": 999,
+     "array": [
+      24,
+      30,
+      30,
+      43,
+      55,
+      62,
+      78,
+      78,
+      83,
+      83,
+      87,
+      89
+     ]
+    }
+   }
+  ],
+  "stackqueue": [
+   {
+    "params": {},
+    "result": {
+     "items": [],
+     "out": [
+      3,
+      1,
+      7,
+      8,
+      5
+     ]
+    }
+   },
+   {
+    "params": {
+     "mode": "queue"
+    },
+    "result": {
+     "items": [],
+     "out": [
+      5,
+      8,
+      3,
+      7,
+      1
+     ]
+    }
+   },
+   {
+    "params": {
+     "ops": "push 1, push 2, push 3, pop, pop, pop",
+     "mode": "queue"
+    },
+    "result": {
+     "items": [],
+     "out": [
+      1,
+      2,
+      3
+     ]
+    }
+   }
+  ],
+  "linkedlist": [
+   {
+    "params": {},
+    "result": {
+     "values": [
+      9,
+      5,
+      4,
+      2
+     ]
+    }
+   },
+   {
+    "params": {
+     "ops": "append 1, append 2, append 3, reverse"
+    },
+    "result": {
+     "values": [
+      3,
+      2,
+      1
+     ]
+    }
+   },
+   {
+    "params": {
+     "ops": "prepend 3, prepend 2, prepend 1, delete 2, find 3, insert 9 7"
+    },
+    "result": {
+     "values": [
+      1,
+      3,
+      7
+     ]
+    }
+   }
+  ],
+  "bst": [
+   {
+    "params": {},
+    "result": {
+     "inorder": [
+      42,
+      46,
+      55,
+      61,
+      72,
+      75,
+      81,
+      94
+     ],
+     "height": 5,
+     "root": 94
+    }
+   },
+   {
+    "params": {
+     "seed": 17,
+     "size": 12
+    },
+    "result": {
+     "inorder": [
+      12,
+      13,
+      24,
+      46,
+      50,
+      66,
+      80,
+      83,
+      85,
+      88,
+      98
+     ],
+     "height": 5,
+     "root": 88
+    }
+   },
+   {
+    "params": {
+     "array": "10, 20, 30, 40, 50"
+    },
+    "result": {
+     "inorder": [
+      20,
+      30,
+      40,
+      50
+     ],
+     "height": 4,
+     "root": 20
+    }
+   },
+   {
+    "params": {
+     "find": 46,
+     "remove": 94
+    },
+    "result": {
+     "inorder": [
+      42,
+      46,
+      47,
+      55,
+      61,
+      72,
+      75,
+      81
+     ],
+     "height": 5,
+     "root": 47
+    }
+   },
+   {
+    "params": {
+     "array": "50, 30, 70, 20, 40, 60, 80",
+     "remove": 50
+    },
+    "result": {
+     "inorder": [
+      20,
+      30,
+      40,
+      60,
+      70,
+      80
+     ],
+     "height": 3,
+     "root": 60
+    }
+   }
+  ],
+  "hashtable": [
+   {
+    "params": {},
+    "result": {
+     "table": [
+      [
+       35
+      ],
+      [
+       22
+      ],
+      [
+       93,
+       72,
+       23
+      ],
+      [
+       52
+      ],
+      [
+       46
+      ],
+      [
+       26
+      ],
+      []
+     ],
+     "collisions": 2,
+     "probes": 0
+    }
+   },
+   {
+    "params": {
+     "method": "probe"
+    },
+    "result": {
+     "table": [
+      35,
+      22,
+      93,
+      72,
+      46,
+      26,
+      23
+     ],
+     "collisions": 5,
+     "probes": 5
+    }
+   },
+   {
+    "params": {
+     "buckets": 5,
+     "size": 10
+    },
+    "result": {
+     "table": [
+      [
+       35
+      ],
+      [
+       46,
+       26
+      ],
+      [
+       72,
+       22,
+       52
+      ],
+      [
+       93,
+       23,
+       88
+      ],
+      [
+       99
+      ]
+     ],
+     "collisions": 5,
+     "probes": 0
+    }
+   },
+   {
+    "params": {
+     "method": "probe",
+     "buckets": 11,
+     "seed": 4
+    },
+    "result": {
+     "table": [
+      20,
+      45,
+      35,
+      null,
+      null,
+      null,
+      50,
+      72,
+      30,
+      64,
+      19
+     ],
+     "collisions": 5,
+     "probes": 5
+    }
+   }
+  ],
+  "bfs": [
+   {
+    "params": {
+     "graph": "tree",
+     "start": "A"
+    },
+    "result": {
+     "order": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E",
+      "F",
+      "G",
+      "H",
+      "I"
+     ],
+     "dist": {
+      "A": 0,
+      "B": 1,
+      "C": 1,
+      "D": 2,
+      "E": 2,
+      "F": 2,
+      "G": 2,
+      "H": 3,
+      "I": 3
+     }
+    }
+   },
+   {
+    "params": {
+     "graph": "tree",
+     "start": "D"
+    },
+    "result": {
+     "order": [
+      "D",
+      "B",
+      "A",
+      "E",
+      "C",
+      "H",
+      "I",
+      "F",
+      "G"
+     ],
+     "dist": {
+      "D": 0,
+      "B": 1,
+      "A": 2,
+      "E": 2,
+      "C": 3,
+      "H": 3,
+      "I": 3,
+      "F": 4,
+      "G": 4
+     }
+    }
+   },
+   {
+    "params": {
+     "graph": "city",
+     "start": "A"
+    },
+    "result": {
+     "order": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E",
+      "H",
+      "F",
+      "G"
+     ],
+     "dist": {
+      "A": 0,
+      "B": 1,
+      "C": 1,
+      "D": 2,
+      "E": 2,
+      "H": 2,
+      "F": 3,
+      "G": 3
+     }
+    }
+   },
+   {
+    "params": {
+     "graph": "city",
+     "start": "D"
+    },
+    "result": {
+     "order": [
+      "D",
+      "B",
+      "C",
+      "E",
+      "F",
+      "H",
+      "A",
+      "G"
+     ],
+     "dist": {
+      "D": 0,
+      "B": 1,
+      "C": 1,
+      "E": 1,
+      "F": 1,
+      "H": 1,
+      "A": 2,
+      "G": 2
+     }
+    }
+   },
+   {
+    "params": {
+     "graph": "web",
+     "start": "A"
+    },
+    "result": {
+     "order": [
+      "A",
+      "B",
+      "E",
+      "F",
+      "C",
+      "H",
+      "G",
+      "I",
+      "D",
+      "J"
+     ],
+     "dist": {
+      "A": 0,
+      "B": 1,
+      "E": 1,
+      "F": 1,
+      "C": 2,
+      "H": 2,
+      "G": 2,
+      "I": 2,
+      "D": 3,
+      "J": 3
+     }
+    }
+   },
+   {
+    "params": {
+     "graph": "web",
+     "start": "D"
+    },
+    "result": {
+     "order": [
+      "D",
+      "C",
+      "G",
+      "J",
+      "B",
+      "F",
+      "I",
+      "A",
+      "E",
+      "H"
+     ],
+     "dist": {
+      "D": 0,
+      "C": 1,
+      "G": 1,
+      "J": 1,
+      "B": 2,
+      "F": 2,
+      "I": 2,
+      "A": 3,
+      "E": 3,
+      "H": 3
+     }
+    }
+   }
+  ],
+  "dfs": [
+   {
+    "params": {
+     "graph": "tree",
+     "start": "A"
+    },
+    "result": {
+     "order": [
+      "A",
+      "B",
+      "D",
+      "E",
+      "H",
+      "I",
+      "F",
+      "C",
+      "G"
+     ],
+     "finish": [
+      "D",
+      "H",
+      "G",
+      "C",
+      "F",
+      "I",
+      "E",
+      "B",
+      "A"
+     ]
+    }
+   },
+   {
+    "params": {
+     "graph": "tree",
+     "start": "D"
+    },
+    "result": {
+     "order": [
+      "D",
+      "B",
+      "A",
+      "C",
+      "F",
+      "I",
+      "E",
+      "H",
+      "G"
+     ],
+     "finish": [
+      "H",
+      "E",
+      "I",
+      "F",
+      "G",
+      "C",
+      "A",
+      "B",
+      "D"
+     ]
+    }
+   },
+   {
+    "params": {
+     "graph": "city",
+     "start": "A"
+    },
+    "result": {
+     "order": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E",
+      "G",
+      "F",
+      "H"
+     ],
+     "finish": [
+      "H",
+      "F",
+      "G",
+      "E",
+      "D",
+      "C",
+      "B",
+      "A"
+     ]
+    }
+   },
+   {
+    "params": {
+     "graph": "city",
+     "start": "D"
+    },
+    "result": {
+     "order": [
+      "D",
+      "B",
+      "A",
+      "C",
+      "H",
+      "F",
+      "G",
+      "E"
+     ],
+     "finish": [
+      "E",
+      "G",
+      "F",
+      "H",
+      "C",
+      "A",
+      "B",
+      "D"
+     ]
+    }
+   },
+   {
+    "params": {
+     "graph": "web",
+     "start": "A"
+    },
+    "result": {
+     "order": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "G",
+      "F",
+      "E",
+      "H",
+      "I",
+      "J"
+     ],
+     "finish": [
+      "J",
+      "I",
+      "H",
+      "E",
+      "F",
+      "G",
+      "D",
+      "C",
+      "B",
+      "A"
+     ]
+    }
+   },
+   {
+    "params": {
+     "graph": "web",
+     "start": "D"
+    },
+    "result": {
+     "order": [
+      "D",
+      "C",
+      "B",
+      "A",
+      "E",
+      "F",
+      "G",
+      "J",
+      "I",
+      "H"
+     ],
+     "finish": [
+      "H",
+      "I",
+      "J",
+      "G",
+      "F",
+      "E",
+      "A",
+      "B",
+      "C",
+      "D"
+     ]
+    }
+   }
+  ],
+  "dijkstra": [
+   {
+    "params": {
+     "graph": "city",
+     "start": "A",
+     "target": "G"
+    },
+    "result": {
+     "dist": {
+      "A": 0,
+      "B": 3,
+      "C": 2,
+      "D": 8,
+      "E": 11,
+      "F": 13,
+      "G": 14,
+      "H": 10
+     },
+     "path": [
+      "A",
+      "C",
+      "B",
+      "D",
+      "H",
+      "F",
+      "G"
+     ]
+    }
+   },
+   {
+    "params": {
+     "graph": "city",
+     "start": "E",
+     "target": "C"
+    },
+    "result": {
+     "dist": {
+      "A": 11,
+      "B": 8,
+      "C": 9,
+      "D": 3,
+      "E": 0,
+      "F": 5,
+      "G": 4,
+      "H": 5
+     },
+     "path": [
+      "E",
+      "D",
+      "B",
+      "C"
+     ]
+    }
+   },
+   {
+    "params": {
+     "graph": "tree",
+     "start": "A",
+     "target": "G"
+    },
+    "result": {
+     "dist": {
+      "A": 0,
+      "B": 3,
+      "C": 2,
+      "D": 7,
+      "E": 4,
+      "F": 7,
+      "G": 4,
+      "H": 6,
+      "I": 8
+     },
+     "path": [
+      "A",
+      "C",
+      "G"
+     ]
+    }
+   },
+   {
+    "params": {
+     "graph": "tree",
+     "start": "E",
+     "target": "C"
+    },
+    "result": {
+     "dist": {
+      "A": 4,
+      "B": 1,
+      "C": 6,
+      "D": 5,
+      "E": 0,
+      "F": 7,
+      "G": 8,
+      "H": 2,
+      "I": 6
+     },
+     "path": [
+      "E",
+      "B",
+      "A",
+      "C"
+     ]
+    }
+   },
+   {
+    "params": {
+     "graph": "web",
+     "start": "A",
+     "target": "G"
+    },
+    "result": {
+     "dist": {
+      "A": 0,
+      "B": 7,
+      "C": 9,
+      "D": 13,
+      "E": 3,
+      "F": 7,
+      "G": 9,
+      "H": 9,
+      "I": 11,
+      "J": 12
+     },
+     "path": [
+      "A",
+      "E",
+      "F",
+      "G"
+     ]
+    }
+   },
+   {
+    "params": {
+     "graph": "web",
+     "start": "E",
+     "target": "C"
+    },
+    "result": {
+     "dist": {
+      "A": 3,
+      "B": 9,
+      "C": 7,
+      "D": 11,
+      "E": 0,
+      "F": 4,
+      "G": 6,
+      "H": 6,
+      "I": 8,
+      "J": 9
+     },
+     "path": [
+      "E",
+      "F",
+      "C"
+     ]
+    }
+   }
+  ],
+  "astar": [
+   {
+    "params": {
+     "maze": "wall",
+     "heuristic": "manhattan"
+    },
+    "result": {
+     "length": 23,
+     "expanded": 78
+    }
+   },
+   {
+    "params": {
+     "maze": "wall",
+     "heuristic": "zero"
+    },
+    "result": {
+     "length": 23,
+     "expanded": 96
+    }
+   },
+   {
+    "params": {
+     "maze": "maze",
+     "heuristic": "manhattan"
+    },
+    "result": {
+     "length": 25,
+     "expanded": 71
+    }
+   },
+   {
+    "params": {
+     "maze": "maze",
+     "heuristic": "zero"
+    },
+    "result": {
+     "length": 25,
+     "expanded": 83
+    }
+   },
+   {
+    "params": {
+     "maze": "rooms",
+     "heuristic": "manhattan"
+    },
+    "result": {
+     "length": 15,
+     "expanded": 23
+    }
+   },
+   {
+    "params": {
+     "maze": "rooms",
+     "heuristic": "zero"
+    },
+    "result": {
+     "length": 15,
+     "expanded": 105
+    }
+   },
+   {
+    "params": {
+     "maze": "open",
+     "heuristic": "manhattan"
+    },
+    "result": {
+     "length": 11,
+     "expanded": 12
+    }
+   },
+   {
+    "params": {
+     "maze": "open",
+     "heuristic": "zero"
+    },
+    "result": {
+     "length": 11,
+     "expanded": 89
+    }
+   }
+  ],
+  "mst": [
+   {
+    "params": {
+     "graph": "city"
+    },
+    "result": {
+     "tree": [
+      [
+       "B",
+       "C"
+      ],
+      [
+       "F",
+       "G"
+      ],
+      [
+       "A",
+       "C"
+      ],
+      [
+       "D",
+       "H"
+      ],
+      [
+       "D",
+       "E"
+      ],
+      [
+       "H",
+       "F"
+      ],
+      [
+       "B",
+       "D"
+      ]
+     ],
+     "total": 17
+    }
+   },
+   {
+    "params": {
+     "graph": "tree"
+    },
+    "result": {
+     "tree": [
+      [
+       "B",
+       "E"
+      ],
+      [
+       "F",
+       "I"
+      ],
+      [
+       "A",
+       "C"
+      ],
+      [
+       "C",
+       "G"
+      ],
+      [
+       "E",
+       "H"
+      ],
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "D"
+      ],
+      [
+       "C",
+       "F"
+      ]
+     ],
+     "total": 20
+    }
+   },
+   {
+    "params": {
+     "graph": "web"
+    },
+    "result": {
+     "tree": [
+      [
+       "B",
+       "C"
+      ],
+      [
+       "F",
+       "G"
+      ],
+      [
+       "H",
+       "I"
+      ],
+      [
+       "A",
+       "E"
+      ],
+      [
+       "C",
+       "F"
+      ],
+      [
+       "G",
+       "J"
+      ],
+      [
+       "C",
+       "D"
+      ],
+      [
+       "E",
+       "F"
+      ],
+      [
+       "F",
+       "I"
+      ]
+     ],
+     "total": 28
+    }
+   }
+  ],
+  "topo": [
+   {
+    "params": {
+     "graph": "courses"
+    },
+    "result": {
+     "order": [
+      "A",
+      "D",
+      "H",
+      "B",
+      "F",
+      "G",
+      "C",
+      "E"
+     ]
+    }
+   },
+   {
+    "params": {
+     "graph": "dress"
+    },
+    "result": {
+     "order": [
+      "A",
+      "B",
+      "C",
+      "E",
+      "D",
+      "H",
+      "F",
+      "G"
+     ]
+    }
+   },
+   {
+    "params": {
+     "graph": "cycle"
+    },
+    "result": {
+     "order": [
+      "A",
+      "C",
+      "F"
+     ]
+    }
+   }
+  ],
+  "fib": [
+   {
+    "params": {
+     "n": 2,
+     "method": "memo"
+    },
+    "result": {
+     "value": 1,
+     "calls": 3
+    }
+   },
+   {
+    "params": {
+     "n": 2,
+     "method": "naive"
+    },
+    "result": {
+     "value": 1,
+     "calls": 3
+    }
+   },
+   {
+    "params": {
+     "n": 2,
+     "method": "table"
+    },
+    "result": {
+     "value": 1,
+     "calls": 0
+    }
+   },
+   {
+    "params": {
+     "n": 6,
+     "method": "memo"
+    },
+    "result": {
+     "value": 8,
+     "calls": 11
+    }
+   },
+   {
+    "params": {
+     "n": 6,
+     "method": "naive"
+    },
+    "result": {
+     "value": 8,
+     "calls": 25
+    }
+   },
+   {
+    "params": {
+     "n": 6,
+     "method": "table"
+    },
+    "result": {
+     "value": 8,
+     "calls": 0
+    }
+   },
+   {
+    "params": {
+     "n": 7,
+     "method": "memo"
+    },
+    "result": {
+     "value": 13,
+     "calls": 13
+    }
+   },
+   {
+    "params": {
+     "n": 7,
+     "method": "naive"
+    },
+    "result": {
+     "value": 13,
+     "calls": 41
+    }
+   },
+   {
+    "params": {
+     "n": 7,
+     "method": "table"
+    },
+    "result": {
+     "value": 13,
+     "calls": 0
+    }
+   },
+   {
+    "params": {
+     "n": 12,
+     "method": "memo"
+    },
+    "result": {
+     "value": 144,
+     "calls": 23
+    }
+   },
+   {
+    "params": {
+     "n": 12,
+     "method": "naive"
+    },
+    "result": {
+     "value": 13,
+     "calls": 41
+    }
+   },
+   {
+    "params": {
+     "n": 12,
+     "method": "table"
+    },
+    "result": {
+     "value": 144,
+     "calls": 0
+    }
+   }
+  ],
+  "knapsack": [
+   {
+    "params": {
+     "items": "camp",
+     "capacity": 1
+    },
+    "result": {
+     "value": 1,
+     "take": [
+      1
+     ]
+    }
+   },
+   {
+    "params": {
+     "items": "camp",
+     "capacity": 7
+    },
+    "result": {
+     "value": 9,
+     "take": [
+      2,
+      3
+     ]
+    }
+   },
+   {
+    "params": {
+     "items": "camp",
+     "capacity": 12
+    },
+    "result": {
+     "value": 16,
+     "take": [
+      2,
+      3,
+      4
+     ]
+    }
+   },
+   {
+    "params": {
+     "items": "gold",
+     "capacity": 1
+    },
+    "result": {
+     "value": 0,
+     "take": []
+    }
+   },
+   {
+    "params": {
+     "items": "gold",
+     "capacity": 7
+    },
+    "result": {
+     "value": 11,
+     "take": [
+      1,
+      4
+     ]
+    }
+   },
+   {
+    "params": {
+     "items": "gold",
+     "capacity": 12
+    },
+    "result": {
+     "value": 17,
+     "take": [
+      2,
+      3,
+      4
+     ]
+    }
+   },
+   {
+    "params": {
+     "items": "small",
+     "capacity": 1
+    },
+    "result": {
+     "value": 0,
+     "take": []
+    }
+   },
+   {
+    "params": {
+     "items": "small",
+     "capacity": 7
+    },
+    "result": {
+     "value": 10,
+     "take": [
+      2,
+      3
+     ]
+    }
+   },
+   {
+    "params": {
+     "items": "small",
+     "capacity": 12
+    },
+    "result": {
+     "value": 13,
+     "take": [
+      1,
+      2,
+      3
+     ]
+    }
+   }
+  ],
+  "lcs": [
+   {
+    "params": {},
+    "result": {
+     "lcs": "BCBA",
+     "length": 4
+    }
+   },
+   {
+    "params": {
+     "a": "AGGTAB",
+     "b": "GXTXAYB"
+    },
+    "result": {
+     "lcs": "GTAB",
+     "length": 4
+    }
+   },
+   {
+    "params": {
+     "a": "algoritma",
+     "b": "logaritma"
+    },
+    "result": {
+     "lcs": "lgritma",
+     "length": 7
+    }
+   },
+   {
+    "params": {
+     "a": "kitap",
+     "b": "kayıt"
+    },
+    "result": {
+     "lcs": "kt",
+     "length": 2
+    }
+   }
+  ],
+  "editdist": [
+   {
+    "params": {},
+    "result": {
+     "distance": 3,
+     "ops": [
+      "k→s",
+      "e→i",
+      "+g"
+     ]
+    }
+   },
+   {
+    "params": {
+     "a": "sunday",
+     "b": "saturday"
+    },
+    "result": {
+     "distance": 3,
+     "ops": [
+      "+a",
+      "+t",
+      "n→r"
+     ]
+    }
+   },
+   {
+    "params": {
+     "a": "kalem",
+     "b": "kelime"
+    },
+    "result": {
+     "distance": 3,
+     "ops": [
+      "a→e",
+      "e→i",
+      "+e"
+     ]
+    }
+   },
+   {
+    "params": {
+     "a": "ağaç",
+     "b": "ağa"
+    },
+    "result": {
+     "distance": 1,
+     "ops": [
+      "−ç"
+     ]
+    }
+   }
+  ],
+  "hanoi": [
+   {
+    "params": {
+     "disks": 1
+    },
+    "result": {
+     "moves": 1
+    }
+   },
+   {
+    "params": {
+     "disks": 2
+    },
+    "result": {
+     "moves": 3
+    }
+   },
+   {
+    "params": {
+     "disks": 3
+    },
+    "result": {
+     "moves": 7
+    }
+   },
+   {
+    "params": {
+     "disks": 4
+    },
+    "result": {
+     "moves": 15
+    }
+   },
+   {
+    "params": {
+     "disks": 5
+    },
+    "result": {
+     "moves": 31
+    }
+   },
+   {
+    "params": {
+     "disks": 6
+    },
+    "result": {
+     "moves": 63
+    }
+   }
+  ],
+  "nqueens": [
+   {
+    "params": {
+     "board": 4
+    },
+    "result": {
+     "board": [
+      1,
+      3,
+      0,
+      2
+     ],
+     "tries": 26,
+     "backs": 4
+    }
+   },
+   {
+    "params": {
+     "board": 5
+    },
+    "result": {
+     "board": [
+      0,
+      2,
+      4,
+      1,
+      3
+     ],
+     "tries": 15,
+     "backs": 0
+    }
+   },
+   {
+    "params": {
+     "board": 6
+    },
+    "result": {
+     "board": [
+      1,
+      3,
+      5,
+      0,
+      2,
+      4
+     ],
+     "tries": 171,
+     "backs": 25
+    }
+   },
+   {
+    "params": {
+     "board": 7
+    },
+    "result": {
+     "board": [
+      0,
+      2,
+      4,
+      6,
+      1,
+      3,
+      5
+     ],
+     "tries": 42,
+     "backs": 2
+    }
+   }
+  ],
+  "kmp": [
+   {
+    "params": {},
+    "result": {
+     "lps": [
+      0,
+      0,
+      1,
+      2,
+      0,
+      1,
+      2,
+      3,
+      4
+     ],
+     "found": [
+      10
+     ],
+     "cmp": 32
+    }
+   },
+   {
+    "params": {
+     "text": "AABAACAADAABAABA",
+     "pattern": "AABA"
+    },
+    "result": {
+     "lps": [
+      0,
+      1,
+      0,
+      1
+     ],
+     "found": [
+      0,
+      9,
+      12
+     ],
+     "cmp": 24
+    }
+   },
+   {
+    "params": {
+     "text": "bir ar bir arı bir arıza",
+     "pattern": "arı"
+    },
+    "result": {
+     "lps": [
+      0,
+      0,
+      0
+     ],
+     "found": [
+      8,
+      14
+     ],
+     "cmp": 22
+    }
+   }
+  ]
+ }
+}

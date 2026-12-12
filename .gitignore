@@ -1,0 +1,23 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.idea/
+.vscode/
+*.zip
+
+# private working notes: kept locally and on Yandex.Disk only, never on GitHub
+algoritmz_Handoff.md
+ALGORITMZ_TODO.md
+target/
+node_modules/
+*.tgz
+*.crate
+
+# test settings
+tests/.cfg/

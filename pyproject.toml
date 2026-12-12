@@ -1,0 +1,43 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "algoritmz"
+version = "0.0.1"
+description = "Learn algorithms by watching them run: 26 step-by-step lessons on sorting, searching, data structures, graphs, dynamic programming, recursion and backtracking, with play, pause and scrub."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Bayram Kotan" }]
+keywords = ["algorithms", "data structures", "sorting", "graphs", "dynamic programming", "education", "visualization", "pyside6"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Intended Audience :: Education",
+    "Topic :: Education",
+    "Topic :: Scientific/Engineering :: Visualization",
+    "Environment :: X11 Applications :: Qt",
+]
+dependencies = ["PySide6>=6.6", "numpy>=1.24", "Pillow>=9"]
+
+[project.optional-dependencies]
+dev = ["pytest>=7"]
+
+[project.urls]
+Homepage = "https://github.com/bayramkotan/algoritmz"
+Issues = "https://github.com/bayramkotan/algoritmz/issues"
+
+[project.scripts]
+algoritmz = "algoritmz.cli:main"
+alz = "algoritmz.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+"algoritmz.assets" = ["icon.png", "fonts/*.ttf", "fonts/*.txt"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

@@ -1,0 +1,30 @@
+[package]
+name = "algoritmz"
+version = "0.0.1"
+edition = "2021"
+rust-version = "1.74"
+description = "Learn algorithms by watching them run: the 26 lessons of the algoritmz desktop app (sorting, searching, data structures, graphs, dynamic programming, recursion) with identical results, as a library and a command line."
+license = "MIT"
+authors = ["Bayram Kotan"]
+repository = "https://github.com/bayramkotan/algoritmz"
+homepage = "https://github.com/bayramkotan/algoritmz"
+readme = "README.md"
+keywords = ["algorithms", "sorting", "graphs", "dynamic-programming", "education"]
+categories = ["algorithms", "science", "command-line-utilities"]
+include = ["/Cargo.toml", "/Cargo.lock", "/README.md", "/LICENSE", "/rust/*.rs", "/tests/golden.json"]
+
+[lib]
+name = "algoritmz"
+path = "rust/lib.rs"
+
+[[bin]]
+name = "algoritmz"
+path = "rust/main.rs"
+
+[dependencies]
+serde_json = { version = "1", features = ["preserve_order"] }
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+strip = true
