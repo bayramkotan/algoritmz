@@ -592,6 +592,197 @@
     }
    }
   ],
+  "shell": [
+   {
+    "params": {},
+    "result": {
+     "final": [
+      24,
+      30,
+      30,
+      43,
+      55,
+      62,
+      78,
+      78,
+      83,
+      83,
+      87,
+      89
+     ],
+     "cmp": 37,
+     "swp": 13
+    }
+   },
+   {
+    "params": {
+     "order": "reversed",
+     "size": 12
+    },
+    "result": {
+     "final": [
+      24,
+      30,
+      30,
+      43,
+      55,
+      62,
+      78,
+      78,
+      83,
+      83,
+      87,
+      89
+     ],
+     "cmp": 38,
+     "swp": 22
+    }
+   },
+   {
+    "params": {
+     "order": "sorted",
+     "size": 8
+    },
+    "result": {
+     "final": [
+      24,
+      30,
+      30,
+      55,
+      62,
+      78,
+      87,
+      89
+     ],
+     "cmp": 17,
+     "swp": 0
+    }
+   },
+   {
+    "params": {
+     "order": "nearly",
+     "size": 15,
+     "seed": 3
+    },
+    "result": {
+     "final": [
+      15,
+      21,
+      25,
+      25,
+      31,
+      48,
+      53,
+      56,
+      73,
+      82,
+      87,
+      91,
+      92,
+      97,
+      98
+     ],
+     "cmp": 36,
+     "swp": 6
+    }
+   },
+   {
+    "params": {
+     "order": "few",
+     "size": 14,
+     "seed": 21
+    },
+    "result": {
+     "final": [
+      15,
+      15,
+      15,
+      30,
+      30,
+      30,
+      30,
+      45,
+      45,
+      45,
+      60,
+      75,
+      75,
+      75
+     ],
+     "cmp": 37,
+     "swp": 11
+    }
+   },
+   {
+    "params": {
+     "array": "38, 27, 43, 3, 9, 82, 10"
+    },
+    "result": {
+     "final": [
+      3,
+      9,
+      10,
+      27,
+      38,
+      43,
+      82
+     ],
+     "cmp": 15,
+     "swp": 7
+    }
+   },
+   {
+    "params": {
+     "size": 20,
+     "seed": 99
+    },
+    "result": {
+     "final": [
+      14,
+      22,
+      22,
+      25,
+      26,
+      35,
+      39,
+      40,
+      42,
+      45,
+      47,
+      52,
+      54,
+      61,
+      74,
+      76,
+      78,
+      78,
+      85,
+      94
+     ],
+     "cmp": 88,
+     "swp": 35
+    }
+   },
+   {
+    "params": {
+     "array": "170, 45, 75, 90, 802, 24, 2, 66"
+    },
+    "result": {
+     "final": [
+      2,
+      24,
+      45,
+      66,
+      75,
+      90,
+      170,
+      802
+     ],
+     "cmp": 25,
+     "swp": 12
+    }
+   }
+  ],
   "merge": [
    {
     "params": {},
@@ -1209,6 +1400,140 @@
     }
    }
   ],
+  "counting": [
+   {
+    "params": {},
+    "result": {
+     "final": [
+      0,
+      0,
+      2,
+      3,
+      4,
+      5,
+      7,
+      8,
+      8,
+      9
+     ],
+     "cmp": 0,
+     "swp": 20
+    }
+   },
+   {
+    "params": {
+     "order": "reversed",
+     "size": 12
+    },
+    "result": {
+     "final": [
+      0,
+      0,
+      2,
+      3,
+      3,
+      3,
+      4,
+      5,
+      7,
+      8,
+      8,
+      9
+     ],
+     "cmp": 0,
+     "swp": 24
+    }
+   },
+   {
+    "params": {
+     "order": "sorted",
+     "size": 8
+    },
+    "result": {
+     "final": [
+      0,
+      0,
+      2,
+      4,
+      5,
+      7,
+      8,
+      9
+     ],
+     "cmp": 0,
+     "swp": 16
+    }
+   },
+   {
+    "params": {
+     "size": 20,
+     "seed": 99
+    },
+    "result": {
+     "final": [
+      0,
+      1,
+      2,
+      2,
+      2,
+      2,
+      4,
+      4,
+      4,
+      4,
+      5,
+      5,
+      5,
+      5,
+      6,
+      6,
+      7,
+      8,
+      8,
+      9
+     ],
+     "cmp": 0,
+     "swp": 40
+    }
+   },
+   {
+    "params": {
+     "array": "15, 3, 9, 3, 12, 7, 20, 5"
+    },
+    "result": {
+     "final": [
+      3,
+      3,
+      5,
+      7,
+      9,
+      12,
+      15,
+      20
+     ],
+     "cmp": 0,
+     "swp": 16
+    }
+   },
+   {
+    "params": {
+     "seed": 3,
+     "size": 6
+    },
+    "result": {
+     "final": [
+      1,
+      2,
+      5,
+      6,
+      8,
+      8
+     ],
+     "cmp": 0,
+     "swp": 12
+    }
+   }
+  ],
   "radix": [
    {
     "params": {},
@@ -1740,6 +2065,182 @@
     }
    }
   ],
+  "avl": [
+   {
+    "params": {},
+    "result": {
+     "inorder": [
+      42,
+      46,
+      47,
+      55,
+      61,
+      72,
+      75,
+      81,
+      94
+     ],
+     "height": 4,
+     "root": 55,
+     "rotations": 5
+    }
+   },
+   {
+    "params": {
+     "order": "random"
+    },
+    "result": {
+     "inorder": [
+      42,
+      46,
+      47,
+      55,
+      61,
+      72,
+      75,
+      81,
+      94
+     ],
+     "height": 4,
+     "root": 55,
+     "rotations": 4
+    }
+   },
+   {
+    "params": {
+     "size": 15,
+     "seed": 9
+    },
+    "result": {
+     "inorder": [
+      10,
+      12,
+      17,
+      22,
+      28,
+      42,
+      44,
+      45,
+      46,
+      49,
+      52,
+      57,
+      59,
+      74,
+      96
+     ],
+     "height": 4,
+     "root": 45,
+     "rotations": 11
+    }
+   },
+   {
+    "params": {
+     "array": "50, 40, 30, 35, 45, 20, 10"
+    },
+    "result": {
+     "inorder": [
+      10,
+      20,
+      30,
+      35,
+      40,
+      45,
+      50
+     ],
+     "height": 4,
+     "root": 40,
+     "rotations": 1
+    }
+   },
+   {
+    "params": {
+     "array": "10, 30, 20, 5, 4, 3"
+    },
+    "result": {
+     "inorder": [
+      3,
+      4,
+      5,
+      10,
+      20,
+      30
+     ],
+     "height": 3,
+     "root": 5,
+     "rotations": 3
+    }
+   },
+   {
+    "params": {
+     "order": "random",
+     "size": 12,
+     "seed": 77
+    },
+    "result": {
+     "inorder": [
+      10,
+      19,
+      25,
+      30,
+      39,
+      45,
+      75,
+      77,
+      84,
+      92,
+      93,
+      94
+     ],
+     "height": 4,
+     "root": 39,
+     "rotations": 3
+    }
+   }
+  ],
+  "trie": [
+   {
+    "params": {},
+    "result": {
+     "nodes": 10,
+     "results": [
+      "word",
+      "prefix",
+      "none",
+      "word"
+     ]
+    }
+   },
+   {
+    "params": {
+     "words": "tea, ten, to, in, inn, i",
+     "find": "te, ten, inn, x"
+    },
+    "result": {
+     "nodes": 8,
+     "results": [
+      "prefix",
+      "word",
+      "word",
+      "none"
+     ]
+    }
+   },
+   {
+    "params": {
+     "words": "kalem, kale, kalp, kar, kış",
+     "find": "kal, kış, kalemlik"
+    },
+    "result": {
+     "nodes": 9,
+     "results": [
+      "prefix",
+      "word",
+      "none"
+     ]
+    }
+   }
+  ],
   "hashtable": [
    {
     "params": {},
@@ -1843,6 +2344,78 @@
      ],
      "collisions": 5,
      "probes": 5
+    }
+   }
+  ],
+  "unionfind": [
+   {
+    "params": {},
+    "result": {
+     "parent": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      4,
+      0,
+      4
+     ],
+     "sets": 1,
+     "finds": [
+      0,
+      4,
+      0
+     ]
+    }
+   },
+   {
+    "params": {
+     "n": 5,
+     "ops": "union 0 1, union 1 2, union 3 4, find 2, union 2 4, find 4, find 0"
+    },
+    "result": {
+     "parent": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "sets": 1,
+     "finds": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "params": {
+     "n": 12,
+     "ops": "union 0 11, union 1 10, union 2 9, union 0 1, union 2 0, find 9, find 10, find 11"
+    },
+    "result": {
+     "parent": [
+      0,
+      0,
+      0,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      0,
+      0,
+      0
+     ],
+     "sets": 7,
+     "finds": [
+      0,
+      0,
+      0
+     ]
     }
    }
   ],
@@ -2369,6 +2942,216 @@
     }
    }
   ],
+  "bellman": [
+   {
+    "params": {
+     "graph": "neg",
+     "start": "S"
+    },
+    "result": {
+     "dist": {
+      "A": 2,
+      "B": 7,
+      "C": 4,
+      "D": -2,
+      "E": 5,
+      "S": 0
+     },
+     "neg_cycle": false,
+     "rounds": 4
+    }
+   },
+   {
+    "params": {
+     "graph": "neg",
+     "start": "A"
+    },
+    "result": {
+     "dist": {
+      "A": 0,
+      "B": 5,
+      "C": 2,
+      "D": -4,
+      "E": 3,
+      "S": -2
+     },
+     "neg_cycle": false,
+     "rounds": 3
+    }
+   },
+   {
+    "params": {
+     "graph": "neg",
+     "start": "C"
+    },
+    "result": {
+     "dist": {
+      "A": -2,
+      "B": 3,
+      "C": 0,
+      "D": -6,
+      "E": 1,
+      "S": -4
+     },
+     "neg_cycle": false,
+     "rounds": 3
+    }
+   },
+   {
+    "params": {
+     "graph": "negcycle",
+     "start": "S"
+    },
+    "result": {
+     "dist": {
+      "A": 3,
+      "B": -1,
+      "C": 5,
+      "D": 6,
+      "S": 0
+     },
+     "neg_cycle": true,
+     "rounds": 4
+    }
+   },
+   {
+    "params": {
+     "graph": "negcycle",
+     "start": "A"
+    },
+    "result": {
+     "dist": {
+      "A": -2,
+      "B": -5,
+      "C": 1,
+      "D": 2,
+      "S": null
+     },
+     "neg_cycle": true,
+     "rounds": 4
+    }
+   },
+   {
+    "params": {
+     "graph": "negcycle",
+     "start": "C"
+    },
+    "result": {
+     "dist": {
+      "A": -4,
+      "B": -7,
+      "C": -1,
+      "D": 0,
+      "S": null
+     },
+     "neg_cycle": true,
+     "rounds": 4
+    }
+   }
+  ],
+  "floyd": [
+   {
+    "params": {
+     "graph": "five"
+    },
+    "result": {
+     "dist": [
+      [
+       0,
+       1,
+       -3,
+       2,
+       -4
+      ],
+      [
+       3,
+       0,
+       -4,
+       1,
+       -1
+      ],
+      [
+       7,
+       4,
+       0,
+       5,
+       3
+      ],
+      [
+       2,
+       -1,
+       -5,
+       0,
+       -2
+      ],
+      [
+       8,
+       5,
+       1,
+       6,
+       0
+      ]
+     ]
+    }
+   },
+   {
+    "params": {
+     "graph": "neg"
+    },
+    "result": {
+     "dist": [
+      [
+       0,
+       5,
+       2,
+       -4,
+       3,
+       -2
+      ],
+      [
+       -5,
+       0,
+       -3,
+       -9,
+       -2,
+       -7
+      ],
+      [
+       -2,
+       3,
+       0,
+       -6,
+       1,
+       -4
+      ],
+      [
+       4,
+       9,
+       6,
+       0,
+       7,
+       2
+      ],
+      [
+       null,
+       null,
+       null,
+       null,
+       0,
+       null
+      ],
+      [
+       2,
+       7,
+       4,
+       -2,
+       5,
+       0
+      ]
+     ]
+    }
+   }
+  ],
   "astar": [
    {
     "params": {
@@ -2579,6 +3362,266 @@
     }
    }
   ],
+  "prim": [
+   {
+    "params": {
+     "graph": "city",
+     "start": "A"
+    },
+    "result": {
+     "tree": [
+      [
+       "A",
+       "C"
+      ],
+      [
+       "C",
+       "B"
+      ],
+      [
+       "B",
+       "D"
+      ],
+      [
+       "D",
+       "H"
+      ],
+      [
+       "D",
+       "E"
+      ],
+      [
+       "H",
+       "F"
+      ],
+      [
+       "F",
+       "G"
+      ]
+     ],
+     "total": 17
+    }
+   },
+   {
+    "params": {
+     "graph": "city",
+     "start": "E"
+    },
+    "result": {
+     "tree": [
+      [
+       "E",
+       "D"
+      ],
+      [
+       "D",
+       "H"
+      ],
+      [
+       "H",
+       "F"
+      ],
+      [
+       "F",
+       "G"
+      ],
+      [
+       "D",
+       "B"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "A"
+      ]
+     ],
+     "total": 17
+    }
+   },
+   {
+    "params": {
+     "graph": "tree",
+     "start": "A"
+    },
+    "result": {
+     "tree": [
+      [
+       "A",
+       "C"
+      ],
+      [
+       "C",
+       "G"
+      ],
+      [
+       "A",
+       "B"
+      ],
+      [
+       "B",
+       "E"
+      ],
+      [
+       "E",
+       "H"
+      ],
+      [
+       "B",
+       "D"
+      ],
+      [
+       "C",
+       "F"
+      ],
+      [
+       "F",
+       "I"
+      ]
+     ],
+     "total": 20
+    }
+   },
+   {
+    "params": {
+     "graph": "tree",
+     "start": "E"
+    },
+    "result": {
+     "tree": [
+      [
+       "E",
+       "B"
+      ],
+      [
+       "E",
+       "H"
+      ],
+      [
+       "B",
+       "A"
+      ],
+      [
+       "A",
+       "C"
+      ],
+      [
+       "C",
+       "G"
+      ],
+      [
+       "B",
+       "D"
+      ],
+      [
+       "C",
+       "F"
+      ],
+      [
+       "F",
+       "I"
+      ]
+     ],
+     "total": 20
+    }
+   },
+   {
+    "params": {
+     "graph": "web",
+     "start": "A"
+    },
+    "result": {
+     "tree": [
+      [
+       "A",
+       "E"
+      ],
+      [
+       "E",
+       "F"
+      ],
+      [
+       "F",
+       "G"
+      ],
+      [
+       "F",
+       "C"
+      ],
+      [
+       "C",
+       "B"
+      ],
+      [
+       "G",
+       "J"
+      ],
+      [
+       "C",
+       "D"
+      ],
+      [
+       "F",
+       "I"
+      ],
+      [
+       "I",
+       "H"
+      ]
+     ],
+     "total": 28
+    }
+   },
+   {
+    "params": {
+     "graph": "web",
+     "start": "E"
+    },
+    "result": {
+     "tree": [
+      [
+       "E",
+       "A"
+      ],
+      [
+       "E",
+       "F"
+      ],
+      [
+       "F",
+       "G"
+      ],
+      [
+       "F",
+       "C"
+      ],
+      [
+       "C",
+       "B"
+      ],
+      [
+       "G",
+       "J"
+      ],
+      [
+       "C",
+       "D"
+      ],
+      [
+       "F",
+       "I"
+      ],
+      [
+       "I",
+       "H"
+      ]
+     ],
+     "total": 28
+    }
+   }
+  ],
   "topo": [
    {
     "params": {
@@ -2746,6 +3789,371 @@
     "result": {
      "value": 144,
      "calls": 0
+    }
+   }
+  ],
+  "coins": [
+   {
+    "params": {
+     "coins": "tricky",
+     "amount": 1
+    },
+    "result": {
+     "min": 1,
+     "use": [
+      1
+     ],
+     "greedy": 1
+    }
+   },
+   {
+    "params": {
+     "coins": "tricky",
+     "amount": 3
+    },
+    "result": {
+     "min": 1,
+     "use": [
+      3
+     ],
+     "greedy": 1
+    }
+   },
+   {
+    "params": {
+     "coins": "tricky",
+     "amount": 6
+    },
+    "result": {
+     "min": 2,
+     "use": [
+      3,
+      3
+     ],
+     "greedy": 3
+    }
+   },
+   {
+    "params": {
+     "coins": "tricky",
+     "amount": 13
+    },
+    "result": {
+     "min": 4,
+     "use": [
+      4,
+      4,
+      4,
+      1
+     ],
+     "greedy": 4
+    }
+   },
+   {
+    "params": {
+     "coins": "tricky",
+     "amount": 30
+    },
+    "result": {
+     "min": 8,
+     "use": [
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      3,
+      3
+     ],
+     "greedy": 9
+    }
+   },
+   {
+    "params": {
+     "coins": "euro",
+     "amount": 1
+    },
+    "result": {
+     "min": 1,
+     "use": [
+      1
+     ],
+     "greedy": 1
+    }
+   },
+   {
+    "params": {
+     "coins": "euro",
+     "amount": 3
+    },
+    "result": {
+     "min": 2,
+     "use": [
+      2,
+      1
+     ],
+     "greedy": 2
+    }
+   },
+   {
+    "params": {
+     "coins": "euro",
+     "amount": 6
+    },
+    "result": {
+     "min": 2,
+     "use": [
+      5,
+      1
+     ],
+     "greedy": 2
+    }
+   },
+   {
+    "params": {
+     "coins": "euro",
+     "amount": 13
+    },
+    "result": {
+     "min": 3,
+     "use": [
+      10,
+      2,
+      1
+     ],
+     "greedy": 3
+    }
+   },
+   {
+    "params": {
+     "coins": "euro",
+     "amount": 30
+    },
+    "result": {
+     "min": 3,
+     "use": [
+      10,
+      10,
+      10
+     ],
+     "greedy": 3
+    }
+   },
+   {
+    "params": {
+     "coins": "odd",
+     "amount": 1
+    },
+    "result": {
+     "min": -1,
+     "use": [],
+     "greedy": -1
+    }
+   },
+   {
+    "params": {
+     "coins": "odd",
+     "amount": 3
+    },
+    "result": {
+     "min": -1,
+     "use": [],
+     "greedy": -1
+    }
+   },
+   {
+    "params": {
+     "coins": "odd",
+     "amount": 6
+    },
+    "result": {
+     "min": 3,
+     "use": [
+      2,
+      2,
+      2
+     ],
+     "greedy": -1
+    }
+   },
+   {
+    "params": {
+     "coins": "odd",
+     "amount": 13
+    },
+    "result": {
+     "min": 5,
+     "use": [
+      5,
+      2,
+      2,
+      2,
+      2
+     ],
+     "greedy": -1
+    }
+   },
+   {
+    "params": {
+     "coins": "odd",
+     "amount": 30
+    },
+    "result": {
+     "min": 6,
+     "use": [
+      5,
+      5,
+      5,
+      5,
+      5,
+      5
+     ],
+     "greedy": 6
+    }
+   },
+   {
+    "params": {
+     "coins": "lira",
+     "amount": 1
+    },
+    "result": {
+     "min": 1,
+     "use": [
+      1
+     ],
+     "greedy": 1
+    }
+   },
+   {
+    "params": {
+     "coins": "lira",
+     "amount": 3
+    },
+    "result": {
+     "min": 3,
+     "use": [
+      1,
+      1,
+      1
+     ],
+     "greedy": 3
+    }
+   },
+   {
+    "params": {
+     "coins": "lira",
+     "amount": 6
+    },
+    "result": {
+     "min": 2,
+     "use": [
+      5,
+      1
+     ],
+     "greedy": 2
+    }
+   },
+   {
+    "params": {
+     "coins": "lira",
+     "amount": 13
+    },
+    "result": {
+     "min": 4,
+     "use": [
+      10,
+      1,
+      1,
+      1
+     ],
+     "greedy": 4
+    }
+   },
+   {
+    "params": {
+     "coins": "lira",
+     "amount": 30
+    },
+    "result": {
+     "min": 2,
+     "use": [
+      25,
+      5
+     ],
+     "greedy": 2
+    }
+   }
+  ],
+  "lis": [
+   {
+    "params": {},
+    "result": {
+     "length": 5,
+     "seq": [
+      24,
+      30,
+      55,
+      78,
+      89
+     ]
+    }
+   },
+   {
+    "params": {
+     "size": 16,
+     "seed": 1
+    },
+    "result": {
+     "length": 6,
+     "seq": [
+      17,
+      27,
+      43,
+      50,
+      52,
+      87
+     ]
+    }
+   },
+   {
+    "params": {
+     "array": "3, 1, 4, 1, 5, 9, 2, 6"
+    },
+    "result": {
+     "length": 4,
+     "seq": [
+      3,
+      4,
+      5,
+      9
+     ]
+    }
+   },
+   {
+    "params": {
+     "array": "9, 8, 7, 6"
+    },
+    "result": {
+     "length": 1,
+     "seq": [
+      9
+     ]
+    }
+   },
+   {
+    "params": {
+     "seed": 42,
+     "size": 12
+    },
+    "result": {
+     "length": 4,
+     "seq": [
+      34,
+      45,
+      80,
+      85
+     ]
     }
    }
   ],
@@ -2956,6 +4364,35 @@
     }
    }
   ],
+  "matrixchain": [
+   {
+    "params": {
+     "dims": "four"
+    },
+    "result": {
+     "cost": 5000,
+     "order": "((A1A2)(A3A4))"
+    }
+   },
+   {
+    "params": {
+     "dims": "five"
+    },
+    "result": {
+     "cost": 24500,
+     "order": "((A1(A2A3))(A4A5))"
+    }
+   },
+   {
+    "params": {
+     "dims": "clrs"
+    },
+    "result": {
+     "cost": 15125,
+     "order": "((A1(A2A3))((A4A5)A6))"
+    }
+   }
+  ],
   "hanoi": [
    {
     "params": {
@@ -3074,6 +4511,212 @@
     }
    }
   ],
+  "sudoku": [
+   {
+    "params": {
+     "puzzle": "mini"
+    },
+    "result": {
+     "grid": [
+      [
+       2,
+       1,
+       4,
+       3
+      ],
+      [
+       3,
+       4,
+       1,
+       2
+      ],
+      [
+       1,
+       2,
+       3,
+       4
+      ],
+      [
+       4,
+       3,
+       2,
+       1
+      ]
+     ],
+     "tries": 38,
+     "backs": 4
+    }
+   },
+   {
+    "params": {
+     "puzzle": "six"
+    },
+    "result": {
+     "grid": [
+      [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6
+      ],
+      [
+       4,
+       5,
+       6,
+       1,
+       2,
+       3
+      ],
+      [
+       2,
+       3,
+       1,
+       5,
+       6,
+       4
+      ],
+      [
+       5,
+       6,
+       4,
+       2,
+       3,
+       1
+      ],
+      [
+       3,
+       1,
+       2,
+       6,
+       4,
+       5
+      ],
+      [
+       6,
+       4,
+       5,
+       3,
+       1,
+       2
+      ]
+     ],
+     "tries": 121,
+     "backs": 8
+    }
+   },
+   {
+    "params": {
+     "puzzle": "classic"
+    },
+    "result": {
+     "grid": [
+      [
+       5,
+       3,
+       4,
+       6,
+       7,
+       8,
+       9,
+       1,
+       2
+      ],
+      [
+       6,
+       7,
+       2,
+       1,
+       9,
+       5,
+       3,
+       4,
+       8
+      ],
+      [
+       1,
+       9,
+       8,
+       3,
+       4,
+       2,
+       5,
+       6,
+       7
+      ],
+      [
+       8,
+       5,
+       9,
+       7,
+       6,
+       1,
+       4,
+       2,
+       3
+      ],
+      [
+       4,
+       2,
+       6,
+       8,
+       5,
+       3,
+       7,
+       9,
+       1
+      ],
+      [
+       7,
+       1,
+       3,
+       9,
+       2,
+       4,
+       8,
+       5,
+       6
+      ],
+      [
+       9,
+       6,
+       1,
+       5,
+       3,
+       7,
+       2,
+       8,
+       4
+      ],
+      [
+       2,
+       8,
+       7,
+       4,
+       1,
+       9,
+       6,
+       3,
+       5
+      ],
+      [
+       3,
+       4,
+       5,
+       2,
+       8,
+       6,
+       1,
+       7,
+       9
+      ]
+     ],
+     "tries": 305,
+     "backs": 11
+    }
+   }
+  ],
   "kmp": [
    {
     "params": {},
@@ -3131,6 +4774,432 @@
       14
      ],
      "cmp": 22
+    }
+   }
+  ],
+  "rabinkarp": [
+   {
+    "params": {},
+    "result": {
+     "found": [
+      6
+     ],
+     "hits": 2,
+     "spurious": 1
+    }
+   },
+   {
+    "params": {
+     "q": 101
+    },
+    "result": {
+     "found": [
+      6
+     ],
+     "hits": 1,
+     "spurious": 0
+    }
+   },
+   {
+    "params": {
+     "text": "abracadabra",
+     "pattern": "abra",
+     "q": 13
+    },
+    "result": {
+     "found": [
+      0,
+      7
+     ],
+     "hits": 2,
+     "spurious": 0
+    }
+   },
+   {
+    "params": {
+     "text": "bir ar bir arı bir arıza",
+     "pattern": "arı",
+     "q": 101
+    },
+    "result": {
+     "found": [
+      8,
+      14
+     ],
+     "hits": 2,
+     "spurious": 0
+    }
+   },
+   {
+    "params": {
+     "text": "aaaa",
+     "pattern": "aaaaa"
+    },
+    "result": {
+     "found": [],
+     "hits": 0,
+     "spurious": 0
+    }
+   }
+  ],
+  "boyermoore": [
+   {
+    "params": {},
+    "result": {
+     "found": [
+      13
+     ],
+     "cmp": 15,
+     "shifts": 5
+    }
+   },
+   {
+    "params": {
+     "text": "AABAACAADAABAABA",
+     "pattern": "AABA"
+    },
+    "result": {
+     "found": [
+      0,
+      9,
+      12
+     ],
+     "cmp": 20,
+     "shifts": 8
+    }
+   },
+   {
+    "params": {
+     "text": "abracadabra",
+     "pattern": "cad"
+    },
+    "result": {
+     "found": [
+      4
+     ],
+     "cmp": 6,
+     "shifts": 4
+    }
+   },
+   {
+    "params": {
+     "text": "bir ar bir arı bir arıza",
+     "pattern": "arı"
+    },
+    "result": {
+     "found": [
+      8,
+      14
+     ],
+     "cmp": 11,
+     "shifts": 7
+    }
+   },
+   {
+    "params": {
+     "text": "aaaaaaaa",
+     "pattern": "aaa"
+    },
+    "result": {
+     "found": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "cmp": 18,
+     "shifts": 6
+    }
+   }
+  ],
+  "sieve": [
+   {
+    "params": {
+     "n": 10
+    },
+    "result": {
+     "primes": [
+      2,
+      3,
+      5,
+      7
+     ],
+     "crossed": 5
+    }
+   },
+   {
+    "params": {
+     "n": 30
+    },
+    "result": {
+     "primes": [
+      2,
+      3,
+      5,
+      7,
+      11,
+      13,
+      17,
+      19,
+      23,
+      29
+     ],
+     "crossed": 19
+    }
+   },
+   {
+    "params": {
+     "n": 60
+    },
+    "result": {
+     "primes": [
+      2,
+      3,
+      5,
+      7,
+      11,
+      13,
+      17,
+      19,
+      23,
+      29,
+      31,
+      37,
+      41,
+      43,
+      47,
+      53,
+      59
+     ],
+     "crossed": 42
+    }
+   },
+   {
+    "params": {
+     "n": 97
+    },
+    "result": {
+     "primes": [
+      2,
+      3,
+      5,
+      7,
+      11,
+      13,
+      17,
+      19,
+      23,
+      29,
+      31,
+      37,
+      41,
+      43,
+      47,
+      53,
+      59,
+      61,
+      67,
+      71,
+      73,
+      79,
+      83,
+      89,
+      97
+     ],
+     "crossed": 71
+    }
+   },
+   {
+    "params": {
+     "n": 120
+    },
+    "result": {
+     "primes": [
+      2,
+      3,
+      5,
+      7,
+      11,
+      13,
+      17,
+      19,
+      23,
+      29,
+      31,
+      37,
+      41,
+      43,
+      47,
+      53,
+      59,
+      61,
+      67,
+      71,
+      73,
+      79,
+      83,
+      89,
+      97,
+      101,
+      103,
+      107,
+      109,
+      113
+     ],
+     "crossed": 89
+    }
+   }
+  ],
+  "hull": [
+   {
+    "params": {},
+    "result": {
+     "hull": [
+      [
+       12,
+       83
+      ],
+      [
+       23,
+       52
+      ],
+      [
+       34,
+       33
+      ],
+      [
+       49,
+       23
+      ],
+      [
+       62,
+       34
+      ],
+      [
+       78,
+       68
+      ],
+      [
+       59,
+       82
+      ]
+     ],
+     "pops": 15
+    }
+   },
+   {
+    "params": {
+     "count": 3,
+     "seed": 1
+    },
+    "result": {
+     "hull": [
+      [
+       46,
+       9
+      ],
+      [
+       51,
+       90
+      ],
+      [
+       48,
+       51
+      ]
+     ],
+     "pops": 1
+    }
+   },
+   {
+    "params": {
+     "count": 24,
+     "seed": 7
+    },
+    "result": {
+     "hull": [
+      [
+       5,
+       44
+      ],
+      [
+       6,
+       27
+      ],
+      [
+       58,
+       5
+      ],
+      [
+       65,
+       5
+      ],
+      [
+       67,
+       7
+      ],
+      [
+       91,
+       36
+      ],
+      [
+       71,
+       78
+      ],
+      [
+       23,
+       95
+      ],
+      [
+       10,
+       72
+      ]
+     ],
+     "pops": 37
+    }
+   },
+   {
+    "params": {
+     "count": 16,
+     "seed": 123
+    },
+    "result": {
+     "hull": [
+      [
+       12,
+       78
+      ],
+      [
+       13,
+       20
+      ],
+      [
+       42,
+       6
+      ],
+      [
+       64,
+       5
+      ],
+      [
+       84,
+       14
+      ],
+      [
+       94,
+       84
+      ],
+      [
+       57,
+       83
+      ],
+      [
+       28,
+       82
+      ]
+     ],
+     "pops": 22
     }
    }
   ]

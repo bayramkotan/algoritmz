@@ -5,7 +5,7 @@ from __future__ import annotations
 import math
 
 from PySide6.QtCore import QPointF, QRectF, Qt
-from PySide6.QtGui import QFont, QPainter, QPen
+from PySide6.QtGui import QFont, QPainter, QPainterPath, QPen
 
 from .algo_base import AlgoCanvas
 from .base import MF
@@ -37,8 +37,10 @@ class DPTableView(AlgoCanvas):
         pick = set(self.val("pick") or [])
         take = set(self.val("take") or [])
         # headers
-        if model == "knapsack":
-            self.val("items")
+        if model == "matrixchain":
+            col_h = [f"A{j + 1}" for j in range(cols)]
+            row_h = [f"A{i + 1}" for i in range(rows)]
+        elif model == "knapsack":
             col_h = [str(w) for w in range(cols)]
             row_h = ["∅"] + [f"{k}" for k in range(1, rows)]
             self.caption(p, QRectF(x0 - cs, y0 - cs - 22, cs * (cols + 1), 18), self.tx("capacity_w"), 10.5, pal.faint)
@@ -62,6 +64,8 @@ class DPTableView(AlgoCanvas):
         for i in range(rows):
             for j in range(cols):
                 v = T[i][j]
+                if model == "matrixchain" and i > j:
+                    continue
                 r = QRectF(x0 + j * cs + 2, y0 + i * cs + 2, cs - 4, cs - 4)
                 fill, fg, border = pal.surface, pal.text, pal.line
                 if v is None:
@@ -79,7 +83,7 @@ class DPTableView(AlgoCanvas):
                 p.setBrush(fill)
                 p.drawRoundedRect(r, 7, 7)
                 p.setPen(fg)
-                p.setFont(MF(min(15.0, cs * 0.34), QFont.Weight.DemiBold))
+                p.setFont(MF(min(15.0, cs * (0.34 if model != "matrixchain" else 0.24)), QFont.Weight.DemiBold))
                 p.drawText(r, Qt.AlignmentFlag.AlignCenter, "·" if v is None else str(v))
                 self.hit(r, f"cell:{i}:{j}", "subproblem")
         # arrows from the cells this one is computed from
@@ -101,8 +105,12 @@ class DPTableView(AlgoCanvas):
     def _panel(self, p: QPainter, model: str) -> None:
         pal = self.pal
         T = self.val("table")
-        filled = sum(1 for r in T[1:] for v in r[1:] if v is not None)
-        total = (len(T) - 1) * (len(T[0]) - 1)
+        if model == "matrixchain":
+            filled = sum(1 for i, r in enumerate(T) for j, v in enumerate(r) if j > i and v is not None)
+            total = len(T) * (len(T) - 1) // 2
+        else:
+            filled = sum(1 for r in T[1:] for v in r[1:] if v is not None)
+            total = (len(T) - 1) * (len(T[0]) - 1)
         self.stat(p, QRectF(PX, 96, PW / 2 - 5, 68), self.tx("st_cells"), f"{filled} / {total}", pal.accent, "stat:cells",
                   "dp_cost")
         if model == "knapsack":
@@ -125,6 +133,30 @@ class DPTableView(AlgoCanvas):
             self.panel(p, r2, self.tx("ds_rule"), "panel:rule", "optimal_substructure")
             self.caption(p, r2.adjusted(16, 28, -16, -10), "T[i][w] = max(T[i−1][w],\n  T[i−1][w−wᵢ] + vᵢ)", 12.5,
                          pal.text, Qt.AlignmentFlag.AlignLeft | Qt.AlignmentFlag.AlignVCenter, mono=True)
+        elif model == "matrixchain":
+            last = T[0][-1]
+            self.stat(p, QRectF(PX + PW / 2 + 5, 96, PW / 2 - 5, 68), self.tx("st_best"), "·" if last is None else last,
+                      pal.i, "stat:best", "matrix_chain")
+            d = self.val("dims")
+            r = QRectF(PX, 180, PW, 52 + (len(d) - 1) * 34)
+            self.panel(p, r, self.tx("ds_matrices"), "panel:dims", "matrix_chain")
+            cell = self.val("cell")
+            for k in range(len(d) - 1):
+                on = cell is not None and cell[0] <= k <= cell[1]
+                sp = self.val("split")
+                self.box(p, QRectF(r.x() + 16, r.y() + 36 + k * 34, 64, 28), f"A{k + 1}",
+                         fill=(pal.accent if on else pal.surface2), size=12.5)
+                self.caption(p, QRectF(r.x() + 92, r.y() + 36 + k * 34, 140, 28), f"{d[k]} × {d[k + 1]}", 12.5,
+                             pal.text, Qt.AlignmentFlag.AlignLeft | Qt.AlignmentFlag.AlignVCenter, mono=True)
+                if sp is not None and k == sp and on:
+                    self.caption(p, QRectF(r.right() - 90, r.y() + 36 + k * 34, 80, 28), "| k", 12.5, pal.o,
+                                 Qt.AlignmentFlag.AlignRight | Qt.AlignmentFlag.AlignVCenter, mono=True)
+            order = self.val("order") or ""
+            r2 = QRectF(PX, r.bottom() + 14, PW, 110)
+            self.panel(p, r2, self.tx("ds_rule"), "panel:rule", "optimal_substructure")
+            txt = order if order else "m[i,j] = min over k:\n m[i,k] + m[k+1,j] + dᵢ₋₁·dₖ·dⱼ"
+            self.caption(p, r2.adjusted(16, 28, -16, -10), txt, 12.5 if not order else 16, pal.text if not order else pal.i,
+                         Qt.AlignmentFlag.AlignLeft | Qt.AlignmentFlag.AlignVCenter | Qt.TextFlag.TextWordWrap, mono=True)
         elif model == "lcs":
             last = T[-1][-1]
             self.stat(p, QRectF(PX + PW / 2 + 5, 96, PW / 2 - 5, 68), self.tx("st_length"), "·" if last is None else last,
@@ -265,3 +297,86 @@ class FibView(AlgoCanvas):
             txt = f"F{c['n']}" if c["v"] is None else f"F{c['n']}={c['v']}"
             p.drawText(r, Qt.AlignmentFlag.AlignCenter, txt)
             self.hit(r, f"call:{i}", "memoization" if c.get("hit") else "recursion")
+
+
+class RowDPView(AlgoCanvas):
+    """One-dimensional tables: coin change (T[0…A]) and the longest increasing subsequence (a, L)."""
+
+    def _row(self, p, y, vals, labels, title, concept, tag, cur=None, src=(), path=(), lit=None, h=56.0):
+        pal = self.pal
+        n = len(vals)
+        cw = min(72.0, 1080 / max(1, n))
+        x0 = 60 + (1080 - cw * n) / 2
+        self.eyebrow(p, x0, y - 26, title)
+        out = []
+        for k, v in enumerate(vals):
+            r = QRectF(x0 + k * cw + 3, y, cw - 6, h)
+            fill = pal.surface2 if v is not None else pal.bg
+            if k in path:
+                fill = self.mix(pal.surface2, pal.i, 0.5)
+            if k in src:
+                fill = self.mix(pal.surface2, pal.o, 0.5)
+            if lit is not None and k == lit:
+                fill = self.mix(pal.surface2, pal.r, 0.55)
+            if k == cur:
+                fill = pal.accent
+                self.glow(p, r.center(), cw, pal.accent, 0.35)
+            self.box(p, r, "·" if v is None else str(v), fill=fill, size=min(17, cw * 0.32))
+            self.caption(p, QRectF(r.x(), r.bottom() + 3, r.width(), 15), str(labels[k]), 10, pal.faint, mono=True)
+            self.hit(r, f"{tag}:{k}", concept)
+            out.append(r)
+        return out
+
+    def draw(self, p: QPainter) -> None:
+        pal = self.pal
+        if self.trace.model == "coins":
+            T = self.val("table")
+            cell = self.val("cell")
+            src = self.val("src") or []
+            path = self.val("path") or []
+            boxes = self._row(p, 260, T, list(range(len(T))), self.tx("ds_amounts"), "subproblem", "cell", cur=cell, src=src,
+                              path=path)
+            if cell is not None and src:
+                a, b = boxes[src[0]], boxes[cell]
+                y = a.top() - 8
+                pp = QPainterPath(QPointF(a.center().x(), y))
+                pp.cubicTo(QPointF(a.center().x(), y - 50), QPointF(b.center().x(), y - 50), QPointF(b.center().x(), y))
+                p.setPen(QPen(pal.o, 2.2))
+                p.setBrush(Qt.BrushStyle.NoBrush)
+                p.drawPath(pp)
+                self._arrowhead(p, (b.center().x() + 1, y - 12), (b.center().x(), y), pal.o, 8)
+                c = self.val("coin")
+                if c is not None:
+                    self.chip(p, QRectF((a.center().x() + b.center().x()) / 2 - 26, y - 62, 52, 24), f"+{c}", pal.o,
+                              self.ink_on(pal.o), size=12)
+            cs = self.val("coins")
+            r = QRectF(60, 420, 520, 96)
+            self.panel(p, r, self.tx("ds_coins"), "panel:coins", "coin_problem")
+            for k, c in enumerate(cs):
+                on = c == self.val("coin")
+                cr = QRectF(r.x() + 18 + k * 66, r.y() + 34, 52, 52)
+                p.setPen(QPen(pal.o if on else pal.line2, 2))
+                p.setBrush(self.mix(pal.surface2, pal.o, 0.6) if on else pal.surface2)
+                p.drawEllipse(cr)
+                p.setPen(pal.text)
+                p.setFont(MF(16, QFont.Weight.DemiBold))
+                p.drawText(cr, Qt.AlignmentFlag.AlignCenter, str(c))
+            pick = self.val("pick") or []
+            r2 = QRectF(600, 420, 540, 96)
+            self.panel(p, r2, self.tx("ds_used"), "panel:used", "traceback")
+            self.caption(p, r2.adjusted(18, 28, -18, -8), " + ".join(map(str, pick)) if pick else "…", 20,
+                         pal.i if pick else pal.faint, Qt.AlignmentFlag.AlignLeft | Qt.AlignmentFlag.AlignVCenter, mono=True)
+            self.stat(p, QRectF(PX + 40, 24, PW - 40, 68), self.tx("st_amount"), self.val("A"), pal.accent, "stat:A",
+                      "coin_problem")
+        else:
+            a = self.val("a")
+            L = self.val("L")
+            P = self.val("P")
+            i, j = self.val("i", -1), self.val("j", -1)
+            path = self.val("path") or []
+            self._row(p, 200, a, list(range(len(a))), "a", "lis_problem", "val", cur=i, lit=j, path=path)
+            self._row(p, 330, L, list(range(len(L))), "L", "subproblem", "cell", cur=i, src=[j] if j >= 0 else [], path=path)
+            self._row(p, 460, ["—" if x < 0 else x for x in P], list(range(len(P))), "prev", "traceback", "prev", cur=i,
+                      path=path, h=42)
+            best = max(L) if L else 0
+            self.stat(p, QRectF(PX + 40, 24, PW - 40, 68), self.tx("st_length"), best, pal.i, "stat:len", "lis_problem")

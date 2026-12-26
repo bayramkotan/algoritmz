@@ -1,9 +1,9 @@
 [package]
 name = "algoritmz"
-version = "0.0.1"
+version = "0.0.2"
 edition = "2021"
-rust-version = "1.74"
-description = "Learn algorithms by watching them run: the 26 lessons of the algoritmz desktop app (sorting, searching, data structures, graphs, dynamic programming, recursion) with identical results, as a library and a command line."
+rust-version = "1.81"
+description = "Learn algorithms by watching them run: the 42 lessons of the algoritmz desktop app (sorting, searching, data structures, graphs, dynamic programming, recursion, strings, numbers and geometry) with identical results, as a library and a command line."
 license = "MIT"
 authors = ["Bayram Kotan"]
 repository = "https://github.com/bayramkotan/algoritmz"
@@ -21,8 +21,17 @@ path = "rust/lib.rs"
 name = "algoritmz"
 path = "rust/main.rs"
 
+[[bin]]
+name = "algoritmz-window"
+path = "rust/window.rs"
+required-features = ["gui"]
+
+[features]
+gui = ["dep:eframe"]
+
 [dependencies]
 serde_json = { version = "1", features = ["preserve_order"] }
+eframe = { version = "0.31", optional = true, default-features = false, features = ["default_fonts", "glow", "wayland", "x11"] }
 
 [profile.release]
 opt-level = 3

@@ -320,6 +320,110 @@ def draw_glyph(p: QPainter, key: str, r: QRectF, fg: QColor, accent: QColor) -> 
         for i, j in ((1, 0), (3, 1), (0, 2), (2, 3)):
             dot(0.16 + (i + 0.5) * 0.17, 0.16 + (j + 0.5) * 0.17, 0.05, accent)
 
+    elif key == "shell":
+        bars((0.55, 0.3, 0.45, 0.62, 0.25), lit=(0, 3))
+        pen(accent, 0.035)
+        p.drawArc(R(0.24, 0.1, 0.44, 0.22), 20 * 16, 140 * 16)
+    elif key == "counting":
+        p.setPen(Qt.PenStyle.NoPen)
+        for k, h in enumerate((0.2, 0.4, 0.1, 0.3)):
+            p.setBrush(fg)
+            p.drawRoundedRect(R(0.16 + k * 0.18, 0.46 - h, 0.13, h), s * 0.02, s * 0.02)
+        for k in range(4):
+            p.setBrush(accent if k < 3 else fg)
+            p.drawRoundedRect(R(0.16 + k * 0.18, 0.6, 0.13, 0.18), s * 0.02, s * 0.02)
+    elif key in ("avl", "trie"):
+        pts = ([(0.5, 0.22), (0.3, 0.5), (0.7, 0.5), (0.2, 0.78), (0.42, 0.78)] if key == "avl" else
+               [(0.5, 0.2), (0.3, 0.46), (0.7, 0.46), (0.22, 0.74), (0.4, 0.74), (0.7, 0.74)])
+        links = ((0, 1), (0, 2), (1, 3), (1, 4)) if key == "avl" else ((0, 1), (0, 2), (1, 3), (1, 4), (2, 5))
+        pen(fg, 0.035)
+        for a, b in links:
+            p.drawLine(P(*pts[a]), P(*pts[b]))
+        for k, (u, v) in enumerate(pts):
+            dot(u, v, 0.07, accent if (key == "avl" and k == 0) or (key == "trie" and k in (4, 5)) else fg)
+        if key == "avl":
+            pen(accent, 0.035)
+            p.drawArc(R(0.6, 0.12, 0.26, 0.26), 90 * 16, -200 * 16)
+    elif key == "unionfind":
+        pen(fg, 0.035)
+        for a, b in (((0.3, 0.3), (0.2, 0.62)), ((0.3, 0.3), (0.42, 0.62)), ((0.72, 0.36), (0.72, 0.66))):
+            p.drawLine(P(*a), P(*b))
+        pen(accent, 0.035)
+        p.drawLine(P(0.42, 0.3), P(0.62, 0.34))
+        for u, v, c in ((0.3, 0.3, accent), (0.2, 0.62, fg), (0.42, 0.62, fg), (0.72, 0.36, accent), (0.72, 0.66, fg)):
+            dot(u, v, 0.07, c)
+    elif key in ("bellman", "floyd", "prim"):
+        pts = {"a": (0.2, 0.5), "b": (0.45, 0.24), "c": (0.45, 0.76), "d": (0.78, 0.5)}
+        edges = [("a", "b"), ("a", "c"), ("b", "d"), ("c", "d"), ("b", "c")]
+        lit = {"bellman": [("a", "c"), ("c", "d")], "floyd": [("a", "b"), ("b", "d")],
+               "prim": [("a", "b"), ("b", "c"), ("c", "d")]}[key]
+        for u, v in edges:
+            on = (u, v) in lit
+            pen(accent if on else fg, 0.04 if on else 0.025)
+            p.drawLine(P(*pts[u]), P(*pts[v]))
+        for k, (u, v) in pts.items():
+            dot(u, v, 0.07, accent if k == ("b" if key == "floyd" else "a") else fg)
+    elif key in ("coins", "lis"):
+        p.setPen(Qt.PenStyle.NoPen)
+        for k in range(5):
+            p.setBrush(accent if (key == "coins" and k == 4) or (key == "lis" and k in (0, 2, 3)) else fg)
+            if key == "coins":
+                p.drawRoundedRect(R(0.1 + k * 0.16, 0.6, 0.13, 0.14), s * 0.02, s * 0.02)
+            else:
+                h = (0.2, 0.5, 0.35, 0.55, 0.3)[k]
+                p.drawRoundedRect(R(0.14 + k * 0.15, 0.8 - h, 0.11, h), s * 0.02, s * 0.02)
+        if key == "coins":
+            pen(accent, 0.04)
+            p.drawEllipse(P(0.36, 0.34), s * 0.11, s * 0.11)
+            p.drawEllipse(P(0.62, 0.34), s * 0.11, s * 0.11)
+    elif key == "matrixchain":
+        p.setPen(Qt.PenStyle.NoPen)
+        for i in range(4):
+            for j in range(i, 4):
+                p.setBrush(accent if j == 3 and i == 0 else fg)
+                p.drawRoundedRect(R(0.16 + j * 0.17, 0.16 + i * 0.17, 0.14, 0.14), s * 0.02, s * 0.02)
+    elif key == "sudoku":
+        p.setPen(Qt.PenStyle.NoPen)
+        for i in range(4):
+            for j in range(4):
+                c = QColor(fg)
+                c.setAlphaF(0.45 if ((i // 2) + (j // 2)) % 2 == 0 else 0.25)
+                p.setBrush(accent if (i, j) in ((1, 2), (3, 0)) else c)
+                p.drawRoundedRect(R(0.15 + i * 0.18, 0.15 + j * 0.18, 0.15, 0.15), s * 0.02, s * 0.02)
+    elif key in ("rabinkarp", "boyermoore"):
+        p.setPen(Qt.PenStyle.NoPen)
+        for k in range(5):
+            p.setBrush(accent if (key == "rabinkarp" and k in (2, 3)) or (key == "boyermoore" and k == 4) else fg)
+            p.drawRoundedRect(R(0.12 + k * 0.155, 0.3, 0.12, 0.14), s * 0.02, s * 0.02)
+        if key == "rabinkarp":
+            pen(accent, 0.035)
+            p.drawRoundedRect(R(0.4, 0.26, 0.33, 0.22), s * 0.04, s * 0.04)
+            p.drawText(R(0.3, 0.56, 0.5, 0.26), Qt.AlignmentFlag.AlignCenter, "#")
+        else:
+            arrow((0.8, 0.66), (0.3, 0.66), accent)
+    elif key == "sieve":
+        p.setPen(Qt.PenStyle.NoPen)
+        for i in range(4):
+            for j in range(4):
+                v = j * 4 + i + 1
+                prime = v in (2, 3, 5, 7, 11, 13)
+                c = QColor(fg)
+                c.setAlphaF(1.0 if prime else 0.25)
+                p.setBrush(accent if prime else c)
+                p.drawRoundedRect(R(0.15 + i * 0.18, 0.15 + j * 0.18, 0.15, 0.15), s * 0.02, s * 0.02)
+    elif key == "hull":
+        pen(accent, 0.04)
+        poly = [(0.2, 0.6), (0.4, 0.22), (0.78, 0.34), (0.74, 0.76), (0.36, 0.8)]
+        path = QPainterPath(P(*poly[0]))
+        for q in poly[1:]:
+            path.lineTo(P(*q))
+        path.closeSubpath()
+        p.drawPath(path)
+        for u, v in poly:
+            dot(u, v, 0.055, accent)
+        for u, v in ((0.46, 0.5), (0.58, 0.6), (0.52, 0.38)):
+            dot(u, v, 0.045, fg)
+
 
 class TopicCard(QAbstractButton):
     def __init__(self, key: str, title: str, sub: str, parent=None) -> None:

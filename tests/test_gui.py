@@ -87,3 +87,67 @@ def test_exports(app, tmp_path):
     pages = ex.save_pdf(view, str(tmp_path / "a.pdf"), topic="quick", lang="tr", params=topics.defaults("quick"),
                         custom=False)
     assert pages >= 3 and (tmp_path / "a.pdf").stat().st_size > 1000
+
+
+def test_every_language_opens(app, tmp_path):
+    from algoritmz.core.i18n import LANGS
+    from algoritmz.gui.main_window import MainWindow
+    from algoritmz.settings import Settings
+    s = Settings(tmp_path / "s.json")
+    s["lang"] = "en"
+    w = MainWindow(s)
+    w.show()
+    for code in LANGS:
+        w.set_lang(code)
+        w.select_topic("quick")
+        w.player.seek(5, animate=False)
+        app.processEvents()
+    w.close()
+
+
+def test_code_panel_lab_and_editors(app, tmp_path):
+    from algoritmz.gui.editors import ArrayEditor, GraphEditor, GridEditor
+    from algoritmz.gui.lab_dialog import LabDialog
+    from algoritmz.gui.main_window import MainWindow
+    from algoritmz.settings import Settings
+    s = Settings(tmp_path / "s.json")
+    s["lang"] = "tr"
+    w = MainWindow(s)
+    w.show()
+    w.select_topic("bubble")
+    w.player.seek(3, animate=False)
+    w._on_index(3)
+    assert w.code.canvas.cur >= 0
+    w.code.set_kind("python")
+    assert w.code.canvas.cur >= 0
+    for _ in range(4):
+        w.lesson._q_move(1)
+    d = LabDialog("tr", w.pal, w)
+    d.race.toggle()
+    for _ in range(400):
+        d.race.tick()
+    assert all(ln.done for ln in d.race.lanes) and sorted(ln.place for ln in d.race.lanes)[0] == 1
+    d.curves.metric.setCurrentIndex(2)
+    d.curves.log.setChecked(True)
+    d.close()
+    e = ArrayEditor("tr", w.pal, [5, 3, 8], 0, 99, 20, w)
+    e.text.setText("9; 1, 4\n7")
+    e._from_text()
+    assert e.values() == [9, 1, 4, 7]
+    e.close()
+    w.select_topic("dijkstra")
+    g = w.trace.meta["graph"]
+    ge = GraphEditor("tr", w.pal, {"pos": dict(g["pos"]), "edges": [list(x) for x in g["edges"]]}, False, False, {}, w)
+    ge.canvas.connect("A", "G")
+    ge.canvas.set_weight(1)
+    w._set_param("custom", ge.data())
+    assert w.trace.meta["result"]["dist"]["G"] == 1
+    w._set_param("graph", "tree")                  # a built-in graph replaces your own
+    assert "custom" not in s["params"]["dijkstra"]
+    ge.close()
+    gr = GridEditor("tr", w.pal, {"walls": [], "start": [0, 0], "goal": [3, 0]}, w)
+    w.select_topic("astar")
+    w._set_param("grid", gr.data())
+    assert w.trace.meta["result"]["length"] == 3
+    gr.close()
+    w.close()

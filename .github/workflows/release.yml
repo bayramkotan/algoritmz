@@ -92,8 +92,42 @@ jobs:
             dist/*.zip
           if-no-files-found: error
 
+  # ------------------------------------------------------------------ native Rust window (sorting chapter)
+  window:
+    needs: test
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-22.04
+            name: algoritmz-window-linux
+            exe: algoritmz-window
+          - os: windows-latest
+            name: algoritmz-window-windows.exe
+            exe: algoritmz-window.exe
+          - os: macos-latest
+            name: algoritmz-window-macos
+            exe: algoritmz-window
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ env.REF }}
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Build the window
+        shell: bash
+        run: |
+          cargo build --release --locked --features gui --bin algoritmz-window
+          mkdir -p dist
+          cp "target/release/${{ matrix.exe }}" "dist/${{ matrix.name }}"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: ${{ matrix.name }}
+          path: dist/${{ matrix.name }}
+          if-no-files-found: error
+
   github-release:
-    needs: build
+    needs: [build, window]
     runs-on: ubuntu-latest
     permissions:
       contents: write

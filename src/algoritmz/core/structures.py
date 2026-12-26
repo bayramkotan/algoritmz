@@ -437,3 +437,281 @@ def build_hashtable(size=8, seed=11, array="", buckets=7, method="chain") -> Tra
     rec.add("ht_done", f"α = n / m = {len(keys)} / {m} = {load:.2f}   ·   collisions = {collisions}", "load_factor",
             n=len(keys), m=m, a=f"{load:.2f}", c=collisions)
     return rec.trace("hashtable", result={"table": table, "collisions": collisions, "probes": probes})
+
+
+# ====================================================================== AVL tree
+def build_avl(size=9, seed=5, array="", order="sorted") -> Trace:
+    if array and array.strip():
+        from .sorting import parse_array
+        keys = []
+        for v in parse_array(array):
+            if v not in keys:
+                keys.append(v)
+    else:
+        keys = distinct_keys(max(2, min(15, int(size))), seed)
+        if order == "sorted":
+            keys.sort()
+    T: dict[int, dict] = {}
+    root: list[int | None] = [None]
+    rot = [0]
+    rec = Recorder(tree={}, root=None, cur=None, path=[], new=None, gone=None, succ=None, keys=list(keys), done=0,
+                   pivot=None, hl=[])
+
+    def h(x) -> int:
+        return 0 if x is None else T[x]["h"]
+
+    def fix(x) -> None:
+        T[x]["h"] = 1 + max(h(T[x]["l"]), h(T[x]["r"]))
+
+    def bf(x) -> int:
+        return h(T[x]["l"]) - h(T[x]["r"])
+
+    def snap(**kv) -> None:
+        rec.set(tree={str(k): {"l": v["l"], "r": v["r"], "h": v["h"], "b": bf(k)} for k, v in T.items()}, root=root[0], **kv)
+
+    def rot_right(y):
+        x = T[y]["l"]
+        T[y]["l"] = T[x]["r"]
+        T[x]["r"] = y
+        fix(y)
+        fix(x)
+        return x
+
+    def rot_left(x):
+        y = T[x]["r"]
+        T[x]["r"] = T[y]["l"]
+        T[y]["l"] = x
+        fix(x)
+        fix(y)
+        return y
+
+    def relink(parent, old, new) -> None:
+        if parent is None:
+            root[0] = new
+        elif T[parent]["l"] == old:
+            T[parent]["l"] = new
+        else:
+            T[parent]["r"] = new
+
+    snap()
+    rec.add("av_start", "keys = [" + ", ".join(map(str, keys)) + "]   ·   |h(L) − h(R)| ≤ 1", "avl_balance", n=len(keys))
+    for k, key in enumerate(keys):
+        rec.t = k
+        path: list[int] = []
+        c = root[0]
+        while c is not None:
+            path.append(c)
+            snap(cur=c, path=list(path), new=None, hl=[], done=k)
+            rec.add("av_cmp", f"{key} {'<' if key < c else '>'} {c}", "bst_property", active=[f"node:{c}"], v=key, c=c,
+                    side="l" if key < c else "r")
+            c = T[c]["l"] if key < c else T[c]["r"]
+        T[key] = {"l": None, "r": None, "h": 1}
+        if not path:
+            root[0] = key
+        elif key < path[-1]:
+            T[path[-1]]["l"] = key
+        else:
+            T[path[-1]]["r"] = key
+        snap(cur=None, path=path + [key], new=key, hl=[], done=k + 1)
+        rec.add("av_insert", f"insert({key})", "bst_property", active=[f"node:{key}"], v=key)
+        # walk back up, fixing heights and rotating where the balance breaks
+        for depth in range(len(path) - 1, -1, -1):
+            x = path[depth]
+            parent = path[depth - 1] if depth > 0 else None
+            fix(x)
+            b = bf(x)
+            if abs(b) <= 1:
+                continue
+            snap(cur=x, path=[], new=None, hl=[x], done=k + 1)
+            rec.add("av_unbalanced", f"bf({x}) = h(L) − h(R) = {b}", "avl_balance", active=[f"node:{x}"], v=x, b=b)
+            rot[0] += 1
+            if b > 1 and key < T[x]["l"]:
+                kind, top = "ll", rot_right(x)
+            elif b < -1 and key > T[x]["r"]:
+                kind, top = "rr", rot_left(x)
+            elif b > 1:
+                T[x]["l"] = rot_left(T[x]["l"])
+                kind, top = "lr", rot_right(x)
+            else:
+                T[x]["r"] = rot_right(T[x]["r"])
+                kind, top = "rl", rot_left(x)
+            relink(parent, x, top)
+            snap(cur=None, path=[], new=None, hl=[top], done=k + 1, pivot=top)
+            rec.add("av_rot_" + kind, f"{kind.upper()}: {x} → {top}", "avl_rotation", active=[f"node:{top}"], v=x, top=top)
+            rec.set(pivot=None)
+            break
+    rec.t = len(keys)
+
+    def inorder(x, out):
+        if x is not None:
+            inorder(T[x]["l"], out)
+            out.append(x)
+            inorder(T[x]["r"], out)
+        return out
+
+    ino = inorder(root[0], [])
+    snap(cur=None, path=[], new=None, hl=[])
+    rec.add("av_done", f"h = {h(root[0])}   ·   n = {len(ino)}   ·   rotations = {rot[0]}", "tree_height", h=h(root[0]),
+            n=len(ino), r=rot[0])
+    return rec.trace("avl", result={"inorder": ino, "height": h(root[0]), "root": root[0], "rotations": rot[0]})
+
+
+# ====================================================================== trie
+TRIE_WORDS = "car, cat, cart, care, dog, do, dot"
+TRIE_FIND = "cat, ca, cow, dot"
+
+
+def parse_words(text: str, default: str) -> list[str]:
+    words = [w.strip().lower() for w in (text or default).replace(";", ",").split(",")]
+    words = [w for w in words if w]
+    if not words or any(len(w) > 12 or not all(ch.isalpha() for ch in w) for w in words):
+        raise OpsError("words_bad")
+    return words[:12]
+
+
+def build_trie(words="", find="") -> Trace:
+    ws = parse_words(words, TRIE_WORDS)
+    qs = parse_words(find, TRIE_FIND)
+    nodes: dict[int, dict] = {0: {"ch": "", "kids": {}, "end": False, "p": None}}
+    rec = Recorder(nodes={}, cur=None, path=[], word="", pos=-1, words=ws, finds=qs, done=0, mode="insert", new=None,
+                   res=[])
+
+    def snap(**kv) -> None:
+        rec.set(nodes={str(k): {"ch": v["ch"], "kids": dict(v["kids"]), "end": v["end"], "p": v["p"]}
+                       for k, v in nodes.items()}, **kv)
+
+    snap()
+    rec.add("tr_start", "words = [" + ", ".join(ws) + "]", "trie_idea", n=len(ws))
+    for k, w in enumerate(ws):
+        rec.t = k
+        c = 0
+        path = [0]
+        for i, ch in enumerate(w):
+            if ch in nodes[c]["kids"]:
+                c = nodes[c]["kids"][ch]
+                path.append(c)
+                snap(cur=c, path=list(path), word=w, pos=i, new=None, done=k)
+                rec.add("tr_walk", f"\"{w[:i + 1]}\": '{ch}' ✓", "shared_prefix", active=[f"node:{c}"], w=w, ch=ch,
+                        pre=w[:i + 1])
+            else:
+                nid = len(nodes)
+                nodes[nid] = {"ch": ch, "kids": {}, "end": False, "p": c}
+                nodes[c]["kids"][ch] = nid
+                c = nid
+                path.append(c)
+                snap(cur=c, path=list(path), word=w, pos=i, new=nid, done=k)
+                rec.add("tr_new", f"\"{w[:i + 1]}\": new '{ch}'", "trie_idea", active=[f"node:{c}"], w=w, ch=ch,
+                        pre=w[:i + 1])
+        nodes[c]["end"] = True
+        snap(cur=c, path=list(path), word=w, pos=len(w), new=None, done=k + 1)
+        rec.add("tr_end", f"end(\"{w}\") = ✓", "trie_idea", active=[f"node:{c}"], w=w)
+    res = []
+    for k, q in enumerate(qs):
+        rec.t = len(ws) + k
+        c = 0
+        path = [0]
+        ok = True
+        for i, ch in enumerate(q):
+            if ch not in nodes[c]["kids"]:
+                snap(cur=c, path=list(path), word=q, pos=i, mode="find", new=None)
+                rec.add("tr_miss", f"\"{q}\": '{ch}' ✗", "trie_search", active=[f"node:{c}"], w=q, ch=ch)
+                ok = False
+                break
+            c = nodes[c]["kids"][ch]
+            path.append(c)
+            snap(cur=c, path=list(path), word=q, pos=i, mode="find", new=None)
+            rec.add("tr_find", f"\"{q[:i + 1]}\" ✓", "trie_search", active=[f"node:{c}"], w=q, pre=q[:i + 1])
+        if ok and nodes[c]["end"]:
+            res.append("word")
+            rec.add("tr_found", f"\"{q}\" ∈ words   ·   {len(q)} steps", "trie_search", active=[f"node:{c}"], w=q, k=len(q))
+        elif ok:
+            res.append("prefix")
+            rec.add("tr_prefix", f"\"{q}\": prefix, not a word", "shared_prefix", active=[f"node:{c}"], w=q)
+        else:
+            res.append("none")
+        rec.set(res=list(res))
+    rec.t = len(ws) + len(qs)
+    letters = sum(len(w) for w in ws)
+    snap(cur=None, path=[], word="", pos=-1, mode="done", new=None)
+    rec.add("tr_done", f"nodes = {len(nodes) - 1}   ·   letters = {letters}", "shared_prefix", n=len(nodes) - 1, l=letters)
+    return rec.trace("trie", result={"nodes": len(nodes) - 1, "results": res})
+
+
+# ====================================================================== union-find
+UF_OPS = "union 0 1, union 2 3, union 1 3, find 3, union 4 5, union 6 7, union 5 7, find 7, union 3 7, find 6"
+
+
+def parse_uf(text: str, n: int) -> list[tuple]:
+    out = []
+    for chunk in (text or UF_OPS).replace(";", ",").split(","):
+        words = chunk.strip().lower().split()
+        if not words:
+            continue
+        op = {"union": "union", "birleştir": "union", "birlestir": "union", "find": "find", "bul": "find"}.get(words[0])
+        try:
+            nums = [int(w) for w in words[1:]]
+        except ValueError:
+            raise OpsError("ops_bad") from None
+        if op is None or len(nums) != (2 if op == "union" else 1) or any(not 0 <= v < n for v in nums):
+            raise OpsError("ops_bad")
+        out.append((op, *nums))
+    if not out:
+        raise OpsError("ops_bad")
+    return out[:20]
+
+
+def build_unionfind(n=8, ops="") -> Trace:
+    n = max(2, min(12, int(n)))
+    seq = parse_uf(ops, n)
+    parent = list(range(n))
+    rank = [0] * n
+    rec = Recorder(parent=list(parent), rank=list(rank), cur=None, path=[], roots=[], n=n, finds=[], edge=None)
+    rec.add("uf_start", f"parent[i] = i   ·   n = {n}", "disjoint_sets", n=n)
+    finds = []
+
+    def find(x: int) -> int:
+        path = [x]
+        rec.set(cur=x, path=list(path), roots=[], edge=None)
+        rec.add("uf_find", f"find({x})", "union_find", active=[f"node:{x}"], x=x)
+        while parent[path[-1]] != path[-1]:
+            path.append(parent[path[-1]])
+            rec.set(cur=path[-1], path=list(path))
+            rec.add("uf_up", f"parent[{path[-2]}] = {path[-1]}", "union_find", active=[f"node:{path[-1]}"], a=path[-2],
+                    b=path[-1])
+        r = path[-1]
+        moved = [v for v in path[:-1] if parent[v] != r]
+        for v in path[:-1]:
+            parent[v] = r
+        if moved:
+            rec.set(parent=list(parent), cur=r, roots=[r])
+            rec.add("uf_compress", f"parent[{', '.join(map(str, moved))}] ← {r}", "path_compression", active=[f"node:{r}"],
+                    r=r, m=", ".join(map(str, moved)))
+        return r
+
+    for k, op in enumerate(seq):
+        rec.t = k
+        if op[0] == "find":
+            r = find(op[1])
+            finds.append(r)
+            rec.set(finds=list(finds), roots=[r], cur=r)
+            rec.add("uf_root", f"find({op[1]}) = {r}", "union_find", active=[f"node:{r}"], x=op[1], r=r)
+            continue
+        a, b = op[1], op[2]
+        ra, rb = find(a), find(b)
+        if ra == rb:
+            rec.set(roots=[ra], cur=None)
+            rec.add("uf_same", f"find({a}) = find({b}) = {ra}", "disjoint_sets", a=a, b=b, r=ra)
+            continue
+        if rank[ra] < rank[rb]:
+            ra, rb = rb, ra
+        parent[rb] = ra
+        if rank[ra] == rank[rb]:
+            rank[ra] += 1
+        rec.set(parent=list(parent), rank=list(rank), roots=[ra], cur=None, path=[], edge=[rb, ra])
+        rec.add("uf_union", f"parent[{rb}] ← {ra}   ·   rank({ra}) = {rank[ra]}", "union_rank", active=[f"node:{rb}"],
+                a=a, b=b, ra=ra, rb=rb, k=rank[ra])
+    rec.t = len(seq)
+    sets = sum(1 for i in range(n) if parent[i] == i)
+    rec.set(cur=None, path=[], roots=[i for i in range(n) if parent[i] == i], edge=None)
+    rec.add("uf_done", f"sets = {sets}", "disjoint_sets", k=sets)
+    return rec.trace("unionfind", result={"parent": list(parent), "sets": sets, "finds": finds})

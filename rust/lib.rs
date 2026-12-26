@@ -1,4 +1,4 @@
-//! algoritmz for Rust: the same 26 algorithm runs as the Python desktop app.
+//! algoritmz for Rust: the same 42 algorithm runs as the Python desktop app.
 //!
 //! Every function returns the result of the desktop lesson (comparisons, swaps, visit orders,
 //! tables, paths) as JSON, so the Python, JavaScript and Rust packages can be checked against
@@ -7,15 +7,19 @@
 use serde_json::{json, Map, Value};
 use std::collections::{BTreeMap, HashMap, HashSet};
 
+pub mod frames;
+
 pub const VERSION: &str = env!("CARGO_PKG_VERSION");
 
-pub const CHAPTERS: [(&str, &[&str]); 6] = [
-    ("sort", &["bubble", "selection", "insertion", "merge", "quick", "heap", "radix"]),
+pub const CHAPTERS: [(&str, &[&str]); 8] = [
+    ("sort", &["bubble", "selection", "insertion", "shell", "merge", "quick", "heap", "counting", "radix"]),
     ("search", &["linear", "binary"]),
-    ("ds", &["stackqueue", "linkedlist", "bst", "hashtable"]),
-    ("graph", &["bfs", "dfs", "dijkstra", "astar", "mst", "topo"]),
-    ("dp", &["fib", "knapsack", "lcs", "editdist"]),
-    ("rec", &["hanoi", "nqueens", "kmp"]),
+    ("ds", &["stackqueue", "linkedlist", "bst", "avl", "trie", "hashtable", "unionfind"]),
+    ("graph", &["bfs", "dfs", "dijkstra", "bellman", "floyd", "astar", "mst", "prim", "topo"]),
+    ("dp", &["fib", "coins", "lis", "knapsack", "lcs", "editdist", "matrixchain"]),
+    ("rec", &["hanoi", "nqueens", "sudoku"]),
+    ("str", &["kmp", "rabinkarp", "boyermoore"]),
+    ("math", &["sieve", "hull"]),
 ];
 
 pub fn topics() -> Vec<&'static str> {
@@ -1124,6 +1128,743 @@ pub fn kmp(p: &P) -> Result<Value, String> {
     Ok(json!({"lps": lps, "found": found, "cmp": cmp}))
 }
 
+// ------------------------------------------------------------------ v0.0.2: sixteen more algorithms
+pub fn shell(p: &P) -> Result<Value, String> {
+    let mut a = make_array(p, 12)?;
+    let n = a.len();
+    let (mut cmp, mut swp) = (0, 0);
+    let mut gap = n / 2;
+    while gap > 0 {
+        for i in gap..n {
+            let mut j = i;
+            while j >= gap {
+                cmp += 1;
+                if a[j - gap] <= a[j] {
+                    break;
+                }
+                a.swap(j - gap, j);
+                swp += 1;
+                j -= gap;
+            }
+        }
+        gap /= 2;
+    }
+    Ok(sorted_result(a, cmp, swp))
+}
+
+pub fn make_small_array(p: &P) -> Result<Vec<i64>, String> {
+    let text = p.str("array", "");
+    if !text.trim().is_empty() {
+        let a = parse_array(&text)?;
+        if a.iter().max().unwrap() - a.iter().min().unwrap() > 20 {
+            return Err("arr_span".into());
+        }
+        return Ok(a);
+    }
+    let n = clamp(p.int("size", 10), 2, 20) as usize;
+    let mut r = Rng::new(p.int("seed", 7) as u32);
+    let mut a: Vec<i64> = (0..n).map(|_| r.below(10) as i64).collect();
+    match p.str("order", "random").as_str() {
+        "sorted" => a.sort(),
+        "reversed" => a.sort_by(|x, y| y.cmp(x)),
+        _ => {}
+    }
+    Ok(a)
+}
+
+pub fn counting(p: &P) -> Result<Value, String> {
+    let a = make_small_array(p)?;
+    let n = a.len();
+    let lo = *a.iter().min().unwrap();
+    let k = (a.iter().max().unwrap() - lo + 1) as usize;
+    let mut c = vec![0usize; k];
+    let mut out = vec![0i64; n];
+    let mut swp = 0;
+    for &v in &a {
+        c[(v - lo) as usize] += 1;
+        swp += 1;
+    }
+    for j in 1..k {
+        c[j] += c[j - 1];
+    }
+    for i in (0..n).rev() {
+        let b = (a[i] - lo) as usize;
+        c[b] -= 1;
+        out[c[b]] = a[i];
+        swp += 1;
+    }
+    Ok(sorted_result(out, 0, swp))
+}
+
+#[derive(Clone, Copy)]
+struct Avl {
+    l: Option<i64>,
+    r: Option<i64>,
+    h: i64,
+}
+
+pub fn avl(p: &P) -> Result<Value, String> {
+    let text = p.str("array", "");
+    let mut keys = keys_of(p, 9, 5, 15)?;
+    if text.trim().is_empty() && p.str("order", "sorted") == "sorted" {
+        keys.sort();
+    }
+    let mut t: HashMap<i64, Avl> = HashMap::new();
+    let mut root: Option<i64> = None;
+    let mut rot = 0;
+    fn h(t: &HashMap<i64, Avl>, x: Option<i64>) -> i64 {
+        x.map_or(0, |k| t[&k].h)
+    }
+    fn fix(t: &mut HashMap<i64, Avl>, x: i64) {
+        let n = t[&x];
+        t.get_mut(&x).unwrap().h = 1 + h(t, n.l).max(h(t, n.r));
+    }
+    fn rot_r(t: &mut HashMap<i64, Avl>, y: i64) -> i64 {
+        let x = t[&y].l.unwrap();
+        t.get_mut(&y).unwrap().l = t[&x].r;
+        t.get_mut(&x).unwrap().r = Some(y);
+        fix(t, y);
+        fix(t, x);
+        x
+    }
+    fn rot_l(t: &mut HashMap<i64, Avl>, x: i64) -> i64 {
+        let y = t[&x].r.unwrap();
+        t.get_mut(&x).unwrap().r = t[&y].l;
+        t.get_mut(&y).unwrap().l = Some(x);
+        fix(t, x);
+        fix(t, y);
+        y
+    }
+    for &key in &keys {
+        let mut path = Vec::new();
+        let mut c = root;
+        while let Some(k) = c {
+            path.push(k);
+            c = if key < k { t[&k].l } else { t[&k].r };
+        }
+        t.insert(key, Avl { l: None, r: None, h: 1 });
+        match path.last() {
+            None => root = Some(key),
+            Some(&last) => {
+                if key < last {
+                    t.get_mut(&last).unwrap().l = Some(key);
+                } else {
+                    t.get_mut(&last).unwrap().r = Some(key);
+                }
+            }
+        }
+        for d in (0..path.len()).rev() {
+            let x = path[d];
+            let parent = if d > 0 { Some(path[d - 1]) } else { None };
+            fix(&mut t, x);
+            let b = h(&t, t[&x].l) - h(&t, t[&x].r);
+            if b.abs() <= 1 {
+                continue;
+            }
+            rot += 1;
+            let top = if b > 1 && key < t[&x].l.unwrap() {
+                rot_r(&mut t, x)
+            } else if b < -1 && key > t[&x].r.unwrap() {
+                rot_l(&mut t, x)
+            } else if b > 1 {
+                let xl = t[&x].l.unwrap();
+                let l = rot_l(&mut t, xl);
+                t.get_mut(&x).unwrap().l = Some(l);
+                rot_r(&mut t, x)
+            } else {
+                let xr = t[&x].r.unwrap();
+                let r = rot_r(&mut t, xr);
+                t.get_mut(&x).unwrap().r = Some(r);
+                rot_l(&mut t, x)
+            };
+            match parent {
+                None => root = Some(top),
+                Some(pk) => {
+                    if t[&pk].l == Some(x) {
+                        t.get_mut(&pk).unwrap().l = Some(top);
+                    } else {
+                        t.get_mut(&pk).unwrap().r = Some(top);
+                    }
+                }
+            }
+            break;
+        }
+    }
+    fn walk(t: &HashMap<i64, Avl>, x: Option<i64>, out: &mut Vec<i64>) {
+        if let Some(k) = x {
+            walk(t, t[&k].l, out);
+            out.push(k);
+            walk(t, t[&k].r, out);
+        }
+    }
+    let mut ino = Vec::new();
+    walk(&t, root, &mut ino);
+    Ok(json!({"inorder": ino, "height": h(&t, root), "root": root, "rotations": rot}))
+}
+
+pub fn parse_words(text: &str, def: &str) -> Result<Vec<String>, String> {
+    let src = if text.is_empty() { def } else { text };
+    let words: Vec<String> =
+        src.replace(';', ",").split(',').map(|w| w.trim().to_lowercase()).filter(|w| !w.is_empty()).collect();
+    if words.is_empty() || words.iter().any(|w| w.chars().count() > 12 || !w.chars().all(char::is_alphabetic)) {
+        return Err("words_bad".into());
+    }
+    Ok(words.into_iter().take(12).collect())
+}
+
+pub fn trie(p: &P) -> Result<Value, String> {
+    let ws = parse_words(&p.str("words", ""), "car, cat, cart, care, dog, do, dot")?;
+    let qs = parse_words(&p.str("find", ""), "cat, ca, cow, dot")?;
+    let mut kids: Vec<HashMap<char, usize>> = vec![HashMap::new()];
+    let mut end = vec![false];
+    for w in &ws {
+        let mut c = 0;
+        for ch in w.chars() {
+            c = match kids[c].get(&ch) {
+                Some(&k) => k,
+                None => {
+                    kids.push(HashMap::new());
+                    end.push(false);
+                    let k = kids.len() - 1;
+                    kids[c].insert(ch, k);
+                    k
+                }
+            };
+        }
+        end[c] = true;
+    }
+    let results: Vec<&str> = qs
+        .iter()
+        .map(|q| {
+            let mut c = 0;
+            for ch in q.chars() {
+                match kids[c].get(&ch) {
+                    Some(&k) => c = k,
+                    None => return "none",
+                }
+            }
+            if end[c] {
+                "word"
+            } else {
+                "prefix"
+            }
+        })
+        .collect();
+    Ok(json!({"nodes": kids.len() - 1, "results": results}))
+}
+
+pub const UF_OPS: &str =
+    "union 0 1, union 2 3, union 1 3, find 3, union 4 5, union 6 7, union 5 7, find 7, union 3 7, find 6";
+
+pub fn parse_uf(text: &str, n: i64) -> Result<Vec<(bool, Vec<usize>)>, String> {
+    let src = if text.is_empty() { UF_OPS } else { text };
+    let mut out = Vec::new();
+    for chunk in src.replace(';', ",").split(',') {
+        let low = chunk.trim().to_lowercase();
+        let words: Vec<&str> = low.split_whitespace().collect();
+        if words.is_empty() {
+            continue;
+        }
+        let union = match words[0] {
+            "union" | "birleştir" | "birlestir" => true,
+            "find" | "bul" => false,
+            _ => return Err("ops_bad".into()),
+        };
+        let mut nums = Vec::new();
+        for w in &words[1..] {
+            nums.push(w.parse::<i64>().map_err(|_| "ops_bad".to_string())?);
+        }
+        if nums.len() != if union { 2 } else { 1 } || nums.iter().any(|&v| v < 0 || v >= n) {
+            return Err("ops_bad".into());
+        }
+        out.push((union, nums.into_iter().map(|v| v as usize).collect()));
+    }
+    if out.is_empty() {
+        return Err("ops_bad".into());
+    }
+    out.truncate(20);
+    Ok(out)
+}
+
+pub fn unionfind(p: &P) -> Result<Value, String> {
+    let n = clamp(p.int("n", 8), 2, 12);
+    let seq = parse_uf(&p.str("ops", ""), n)?;
+    let n = n as usize;
+    let mut parent: Vec<usize> = (0..n).collect();
+    let mut rank = vec![0; n];
+    let mut finds = Vec::new();
+    fn find(parent: &mut [usize], x: usize) -> usize {
+        let mut path = vec![x];
+        while parent[*path.last().unwrap()] != *path.last().unwrap() {
+            path.push(parent[*path.last().unwrap()]);
+        }
+        let r = *path.last().unwrap();
+        for &v in &path[..path.len() - 1] {
+            parent[v] = r;
+        }
+        r
+    }
+    for (union, nums) in seq {
+        if !union {
+            finds.push(find(&mut parent, nums[0]));
+            continue;
+        }
+        let (mut ra, mut rb) = (find(&mut parent, nums[0]), find(&mut parent, nums[1]));
+        if ra == rb {
+            continue;
+        }
+        if rank[ra] < rank[rb] {
+            std::mem::swap(&mut ra, &mut rb);
+        }
+        parent[rb] = ra;
+        if rank[ra] == rank[rb] {
+            rank[ra] += 1;
+        }
+    }
+    let sets = (0..n).filter(|&i| parent[i] == i).count();
+    Ok(json!({"parent": parent, "sets": sets, "finds": finds}))
+}
+
+const INF: i64 = 1_000_000_000;
+
+pub fn wd_edges(name: &str) -> Vec<Edge> {
+    match name {
+        "negcycle" => vec![("S", "A", 4), ("S", "B", 5), ("A", "C", 2), ("C", "B", -6), ("B", "A", 3), ("C", "D", 1)],
+        "five" => vec![("A", "B", 3), ("A", "C", 8), ("A", "E", -4), ("B", "D", 1), ("B", "E", 7), ("C", "B", 4),
+                       ("D", "A", 2), ("D", "C", -5), ("E", "D", 6)],
+        _ => vec![("S", "A", 6), ("S", "B", 7), ("A", "C", 5), ("A", "D", -4), ("A", "B", 8), ("B", "C", -3),
+                  ("B", "D", 9), ("C", "A", -2), ("D", "E", 7), ("C", "E", 3), ("D", "S", 2)],
+    }
+}
+
+fn wd_nodes(es: &[Edge]) -> Vec<String> {
+    let mut nodes: Vec<String> = es.iter().flat_map(|e| [e.0.to_string(), e.1.to_string()]).collect();
+    nodes.sort();
+    nodes.dedup();
+    nodes
+}
+
+pub fn bellman(p: &P) -> Result<Value, String> {
+    let mut es = wd_edges(&p.str("graph", "neg"));
+    let nodes = wd_nodes(&es);
+    let s = p.str("start", "S");
+    let s = if nodes.contains(&s) { s } else { nodes[0].clone() };
+    es.sort_by(|a, b| (a.0, a.1).cmp(&(b.0, b.1)));
+    let mut dist: BTreeMap<String, i64> = nodes.iter().map(|u| (u.clone(), INF)).collect();
+    dist.insert(s, 0);
+    let mut rounds = 0;
+    for r in 1..nodes.len() {
+        rounds = r;
+        let mut changed = false;
+        for &(u, v, w) in &es {
+            if dist[u] >= INF {
+                continue;
+            }
+            if dist[u] + w < dist[v] {
+                let nd = dist[u] + w;
+                dist.insert(v.to_string(), nd);
+                changed = true;
+            }
+        }
+        if !changed {
+            break;
+        }
+    }
+    let bad = es.iter().any(|&(u, v, w)| dist[u] < INF && dist[u] + w < dist[v]);
+    let mut show = Map::new();
+    for (u, &d) in &dist {
+        show.insert(u.clone(), if d < INF { json!(d) } else { Value::Null });
+    }
+    Ok(json!({"dist": show, "neg_cycle": bad, "rounds": rounds}))
+}
+
+pub fn floyd(p: &P) -> Result<Value, String> {
+    let es = wd_edges(&p.str("graph", "five"));
+    let nodes = wd_nodes(&es);
+    let n = nodes.len();
+    let ix = |u: &str| nodes.iter().position(|x| x == u).unwrap();
+    let mut d = vec![vec![INF; n]; n];
+    for (i, row) in d.iter_mut().enumerate() {
+        row[i] = 0;
+    }
+    for &(u, v, w) in &es {
+        let (a, b) = (ix(u), ix(v));
+        d[a][b] = d[a][b].min(w);
+    }
+    for k in 0..n {
+        for i in 0..n {
+            for j in 0..n {
+                if i == j || i == k || j == k || d[i][k] >= INF || d[k][j] >= INF {
+                    continue;
+                }
+                if d[i][k] + d[k][j] < d[i][j] {
+                    d[i][j] = d[i][k] + d[k][j];
+                }
+            }
+        }
+    }
+    let show: Vec<Vec<Value>> =
+        d.iter().map(|row| row.iter().map(|&x| if x >= INF { Value::Null } else { json!(x) }).collect()).collect();
+    Ok(json!({ "dist": show }))
+}
+
+pub fn prim(p: &P) -> Result<Value, String> {
+    let g = graph(&p.str("graph", "city"), false);
+    let s = start_of(&g, p, "start", "A");
+    let mut key: BTreeMap<String, i64> = g.nodes.iter().map(|u| (u.clone(), INF)).collect();
+    let mut par: HashMap<String, String> = HashMap::new();
+    let mut intree: HashSet<String> = HashSet::new();
+    let mut tree: Vec<[String; 2]> = Vec::new();
+    key.insert(s, 0);
+    let mut total = 0;
+    while let Some(u) =
+        g.nodes.iter().filter(|u| !intree.contains(*u) && key[*u] < INF).min_by_key(|u| (key[*u], (*u).clone())).cloned()
+    {
+        intree.insert(u.clone());
+        total += key[&u];
+        if let Some(pu) = par.get(&u) {
+            tree.push([pu.clone(), u.clone()]);
+        }
+        for (v, w) in &g.adj[&u] {
+            if intree.contains(v) {
+                continue;
+            }
+            if *w < key[v] {
+                key.insert(v.clone(), *w);
+                par.insert(v.clone(), u.clone());
+            }
+        }
+    }
+    Ok(json!({"tree": tree, "total": total}))
+}
+
+pub fn coin_set(name: &str) -> Vec<i64> {
+    match name {
+        "euro" => vec![1, 2, 5, 10],
+        "odd" => vec![2, 5],
+        "lira" => vec![1, 5, 10, 25],
+        _ => vec![1, 3, 4],
+    }
+}
+
+pub fn coins(p: &P) -> Result<Value, String> {
+    let cs = coin_set(&p.str("coins", "tricky"));
+    let a = clamp(p.int("amount", 6), 1, 30) as usize;
+    let mut t = vec![0i64; a + 1];
+    let mut used = vec![0i64; a + 1];
+    for x in 1..=a {
+        let mut best = INF;
+        for &c in &cs {
+            let c = c as usize;
+            if c > x {
+                continue;
+            }
+            let cand = if t[x - c] >= INF { INF } else { t[x - c] + 1 };
+            if cand < best {
+                best = cand;
+                used[x] = c as i64;
+            }
+        }
+        t[x] = best;
+    }
+    let mut pick = Vec::new();
+    if t[a] < INF {
+        let mut x = a;
+        while x > 0 {
+            pick.push(used[x]);
+            x -= used[x] as usize;
+        }
+    }
+    pick.sort_by(|x, y| y.cmp(x));
+    let mut desc = cs.clone();
+    desc.sort_by(|x, y| y.cmp(x));
+    let (mut g, mut rest) = (0, a as i64);
+    for c in desc {
+        g += rest / c;
+        rest %= c;
+    }
+    Ok(json!({"min": if t[a] < INF { t[a] } else { -1 }, "use": pick, "greedy": if rest == 0 { g } else { -1 }}))
+}
+
+pub fn lis(p: &P) -> Result<Value, String> {
+    let text = p.str("array", "");
+    let a = if !text.trim().is_empty() {
+        parse_array(&text)?
+    } else {
+        let mut o = p.0.clone();
+        if let Value::Object(m) = &mut o {
+            m.insert("order".into(), json!("random"));
+        }
+        make_array(&P(&o), 10)?
+    };
+    let n = a.len();
+    let mut l = vec![1i64; n];
+    let mut pr = vec![-1i64; n];
+    for i in 0..n {
+        for j in 0..i {
+            if a[j] < a[i] && l[j] + 1 > l[i] {
+                l[i] = l[j] + 1;
+                pr[i] = j as i64;
+            }
+        }
+    }
+    let mut best = 0;
+    for k in 1..n {
+        if l[k] > l[best] {
+            best = k;
+        }
+    }
+    let mut seq = Vec::new();
+    let mut k = best as i64;
+    while k != -1 {
+        seq.push(a[k as usize]);
+        k = pr[k as usize];
+    }
+    seq.reverse();
+    Ok(json!({"length": l[best], "seq": seq}))
+}
+
+pub fn chain(name: &str) -> Vec<i64> {
+    match name {
+        "five" => vec![40, 20, 30, 10, 30, 15],
+        "clrs" => vec![30, 35, 15, 5, 10, 20, 25],
+        _ => vec![10, 30, 5, 60, 10],
+    }
+}
+
+pub fn matrixchain(p: &P) -> Result<Value, String> {
+    let d = chain(&p.str("dims", "four"));
+    let n = d.len() - 1;
+    let mut m = vec![vec![0i64; n]; n];
+    let mut s = vec![vec![0usize; n]; n];
+    for len in 2..=n {
+        for i in 0..=n - len {
+            let j = i + len - 1;
+            let mut best: Option<i64> = None;
+            for k in i..j {
+                let cost = m[i][k] + m[k + 1][j] + d[i] * d[k + 1] * d[j + 1];
+                if best.map_or(true, |b| cost < b) {
+                    best = Some(cost);
+                    m[i][j] = cost;
+                    s[i][j] = k;
+                }
+            }
+        }
+    }
+    fn paren(s: &[Vec<usize>], i: usize, j: usize) -> String {
+        if i == j {
+            format!("A{}", i + 1)
+        } else {
+            format!("({}{})", paren(s, i, s[i][j]), paren(s, s[i][j] + 1, j))
+        }
+    }
+    Ok(json!({"cost": m[0][n - 1], "order": paren(&s, 0, n - 1)}))
+}
+
+pub fn puzzle(name: &str) -> (&'static str, usize, usize, usize) {
+    match name {
+        "six" => ("..3.5.4..1.3......56...13..6.564..1.", 6, 2, 3),
+        "classic" => (".34.7.912.7...534....342..7..9.6...34268537.17.3.2..56.61537...28741..3.3452.....", 9, 3, 3),
+        _ => (".....412.2.44..1", 4, 2, 2),
+    }
+}
+
+pub fn sudoku(p: &P) -> Result<Value, String> {
+    let (text, n, bh, bw) = puzzle(&p.str("puzzle", "mini"));
+    let cells: Vec<i64> = text.chars().map(|c| c.to_digit(10).map_or(0, |d| d as i64)).collect();
+    let mut g: Vec<Vec<i64>> = (0..n).map(|r| cells[r * n..(r + 1) * n].to_vec()).collect();
+    let empties: Vec<(usize, usize)> =
+        (0..n).flat_map(|r| (0..n).map(move |c| (r, c))).filter(|&(r, c)| g[r][c] == 0).collect();
+    let (mut tries, mut backs) = (0, 0);
+    struct S<'a> {
+        n: usize,
+        bh: usize,
+        bw: usize,
+        e: &'a [(usize, usize)],
+    }
+    fn clash(g: &[Vec<i64>], s: &S, r: usize, c: usize, v: i64) -> bool {
+        if (0..s.n).any(|k| g[r][k] == v || g[k][c] == v) {
+            return true;
+        }
+        let (r0, c0) = (r / s.bh * s.bh, c / s.bw * s.bw);
+        (r0..r0 + s.bh).any(|rr| (c0..c0 + s.bw).any(|cc| g[rr][cc] == v))
+    }
+    fn solve(g: &mut Vec<Vec<i64>>, s: &S, idx: usize, tries: &mut i64, backs: &mut i64) -> bool {
+        if idx == s.e.len() {
+            return true;
+        }
+        let (r, c) = s.e[idx];
+        for v in 1..=s.n as i64 {
+            *tries += 1;
+            if clash(g, s, r, c, v) {
+                continue;
+            }
+            g[r][c] = v;
+            if solve(g, s, idx + 1, tries, backs) {
+                return true;
+            }
+            g[r][c] = 0;
+            *backs += 1;
+        }
+        false
+    }
+    let st = S { n, bh, bw, e: &empties };
+    solve(&mut g, &st, 0, &mut tries, &mut backs);
+    Ok(json!({"grid": g, "tries": tries, "backs": backs}))
+}
+
+fn text_of(text: &str, def: &str, limit: usize) -> Vec<char> {
+    let t: Vec<char> = text.chars().filter(|c| !c.is_whitespace()).take(limit).collect();
+    if t.is_empty() {
+        def.chars().collect()
+    } else {
+        t
+    }
+}
+
+pub fn rabinkarp(p: &P) -> Result<Value, String> {
+    let t = text_of(&p.str("text", "2359023141526739921"), "2359023141526739921", 30);
+    let pat = text_of(&p.str("pattern", "31415"), "31415", 12);
+    let q = p.int("q", 13);
+    let digits = t.iter().chain(pat.iter()).all(|c| c.is_ascii_digit());
+    let d: i64 = if digits { 10 } else { 256 };
+    let code = |c: char| -> i64 {
+        if digits {
+            c.to_digit(10).unwrap() as i64
+        } else {
+            (c as i64) % 256
+        }
+    };
+    let (n, m) = (t.len(), pat.len());
+    if m > n {
+        return Ok(json!({"found": [], "hits": 0, "spurious": 0}));
+    }
+    let mut h = 1 % q;
+    for _ in 0..m - 1 {
+        h = h * d % q;
+    }
+    let (mut ph, mut th) = (0i64, 0i64);
+    for k in 0..m {
+        ph = (d * ph + code(pat[k])) % q;
+        th = (d * th + code(t[k])) % q;
+    }
+    let mut found = Vec::new();
+    let (mut hits, mut spurious) = (0, 0);
+    for s in 0..=n - m {
+        if th == ph {
+            hits += 1;
+            if (0..m).all(|k| t[s + k] == pat[k]) {
+                found.push(s);
+            } else {
+                spurious += 1;
+            }
+        }
+        if s < n - m {
+            th = (d * (th - code(t[s]) * h) + code(t[s + m])).rem_euclid(q);
+        }
+    }
+    Ok(json!({"found": found, "hits": hits, "spurious": spurious}))
+}
+
+pub fn boyermoore(p: &P) -> Result<Value, String> {
+    let t = text_of(&p.str("text", "HEREISASIMPLEEXAMPLE"), "HEREISASIMPLEEXAMPLE", 30);
+    let pat = text_of(&p.str("pattern", "EXAMPLE"), "EXAMPLE", 12);
+    let (n, m) = (t.len() as i64, pat.len() as i64);
+    let mut last: HashMap<char, i64> = HashMap::new();
+    for (k, &c) in pat.iter().enumerate() {
+        last.insert(c, k as i64);
+    }
+    let last_of = |c: char| *last.get(&c).unwrap_or(&-1);
+    let (mut s, mut cmp, mut shifts) = (0i64, 0, 0);
+    let mut found = Vec::new();
+    while s <= n - m {
+        let mut j = m - 1;
+        while j >= 0 {
+            cmp += 1;
+            if pat[j as usize] != t[(s + j) as usize] {
+                break;
+            }
+            j -= 1;
+        }
+        let jump = if j < 0 {
+            found.push(s);
+            if s + m < n {
+                m - last_of(t[(s + m) as usize])
+            } else {
+                1
+            }
+        } else {
+            1.max(j - last_of(t[(s + j) as usize]))
+        };
+        s += jump;
+        shifts += 1;
+    }
+    Ok(json!({"found": found, "cmp": cmp, "shifts": shifts}))
+}
+
+pub fn sieve(p: &P) -> Result<Value, String> {
+    let n = clamp(p.int("n", 60), 10, 120) as usize;
+    let mut st: Vec<Option<bool>> = vec![None; n + 1];
+    st[0] = Some(false);
+    st[1] = Some(false);
+    let mut crossed = 0;
+    let mut q = 2;
+    while q * q <= n {
+        if st[q] != Some(false) {
+            st[q] = Some(true);
+            let mut m = q * q;
+            while m <= n {
+                if st[m] != Some(false) {
+                    st[m] = Some(false);
+                    crossed += 1;
+                }
+                m += q;
+            }
+        }
+        q += 1;
+    }
+    let primes: Vec<usize> = (2..=n).filter(|&k| st[k] != Some(false)).collect();
+    Ok(json!({"primes": primes, "crossed": crossed}))
+}
+
+pub fn make_points(count: usize, seed: u32) -> Vec<[i64; 2]> {
+    let mut r = Rng::new(seed);
+    let mut pts: Vec<[i64; 2]> = Vec::new();
+    let mut guard = 0;
+    while pts.len() < count && guard < 10000 {
+        guard += 1;
+        let q = [5 + r.below(91) as i64, 5 + r.below(91) as i64];
+        if !pts.contains(&q) {
+            pts.push(q);
+        }
+    }
+    pts
+}
+
+pub fn hull(p: &P) -> Result<Value, String> {
+    let mut pts = make_points(clamp(p.int("count", 12), 3, 24) as usize, p.int("seed", 4) as u32);
+    pts.sort();
+    let cross = |o: [i64; 2], a: [i64; 2], b: [i64; 2]| (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]);
+    let mut pops = 0;
+    let mut chain = |seq: &[[i64; 2]]| {
+        let mut st: Vec<[i64; 2]> = Vec::new();
+        for &q in seq {
+            while st.len() >= 2 && cross(st[st.len() - 2], st[st.len() - 1], q) <= 0 {
+                st.pop();
+                pops += 1;
+            }
+            st.push(q);
+        }
+        st
+    };
+    let lower = chain(&pts);
+    let rev: Vec<[i64; 2]> = pts.iter().rev().copied().collect();
+    let upper = chain(&rev);
+    let mut out: Vec<[i64; 2]> = lower[..lower.len() - 1].to_vec();
+    out.extend_from_slice(&upper[..upper.len() - 1]);
+    Ok(json!({"hull": out, "pops": pops}))
+}
+
 /// Run a lesson's algorithm with settings given as JSON.
 pub fn run(topic: &str, params: &Value) -> Result<Value, String> {
     let p = P(params);
@@ -1154,6 +1895,22 @@ pub fn run(topic: &str, params: &Value) -> Result<Value, String> {
         "hanoi" => hanoi(&p),
         "nqueens" => nqueens(&p),
         "kmp" => kmp(&p),
+        "shell" => shell(&p),
+        "counting" => counting(&p),
+        "avl" => avl(&p),
+        "trie" => trie(&p),
+        "unionfind" => unionfind(&p),
+        "bellman" => bellman(&p),
+        "floyd" => floyd(&p),
+        "prim" => prim(&p),
+        "coins" => coins(&p),
+        "lis" => lis(&p),
+        "matrixchain" => matrixchain(&p),
+        "sudoku" => sudoku(&p),
+        "rabinkarp" => rabinkarp(&p),
+        "boyermoore" => boyermoore(&p),
+        "sieve" => sieve(&p),
+        "hull" => hull(&p),
         _ => Err(format!("unknown topic: {topic}")),
     }
 }

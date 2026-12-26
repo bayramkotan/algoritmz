@@ -8,14 +8,15 @@ from PySide6.QtGui import QColor, QFont, QLinearGradient, QPainter, QPen
 from .algo_base import AlgoCanvas, ease
 from .base import MF
 
-SWAP_PHASES = {"bu_swap", "se_swap", "qu_swap", "qu_place", "qu_mid", "he_swap", "he_extract"}
+SWAP_PHASES = {"bu_swap", "se_swap", "qu_swap", "qu_place", "qu_mid", "he_swap", "he_extract", "sh_swap"}
 MARK_ROLE = {"i": "cur", "j": "cmp", "j+1": "cmp", "min": "pivot", "max": "pivot", "lo": "key", "hi": "key",
-             "mid": "cmp", "p": "pivot", "k": "swap"}
+             "mid": "cmp", "p": "pivot", "k": "swap", "j−g": "cmp"}
 COST = {"bubble": "O(n²)", "selection": "O(n²)", "insertion": "O(n²)", "merge": "O(n log n)", "quick": "O(n log n)",
-        "heap": "O(n log n)", "radix": "O(d·n)", "linear": "O(n)", "binary": "O(log n)"}
+        "heap": "O(n log n)", "radix": "O(d·n)", "linear": "O(n)", "binary": "O(log n)", "shell": "≈ O(n^1.5)",
+        "counting": "O(n + k)"}
 CONCEPT = {"bubble": "bubble_pass", "selection": "selection_min", "insertion": "insertion_key", "merge": "merge_step",
            "quick": "partition", "heap": "heap_property", "radix": "radix_digit", "linear": "search_problem",
-           "binary": "halving"}
+           "binary": "halving", "shell": "gap_sequence", "counting": "count_array"}
 
 
 class BarsView(AlgoCanvas):
@@ -44,6 +45,8 @@ class BarsView(AlgoCanvas):
             return 112, 312, (404, 650)
         if model == "insertion":
             return 196, 560, None
+        if model == "counting":
+            return 112, 270, (344, 612)
         return 132, 560, None
 
     def draw(self, p: QPainter) -> None:
@@ -129,6 +132,11 @@ class BarsView(AlgoCanvas):
             self._aux(p, xs, bw, band)
         if model == "radix" and band:
             self._buckets(p, band)
+        if model == "counting" and band:
+            self._counts(p, xs, bw, band)
+        if model == "shell" and self.val("gap", 0):
+            self.chip(p, QRectF(70, 64, 110, 26), f"gap = {self.val('gap')}", self.pal.g, self.ink_on(self.pal.g), size=12.5)
+            self.hit(QRectF(70, 64, 110, 26), "gap", "gap_sequence")
         if model == "heap":
             self._tree(p, a, heapn, cmp, swap, srt)
 
@@ -137,7 +145,7 @@ class BarsView(AlgoCanvas):
         pal = self.pal
         y = 18
         items = [(self.role("cmp"), self.tx("lg_compare")), (self.role("swap"), self.tx("lg_swap" if model not in
-                 ("merge", "insertion", "radix") else "lg_write")), (self.role("sorted"), self.tx(
+                 ("merge", "insertion", "radix", "counting") else "lg_write")), (self.role("sorted"), self.tx(
                  "lg_found" if model in ("linear", "binary") else "lg_sorted"))]
         if model == "quick":
             items.append((self.role("pivot"), self.tx("lg_pivot")))
@@ -153,8 +161,8 @@ class BarsView(AlgoCanvas):
             self.stat(p, QRectF(x + w + 10, y, w, 68), self.tx("st_n"), len(self.val("a") or []), pal.muted, "stat:n",
                       "big_o")
         else:
-            self.stat(p, QRectF(x + w + 10, y, w, 68), self.tx("st_write" if model in ("merge", "insertion", "radix")
-                      else "st_swap"), self.val("nswp", 0), self.role("swap"), "stat:swap",
+            self.stat(p, QRectF(x + w + 10, y, w, 68), self.tx("st_write" if model in ("merge", "insertion", "radix",
+                      "counting") else "st_swap"), self.val("nswp", 0), self.role("swap"), "stat:swap",
                       "shift" if model == "insertion" else "swap")
         self.stat(p, QRectF(x + 2 * (w + 10), y, w, 68), self.tx("st_cost"), COST.get(model, ""), pal.g, "stat:cost",
                   "big_o")
@@ -289,3 +297,40 @@ class BarsView(AlgoCanvas):
             p.setFont(MF(12.5, QFont.Weight.DemiBold))
             p.drawText(rr, Qt.AlignmentFlag.AlignCenter, str(a[k]))
             self.hit(rr, f"node:{k}", "heap_tree")
+
+    def _counts(self, p: QPainter, xs, bw: float, band) -> None:
+        """Counting sort: the count array (one box per key) and the output array below it."""
+        pal = self.pal
+        y0, y1 = band
+        counts = self.val("counts") or []
+        lo = self.val("clo", 0)
+        ci = self.val("cidx", -1)
+        k = len(counts)
+        self.eyebrow(p, 70, y0 - 22, self.tx("count_row"))
+        cw = min(64.0, (1060 - (k - 1) * 6) / max(1, k))
+        left = (1200 - (k * cw + (k - 1) * 6)) / 2
+        for j, c in enumerate(counts):
+            r = QRectF(left + j * (cw + 6), y0, cw, 48)
+            on = j == ci
+            self.box(p, r, str(c), fill=pal.accent if on else pal.surface2, size=15)
+            self.caption(p, QRectF(r.x(), r.bottom() + 2, r.width(), 14), str(j + lo), 10, pal.accent if on else pal.faint,
+                         mono=True)
+            self.hit(r, f"count:{j}", "count_array")
+        out = self.val("out") or []
+        oy0 = y0 + 92
+        self.eyebrow(p, 70, oy0 - 20, self.tx("out_row"))
+        opos = self.val("opos", -1)
+        hmax = y1 - oy0 - 10
+        top = max([v for v in out if v is not None] + [1])
+        for j, v in enumerate(out):
+            x = xs(j)
+            if v is None:
+                r = QRectF(x, y1 - 26, bw, 26)
+                p.setPen(QPen(self.alpha(pal.line2, 0.6), 1, Qt.PenStyle.DotLine))
+                p.setBrush(Qt.BrushStyle.NoBrush)
+                p.drawRoundedRect(r, 6, 6)
+                continue
+            h = max(24.0, hmax * (0.25 + 0.75 * v / max(1, top)))
+            r = QRectF(x, y1 - h, bw, h)
+            self._block(p, r, str(v), self.role("swap") if j == opos else self.mix(pal.i, pal.surface2, 0.35))
+            self.hit(r, f"out:{j}", "stable_sort")

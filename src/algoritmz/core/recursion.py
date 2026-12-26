@@ -158,3 +158,83 @@ def build_kmp(text="ABABDABACDABABCABAB", pattern="ABABCABAB") -> Trace:
     rec.add("km_done", f"found = {found}   ·   cmp = {rec.state['ncmp']} (naive: {naive})", "kmp_skip",
             k=len(found), c=rec.state["ncmp"], nv=naive, pos=", ".join(map(str, found)) or "—")
     return rec.trace("kmp", result={"lps": lps, "found": found, "cmp": rec.state["ncmp"]})
+
+
+# ====================================================================== sudoku (backtracking)
+PUZZLES = {
+    "mini": ("...."
+             ".412"
+             ".2.4"
+             "4..1", 4, (2, 2)),
+    "six": ("..3.5."
+            "4..1.3"
+            "......"
+            "56...1"
+            "3..6.5"
+            "64..1.", 6, (2, 3)),
+    "classic": (".34.7.912"
+                ".7...534."
+                "...342..7"
+                "..9.6...3"
+                "4268537.1"
+                "7.3.2..56"
+                ".61537..."
+                "28741..3."
+                "3452.....", 9, (3, 3)),
+}
+
+
+def build_sudoku(puzzle="mini") -> Trace:
+    text, n, (bh, bw) = PUZZLES.get(puzzle, PUZZLES["mini"])
+    g = [[0 if ch == "." else int(ch) for ch in text[r * n:(r + 1) * n]] for r in range(n)]
+    given = [[v != 0 for v in row] for row in g]
+    empties = [(r, c) for r in range(n) for c in range(n) if g[r][c] == 0]
+    rec = Recorder(grid=[list(r) for r in g], given=given, n=n, box=[bh, bw], cell=None, digit=None, hit=None, tries=0,
+                   backs=0)
+    rec.add("su_start", f"{n}×{n}   ·   {len(empties)} empty", "sudoku_rules", n=n, e=len(empties))
+    tries = [0]
+    backs = [0]
+
+    def clash(r: int, c: int, v: int):
+        for k in range(n):
+            if g[r][k] == v:
+                return [r, k]
+            if g[k][c] == v:
+                return [k, c]
+        r0, c0 = (r // bh) * bh, (c // bw) * bw
+        for rr in range(r0, r0 + bh):
+            for cc in range(c0, c0 + bw):
+                if g[rr][cc] == v:
+                    return [rr, cc]
+        return None
+
+    def solve(idx: int) -> bool:
+        if idx == len(empties):
+            return True
+        r, c = empties[idx]
+        for v in range(1, n + 1):
+            tries[0] += 1
+            rec.t = idx
+            hit = clash(r, c, v)
+            rec.set(cell=[r, c], digit=v, hit=hit, tries=tries[0])
+            if hit:
+                rec.add("su_clash", f"({r + 1},{c + 1}) = {v} × ({hit[0] + 1},{hit[1] + 1})", "constraint",
+                        active=[f"sq:{r}:{c}"], r=r + 1, c=c + 1, v=v)
+                continue
+            g[r][c] = v
+            rec.set(grid=[list(x) for x in g], hit=None)
+            rec.add("su_place", f"({r + 1},{c + 1}) ← {v}", "backtracking", active=[f"sq:{r}:{c}"], r=r + 1, c=c + 1, v=v)
+            if solve(idx + 1):
+                return True
+            g[r][c] = 0
+            backs[0] += 1
+            rec.t = idx
+            rec.set(grid=[list(x) for x in g], cell=[r, c], digit=v, hit=None, backs=backs[0])
+            rec.add("su_back", f"({r + 1},{c + 1}) ← ·", "dead_end", active=[f"sq:{r}:{c}"], r=r + 1, c=c + 1, v=v)
+        return False
+
+    ok = solve(0)
+    rec.t = len(empties)
+    rec.set(cell=None, digit=None, hit=None)
+    rec.add("su_done", f"tries = {tries[0]}   ·   back = {backs[0]}", "search_tree", k=tries[0], b=backs[0], ok=int(ok))
+    return rec.trace("sudoku", result={"grid": [list(r) for r in g], "tries": tries[0], "backs": backs[0]})

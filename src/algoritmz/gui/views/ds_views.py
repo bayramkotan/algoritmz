@@ -186,7 +186,9 @@ class LinkedListView(AlgoCanvas):
 class BSTView(AlgoCanvas):
     def draw(self, p: QPainter) -> None:
         pal = self.pal
-        tree = {int(k): v for k, v in (self.val("tree") or {}).items()}
+        raw = self.val("tree") or {}
+        tree = {int(k): v for k, v in raw.items()}
+        hl = set(self.val("hl") or [])
         root = self.val("root")
         cur, new, gone, succ = self.val("cur"), self.val("new"), self.val("gone"), self.val("succ")
         path = set(self.val("path") or [])
@@ -233,6 +235,9 @@ class BSTView(AlgoCanvas):
                 fill, border = pal.g, pal.g
             if x == gone:
                 fill, border = self.mix(pal.surface2, pal.f, 0.7), pal.f
+            if x in hl:
+                fill, border = pal.g, pal.g
+                self.glow(p, q, rr * 2.4, pal.g, 0.45)
             if x == cur:
                 fill, border = pal.accent, pal.accent
                 self.glow(p, q, rr * 2.2, pal.accent, 0.4)
@@ -242,13 +247,25 @@ class BSTView(AlgoCanvas):
             p.setPen(self.ink_on(fill) if fill not in (pal.surface2,) else pal.text)
             p.setFont(MF(min(14.0, rr * 0.62), QFont.Weight.DemiBold))
             p.drawText(r, Qt.AlignmentFlag.AlignCenter, str(x))
-            self.hit(r, f"node:{x}", "bst_property")
+            self.hit(r, f"node:{x}", "bst_property" if "b" not in tree[x] else "avl_balance")
+            if "b" in tree[x]:
+                b = tree[x]["b"]
+                txt = f"{b:+d}" if b else "0"
+                p.setFont(MF(10, QFont.Weight.DemiBold))
+                bw_ = max(24.0, p.fontMetrics().horizontalAdvance(txt) + 10)
+                br = QRectF(q.x() + rr * 0.6, q.y() - rr - 10, bw_, 18)
+                col = pal.f if abs(b) > 1 else (pal.o if b else pal.raised)
+                p.setPen(QPen(pal.line2, 1))
+                p.setBrush(col)
+                p.drawRoundedRect(br, 9, 9)
+                p.setPen(self.ink_on(col) if col != pal.raised else pal.muted)
+                p.drawText(br, Qt.AlignmentFlag.AlignCenter, txt)
         if root is not None and root in pos:
             q = pt(root)
             self.caption(p, QRectF(q.x() - 40, q.y() - rr - 26, 80, 18), "root", 11, pal.faint, mono=True)
         # the key being inserted / searched, floating next to the node it is compared with
         ex = self.frame.extra
-        if self.frame.phase in ("bs_cmp", "bs_find") and cur in pos:
+        if self.frame.phase in ("bs_cmp", "bs_find", "av_cmp") and cur in pos:
             q = pt(cur)
             side = ex.get("side", "l")
             r = QRectF(q.x() + (rr + 10 if side == "r" else -rr - 66), q.y() - rr - 34, 56, 30)
@@ -340,3 +357,182 @@ class HashView(AlgoCanvas):
                   "load_factor")
         self.stat(p, QRectF(PX + 40, 412, PW - 40, 68), self.tx("st_method"),
                   self.tx("c_method_" + method), pal.h, "stat:method", "chaining" if method == "chain" else "linear_probing")
+
+
+# ====================================================================== trie
+class TrieView(AlgoCanvas):
+    def draw(self, p: QPainter) -> None:
+        pal = self.pal
+        nodes = {int(k): v for k, v in (self.val("nodes") or {}).items()}
+        cur, new = self.val("cur"), self.val("new")
+        path = set(self.val("path") or [])
+        # final shape of the trie, so nodes never jump while it grows
+        final = {int(k): v for k, v in (self.trace[-1].values.get("nodes") or {}).items()}
+        pos: dict[int, tuple[float, int]] = {}
+        leaf = [0]
+
+        def lay(i: int, d: int) -> float:
+            kids = [final[i]["kids"][c] for c in sorted(final[i]["kids"])]
+            if not kids:
+                x = leaf[0]
+                leaf[0] += 1
+            else:
+                xs = [lay(c, d + 1) for c in kids]
+                x = sum(xs) / len(xs)
+            pos[i] = (x, d)
+            return x
+
+        lay(0, 0)
+        nleaf = max(1, leaf[0])
+        depth = max(d for _, d in pos.values()) + 1
+        w = min(90.0, 1080 / nleaf)
+        x0 = 60 + (1080 - w * nleaf) / 2
+        h = min(84.0, 430 / max(1, depth - 1 if depth > 1 else 1))
+        y0 = 150.0
+
+        def pt(i: int) -> QPointF:
+            x, d = pos[i]
+            return QPointF(x0 + (x + 0.5) * w, y0 + d * h)
+
+        for i, nd in nodes.items():
+            if nd["p"] is not None and i in pos:
+                on = i in path and nd["p"] in path
+                p.setPen(QPen(pal.accent if on else pal.line2, 3 if on else 1.8))
+                p.drawLine(pt(nd["p"]), pt(i))
+        rr = min(22.0, w * 0.4)
+        for i, nd in nodes.items():
+            if i not in pos:
+                continue
+            q = pt(i)
+            r = QRectF(q.x() - rr, q.y() - rr, 2 * rr, 2 * rr)
+            fill, border = pal.surface2, pal.line2
+            if i in path:
+                fill, border = self.mix(pal.surface2, pal.o, 0.3), pal.o
+            if i == new:
+                fill, border = pal.i, pal.i
+            if i == cur:
+                fill, border = pal.accent, pal.accent
+                self.glow(p, q, rr * 2.2, pal.accent, 0.4)
+            p.setPen(QPen(border, 2.6 if nd["end"] else 1.6))
+            p.setBrush(fill)
+            p.drawEllipse(r)
+            if nd["end"]:
+                p.setPen(QPen(pal.i if i != cur else self.ink_on(fill), 1.6))
+                p.setBrush(Qt.BrushStyle.NoBrush)
+                p.drawEllipse(r.adjusted(-5, -5, 5, 5))
+            p.setPen(self.ink_on(fill) if fill != pal.surface2 else pal.text)
+            p.setFont(MF(min(15.0, rr * 0.75), QFont.Weight.DemiBold))
+            p.drawText(r, Qt.AlignmentFlag.AlignCenter, nd["ch"] or "·")
+            self.hit(r, f"node:{i}", "trie_idea" if i else "tree")
+        # the word being inserted or searched, letter by letter
+        word, posi = self.val("word") or "", self.val("pos", -1)
+        if word:
+            self.eyebrow(p, 70, 24, self.tx("ds_word_find" if self.val("mode") == "find" else "ds_word"))
+            for k, ch in enumerate(word):
+                r = QRectF(70 + k * 40, 48, 36, 36)
+                fill = pal.accent if k == posi else (pal.i if k < posi else pal.surface2)
+                self.box(p, r, ch, fill=fill, size=15)
+        words = self.val("words") or []
+        done = self.val("done", 0)
+        res = self.val("res") or []
+        r = QRectF(PX + 40, 24, PW - 40, 30 + 26 * ((len(words) + 2) // 3))
+        self.panel(p, r, self.tx("ds_words"), "panel:words", "trie_idea")
+        p.setFont(MF(12))
+        for k, wd in enumerate(words):
+            p.setPen(pal.i if k < done else pal.muted)
+            p.drawText(QRectF(r.x() + 14 + (k % 3) * 96, r.y() + 28 + (k // 3) * 26, 92, 22), Qt.AlignmentFlag.AlignLeft, wd)
+        finds = self.val("finds") or []
+        r2 = QRectF(PX + 40, r.bottom() + 10, PW - 40, 30 + 26 * len(finds))
+        self.panel(p, r2, self.tx("ds_search"), "panel:find", "trie_search")
+        for k, wd in enumerate(finds):
+            mark = {"word": "✓", "prefix": "…", "none": "✗"}.get(res[k] if k < len(res) else "", "")
+            col = {"✓": pal.i, "…": pal.o, "✗": pal.f}.get(mark, pal.muted)
+            self.caption(p, QRectF(r2.x() + 14, r2.y() + 28 + k * 26, 200, 22), wd, 12, pal.text,
+                         Qt.AlignmentFlag.AlignLeft | Qt.AlignmentFlag.AlignVCenter, mono=True)
+            self.caption(p, QRectF(r2.right() - 50, r2.y() + 28 + k * 26, 30, 22), mark, 14, col)
+
+
+# ====================================================================== union-find
+class UnionFindView(AlgoCanvas):
+    def draw(self, p: QPainter) -> None:
+        pal = self.pal
+        parent = self.val("parent") or []
+        rank = self.val("rank") or []
+        n = len(parent)
+        cur = self.val("cur")
+        path = set(self.val("path") or [])
+        roots = set(self.val("roots") or [])
+        edge = self.val("edge")
+        # forest layout: every root and its tree, side by side
+        kids: dict[int, list[int]] = {i: [] for i in range(n)}
+        for i, q in enumerate(parent):
+            if q != i:
+                kids[q].append(i)
+        pos: dict[int, tuple[float, int]] = {}
+        leaf = [0]
+
+        def lay(i: int, d: int) -> float:
+            if not kids[i]:
+                x = leaf[0]
+                leaf[0] += 1
+            else:
+                xs = [lay(c, d + 1) for c in sorted(kids[i])]
+                x = sum(xs) / len(xs)
+            pos[i] = (x, d)
+            return x
+
+        for i in range(n):
+            if parent[i] == i:
+                lay(i, 0)
+                leaf[0] += 0.4
+        width = max(1.0, leaf[0])
+        w = min(110.0, 1060 / width)
+        x0 = 70 + (1060 - w * width) / 2
+        y0 = 150.0
+
+        def pt(i: int) -> QPointF:
+            x, d = pos[i]
+            return QPointF(x0 + (x + 0.5) * w, y0 + d * 92)
+
+        for i, q in enumerate(parent):
+            if q != i:
+                on = edge is not None and edge == [i, q]
+                a, b = pt(i), pt(q)
+                p.setPen(QPen(pal.accent if on else pal.line2, 3 if on else 1.8))
+                p.drawLine(a, b)
+                self._arrowhead(p, (a.x(), a.y()), (b.x() + (a.x() - b.x()) * 0.32, b.y() + (a.y() - b.y()) * 0.32),
+                                pal.accent if on else pal.line2, 9)
+        rr = 24.0
+        for i in range(n):
+            q = pt(i)
+            r = QRectF(q.x() - rr, q.y() - rr, 2 * rr, 2 * rr)
+            fill, border = pal.surface2, pal.line2
+            if parent[i] == i:
+                border = pal.g
+            if i in path:
+                fill, border = self.mix(pal.surface2, pal.o, 0.3), pal.o
+            if i in roots:
+                fill, border = pal.i, pal.i
+            if i == cur:
+                fill, border = pal.accent, pal.accent
+                self.glow(p, q, rr * 2.2, pal.accent, 0.4)
+            p.setPen(QPen(border, 2.2))
+            p.setBrush(fill)
+            p.drawEllipse(r)
+            p.setPen(self.ink_on(fill) if fill != pal.surface2 else pal.text)
+            p.setFont(MF(15, QFont.Weight.DemiBold))
+            p.drawText(r, Qt.AlignmentFlag.AlignCenter, str(i))
+            self.hit(r, f"node:{i}", "disjoint_sets")
+            if parent[i] == i and rank:
+                self.caption(p, QRectF(q.x() - 40, q.y() - rr - 22, 80, 16), f"rank {rank[i]}", 10, pal.faint, mono=True)
+        # the parent array
+        self.eyebrow(p, 70, 560, "parent[ ]")
+        cw = min(64.0, 1060 / max(1, n))
+        for i in range(n):
+            r = QRectF(70 + i * cw + 2, 584, cw - 4, 40)
+            on = i in path or i == cur
+            self.box(p, r, str(parent[i]), fill=pal.accent if on else pal.surface2, size=14)
+            self.caption(p, QRectF(r.x(), r.bottom() + 2, r.width(), 14), str(i), 10, pal.faint, mono=True)
+            self.hit(r, f"slot:{i}", "union_find")
+        sets = sum(1 for i in range(n) if parent[i] == i)
+        self.stat(p, QRectF(PX + 40, 24, PW - 40, 68), self.tx("st_sets"), sets, pal.g, "stat:sets", "disjoint_sets")

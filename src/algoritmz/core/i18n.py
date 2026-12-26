@@ -13,7 +13,29 @@ from .phases import PHASES
 from .ui_text import UI_ALGO
 
 # code → (native name, right-to-left?)
-LANGS = {"tr": ("Türkçe", False), "en": ("English", False)}
+LANGS = {"tr": ("Türkçe", False), "en": ("English", False), "az": ("Azərbaycanca", False), "de": ("Deutsch", False),
+         "fr": ("Français", False), "es": ("Español", False), "ru": ("Русский", False), "ar": ("العربية", True),
+         "fa": ("فارسی", True), "zh": ("中文", False)}
+
+# languages after tr and en: the interface comes from locales.tsv (one column per language);
+# narration, lessons and the glossary fall back to English for them.
+EXTRA = ["az", "de", "fr", "es", "ru", "ar", "fa", "zh"]
+
+
+def _locales() -> dict[str, dict[str, str]]:
+    from importlib import resources
+    out: dict[str, dict[str, str]] = {c: {} for c in EXTRA}
+    text = resources.files(__package__).joinpath("locales.tsv").read_text(encoding="utf-8")
+    rows = text.splitlines()
+    head = rows[0].split("\t")[1:]
+    for row in rows[1:]:
+        cells = row.split("\t")
+        if len(cells) != len(head) + 1:
+            continue
+        for code, val in zip(head, cells[1:]):
+            if val:
+                out[code][cells[0]] = val
+    return out
 
 
 def lang_name(code: str) -> str:
@@ -30,9 +52,10 @@ class _Blank(dict):
 
 
 UI: dict[str, dict[str, str]] = {}
-for _code in LANGS:
+for _code in ("tr", "en"):
     UI[_code] = dict(UI_BASE[_code])
     UI[_code].update(UI_ALGO[_code])
+UI.update(_locales())
 
 
 def has(lang: str, key: str) -> bool:

@@ -255,21 +255,37 @@ def save_pdf(view, path: str, *, topic: str, lang: str, params: dict, custom: bo
         if progress:
             progress(n + 1, len(picks))
 
-    # ---- the question
-    steps, quiz = lessons.lesson(topic, lang)
-    if quiz:
+    # ---- the questions
+    steps, _first = lessons.lesson(topic, lang)
+    quizzes = lessons.quizzes(topic, lang)
+    if quizzes:
         pdf.newPage()
         pages += 1
         y = 0.0
+
+        def room(need: float) -> None:
+            nonlocal y, pages
+            if y + need > H - 40:
+                footer(pages)
+                pdf.newPage()
+                pages += 1
+                y = 0.0
+
         y += text_block(f"<b>{ui(lang, 'question')}</b>", QRectF(0, y, W, 50), 16, ink) + 10
-        y += text_block(quiz["q"], QRectF(0, y, W * 0.7, 80), 12, ink) + 12
-        for k, o in enumerate(quiz["options"]):
-            mark = "✔" if k == quiz["answer"] else "○"
-            col = accent if k == quiz["answer"] else ink
-            y += text_block(f"{mark}&nbsp;&nbsp;{o}", QRectF(16, y, W * 0.7, 40), 11, col) + 6
-        y += 18
+        for qn, quiz in enumerate(quizzes, 1):
+            room(170)
+            y += text_block(f"<b>{qn}.</b> {quiz['q']}", QRectF(0, y, W * 0.8, 80), 12, ink) + 8
+            for k, o in enumerate(quiz["options"]):
+                mark = "✔" if k == quiz["answer"] else "○"
+                col = accent if k == quiz["answer"] else ink
+                y += text_block(f"{mark}&nbsp;&nbsp;{o}", QRectF(16, y, W * 0.75, 40), 11, col) + 4
+            if quiz.get("why"):
+                y += text_block(f"<i>{quiz['why']}</i>", QRectF(16, y, W * 0.75, 60), 10, ink) + 4
+            y += 14
+        room(120)
         y += text_block(f"<b>{ui(lang, 'tab_lesson')}</b>", QRectF(0, y, W, 40), 13, ink) + 6
         for k, st in enumerate(steps, 1):
+            room(60)
             y += text_block(f"<b>{k}. {st['title']}</b> — {st['text']}", QRectF(0, y, W * 0.85, 120), 10, ink) + 4
         footer(pages)
     p.end()

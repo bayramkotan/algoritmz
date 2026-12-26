@@ -7,7 +7,7 @@ fn help() {
     println!(
         "algoritmz {}
 
-  algoritmz topics                               list the 26 lessons
+  algoritmz topics                               list the 42 lessons
   algoritmz run bubble [--array \"5,1,4,2,8\"] [--size 10] [--order random|sorted|reversed|nearly|few] [--seed 7]
   algoritmz run quick --order sorted --pivot middle
   algoritmz run dijkstra --graph city --start A --target G

@@ -35,6 +35,7 @@ DEFAULTS = {
     "pdf_all_frames": False,   # PDF report: every step (True) or the moments of the lesson (False)
     "pdf_explain": True,       # PDF report: add the explanation of each step's concept
     "pdf_light": True,         # PDF report: print-friendly light colours
+    "code_kind": "pseudo",     # code tab: pseudo-code or Python
 }
 
 

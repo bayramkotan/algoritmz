@@ -1,0 +1,341 @@
+key	az	de	fr	es	ru	ar	fa	zh
+about	algoritmz haqqında	Über algoritmz	À propos d’algoritmz	Acerca de algoritmz	Об algoritmz	حول algoritmz	درباره algoritmz	关于 algoritmz
+apply	Tətbiq et	Anwenden	Appliquer	Aplicar	Применить	تطبيق	اعمال	应用
+cancel	İmtina	Abbrechen	Annuler	Cancelar	Отмена	إلغاء	انصراف	取消
+check	Yoxla	Prüfen	Vérifier	Comprobar	Проверить	تحقق	بررسی	检查
+close	Bağla	Schließen	Fermer	Cerrar	Закрыть	إغلاق	بستن	关闭
+concepts	ANLAYIŞLAR	BEGRIFFE	NOTIONS	CONCEPTOS	ПОНЯТИЯ	المفاهيم	مفاهیم	概念
+explain	İZAH	ERKLÄRUNG	EXPLICATION	EXPLICACIÓN	ОБЪЯСНЕНИЕ	الشرح	توضیح	讲解
+export	İxrac et	Exportieren	Exporter	Exportar	Экспорт	تصدير	خروجی	导出
+faster	Daha sürətli	Schneller	Plus vite	Más rápido	Быстрее	أسرع	سریع‌تر	加快
+slower	Daha yavaş	Langsamer	Plus lent	Más lento	Медленнее	أبطأ	کندتر	减慢
+follow	Addımı izlə	Dem Schritt folgen	Suivre l’étape	Seguir el paso	Следовать за шагом	تابع الخطوة	دنبال کردن گام	跟随步骤
+formula	ƏMƏLİYYAT	OPERATION	OPÉRATION	OPERACIÓN	ОПЕРАЦИЯ	العملية	عملیات	操作
+fullscreen	Tam ekran	Vollbild	Plein écran	Pantalla completa	Во весь экран	ملء الشاشة	تمام‌صفحه	全屏
+language	Dil	Sprache	Langue	Idioma	Язык	اللغة	زبان	语言
+lesson	Bu mövzunun dərsi	Lektion zu diesem Thema	Leçon de ce sujet	Lección de este tema	Урок по теме	درس هذا الموضوع	درس این موضوع	本主题课程
+lesson_go	Diaqramda göstər	Im Diagramm zeigen	Montrer dans le schéma	Mostrar en el diagrama	Показать на схеме	اعرض في المخطط	نمایش در نمودار	在图中显示
+level_simple	Sadə	Einfach	Simple	Sencillo	Просто	بسيط	ساده	简单
+level_detail	Ətraflı	Ausführlich	Détaillé	Detallado	Подробно	مفصل	مفصل	详细
+level_math	Riyaziyyat	Mathematik	Maths	Matemáticas	Математика	رياضيات	ریاضی	数学
+loop	Dövrə	Schleife	Boucle	Bucle	Повтор	تكرار	تکرار	循环
+menu_file	&Fayl	&Datei	&Fichier	&Archivo	&Файл	&ملف	&پرونده	文件(&F)
+menu_help	&Kömək	&Hilfe	&Aide	A&yuda	&Справка	&مساعدة	&راهنما	帮助(&H)
+menu_learn	&Öyrən	&Lernen	&Apprendre	&Aprender	&Учиться	&تعلّم	&یادگیری	学习(&L)
+menu_play	&Oynatma	&Wiedergabe	&Lecture	&Reproducción	&Воспроизведение	&التشغيل	&پخش	播放(&P)
+menu_topic	&Mövzu	&Thema	&Sujet	&Tema	&Тема	&الموضوع	&موضوع	主题(&T)
+menu_view	&Görünüş	&Ansicht	&Affichage	&Ver	&Вид	&عرض	&نما	视图(&V)
+more	Daha çox →	Mehr →	Plus →	Más →	Ещё →	المزيد ←	بیشتر ←	更多 →
+next	İrəli	Weiter	Suivant	Siguiente	Далее	التالي	بعدی	下一步
+prev	Geri	Zurück	Retour	Atrás	Назад	السابق	قبلی	上一步
+next_topic	Növbəti dərs	Nächste Lektion	Leçon suivante	Lección siguiente	Следующий урок	الدرس التالي	درس بعدی	下一课
+prev_topic	Əvvəlki dərs	Vorige Lektion	Leçon précédente	Lección anterior	Предыдущий урок	الدرس السابق	درس قبلی	上一课
+now	İNDİ	JETZT	MAINTENANT	AHORA	СЕЙЧАС	الآن	اکنون	当前
+params	PARAMETRLƏR	EINSTELLUNGEN	RÉGLAGES	AJUSTES	НАСТРОЙКИ	الإعدادات	تنظیمات	设置
+play_pause	Oynat / Dayandır	Abspielen / Pause	Lecture / Pause	Reproducir / Pausa	Пуск / Пауза	تشغيل / إيقاف مؤقت	پخش / مکث	播放 / 暂停
+playback	Oynatma	Wiedergabe	Lecture	Reproducción	Воспроизведение	التشغيل	پخش	播放
+presets	Nümunələr	Beispiele	Exemples	Ejemplos	Примеры	أمثلة	نمونه‌ها	示例
+question	Sual	Frage	Question	Pregunta	Вопрос	سؤال	پرسش	问题
+quiz	SUAL	FRAGE	QUESTION	PREGUNTA	ВОПРОС	سؤال	پرسش	问题
+quit	Çıxış	Beenden	Quitter	Salir	Выход	خروج	خروج	退出
+right	Düzdür!	Richtig!	Exact !	¡Correcto!	Верно!	صحيح!	درست است!	答对了！
+try_again	Yenidən cəhd et	Noch einmal	Réessayez	Inténtalo de nuevo	Попробуйте ещё	حاول مجددًا	دوباره امتحان کن	再试一次
+settings	Ayarlar…	Einstellungen…	Réglages…	Ajustes…	Настройки…	الإعدادات…	تنظیمات…	设置…
+shortcuts	Klaviatura qısayolları	Tastenkürzel	Raccourcis clavier	Atajos de teclado	Горячие клавиши	اختصارات لوحة المفاتيح	میان‌برهای صفحه‌کلید	键盘快捷键
+show_left	Sol paneli göstər	Linke Leiste zeigen	Afficher le panneau gauche	Mostrar panel izquierdo	Показать левую панель	إظهار اللوحة اليسرى	نمایش پنل چپ	显示左侧面板
+show_right	Sağ paneli göstər	Rechte Leiste zeigen	Afficher le panneau droit	Mostrar panel derecho	Показать правую панель	إظهار اللوحة اليمنى	نمایش پنل راست	显示右侧面板
+speed	Sürət	Tempo	Vitesse	Velocidad	Скорость	السرعة	سرعت	速度
+step	Addım	Schritt	Étape	Paso	Шаг	خطوة	گام	步骤
+step_back	Bir addım geri	Schritt zurück	Étape précédente	Paso atrás	Шаг назад	خطوة للخلف	یک گام عقب	后退一步
+step_fwd	Bir addım irəli	Schritt vor	Étape suivante	Paso adelante	Шаг вперёд	خطوة للأمام	یک گام جلو	前进一步
+tab_explain	İzah	Erklärung	Explication	Explicación	Объяснение	الشرح	توضیح	讲解
+tab_lesson	Dərs	Lektion	Leçon	Lección	Урок	الدرس	درس	课程
+tab_code	Kod	Code	Code	Código	Код	الشيفرة	کد	代码
+code_pseudo	Psevdokod	Pseudocode	Pseudo-code	Pseudocódigo	Псевдокод	شيفرة زائفة	شبه‌کد	伪代码
+code_copy	Kopyala	Kopieren	Copier	Copiar	Копировать	نسخ	کپی	复制
+code_menu	Kod	Code	Code	Código	Код	الشيفرة	کد	代码
+q_next	Növbəti sual	Nächste Frage	Question suivante	Siguiente pregunta	Следующий вопрос	السؤال التالي	پرسش بعدی	下一题
+theme	Mövzu rəngi	Farbschema	Thème	Tema	Тема	السمة	پوسته	主题配色
+text_size	Mətn ölçüsü	Textgröße	Taille du texte	Tamaño del texto	Размер текста	حجم النص	اندازهٔ متن	文字大小
+to_end	Sona	Zum Ende	Aller à la fin	Ir al final	В конец	إلى النهاية	به انتها	到结尾
+to_start	Başa	Zum Anfang	Aller au début	Ir al inicio	В начало	إلى البداية	به ابتدا	到开头
+reset_params	Parametrləri sıfırla	Einstellungen zurücksetzen	Réinitialiser les réglages	Restablecer ajustes	Сбросить настройки	إعادة ضبط الإعدادات	بازنشانی تنظیمات	重置设置
+new_session	Yeni sessiya	Neue Sitzung	Nouvelle session	Nueva sesión	Новый сеанс	جلسة جديدة	نشست تازه	新会话
+open_session	Sessiyanı aç	Sitzung öffnen	Ouvrir une session	Abrir sesión	Открыть сеанс	فتح جلسة	باز کردن نشست	打开会话
+save_session	Sessiyanı saxla	Sitzung speichern	Enregistrer la session	Guardar sesión	Сохранить сеанс	حفظ الجلسة	ذخیرهٔ نشست	保存会话
+save_session_as	Sessiyanı fərqli saxla	Sitzung speichern unter	Enregistrer la session sous	Guardar sesión como	Сохранить сеанс как	حفظ الجلسة باسم	ذخیرهٔ نشست با نام	会话另存为
+app_tagline	Alqoritmlər, addım-addım	Algorithmen, Schritt für Schritt	Les algorithmes, pas à pas	Algoritmos, paso a paso	Алгоритмы шаг за шагом	الخوارزميات خطوة بخطوة	الگوریتم‌ها، گام به گام	算法，一步一步
+click_hint	Diaqramda hər şeyə klikləyə bilərsən	Alles im Diagramm ist anklickbar	Tout le schéma est cliquable	Todo el diagrama es clicable	На схеме всё кликабельно	يمكنك النقر على أي شيء في المخطط	روی هر چیزی در نمودار کلیک کن	图中任何元素都可点击
+ch_sort	ÇEŞİDLƏMƏ	SORTIEREN	TRI	ORDENACIÓN	СОРТИРОВКА	الفرز	مرتب‌سازی	排序
+ch_search	AXTARIŞ	SUCHEN	RECHERCHE	BÚSQUEDA	ПОИСК	البحث	جست‌وجو	查找
+ch_ds	VERİLƏNLƏR STRUKTURU	DATENSTRUKTUREN	STRUCTURES DE DONNÉES	ESTRUCTURAS DE DATOS	СТРУКТУРЫ ДАННЫХ	هياكل البيانات	ساختمان داده	数据结构
+ch_graph	QRAFLAR	GRAPHEN	GRAPHES	GRAFOS	ГРАФЫ	المخططات البيانية	گراف‌ها	图
+ch_dp	DİNAMİK PROQRAMLAŞDIRMA	DYNAMISCHE PROGRAMMIERUNG	PROGRAMMATION DYNAMIQUE	PROGRAMACIÓN DINÁMICA	ДИНАМИЧЕСКОЕ ПРОГРАММИРОВАНИЕ	البرمجة الديناميكية	برنامه‌ریزی پویا	动态规划
+ch_rec	REKURSİYA · GERİ İZLƏMƏ	REKURSION · BACKTRACKING	RÉCURSIVITÉ · RETOUR ARRIÈRE	RECURSIÓN · VUELTA ATRÁS	РЕКУРСИЯ · ПЕРЕБОР С ВОЗВРАТОМ	العودية · التراجع	بازگشت · عقبگرد	递归 · 回溯
+ch_str	MƏTN AXTARIŞI	TEXTSUCHE	RECHERCHE DE TEXTE	BÚSQUEDA DE TEXTO	ПОИСК В ТЕКСТЕ	البحث في النصوص	جست‌وجوی متن	字符串查找
+ch_math	ƏDƏDLƏR · HƏNDƏSƏ	ZAHLEN · GEOMETRIE	NOMBRES · GÉOMÉTRIE	NÚMEROS · GEOMETRÍA	ЧИСЛА · ГЕОМЕТРИЯ	الأعداد · الهندسة	اعداد · هندسه	数论 · 几何
+mch_sort	Çeşidləmə	Sortieren	Tri	Ordenación	Сортировка	الفرز	مرتب‌سازی	排序
+mch_search	Axtarış	Suchen	Recherche	Búsqueda	Поиск	البحث	جست‌وجو	查找
+mch_ds	Verilənlər strukturu	Datenstrukturen	Structures de données	Estructuras de datos	Структуры данных	هياكل البيانات	ساختمان داده	数据结构
+mch_graph	Qraflar	Graphen	Graphes	Grafos	Графы	المخططات البيانية	گراف‌ها	图
+mch_dp	Dinamik proqramlaşdırma	Dynamische Programmierung	Programmation dynamique	Programación dinámica	Динамическое программирование	البرمجة الديناميكية	برنامه‌ریزی پویا	动态规划
+mch_rec	Rekursiya və geri izləmə	Rekursion und Backtracking	Récursivité et retour arrière	Recursión y vuelta atrás	Рекурсия и перебор с возвратом	العودية والتراجع	بازگشت و عقبگرد	递归与回溯
+mch_str	Mətn axtarışı	Textsuche	Recherche de texte	Búsqueda de texto	Поиск в тексте	البحث في النصوص	جست‌وجوی متن	字符串查找
+mch_math	Ədədlər və həndəsə	Zahlen und Geometrie	Nombres et géométrie	Números y geometría	Числа и геометрия	الأعداد والهندسة	اعداد و هندسه	数论与几何
+bubble	Qabarcıq çeşidləməsi	Bubblesort	Tri à bulles	Ordenamiento burbuja	Сортировка пузырьком	الفرز الفقاعي	مرتب‌سازی حبابی	冒泡排序
+bubble_sub	Qonşular yer dəyişir	Nachbarn tauschen	Les voisins s’échangent	Los vecinos se intercambian	Соседи меняются местами	تتبادل العناصر المتجاورة	همسایه‌ها جابه‌جا می‌شوند	相邻元素交换
+selection	Seçmə çeşidləməsi	Selectionsort	Tri par sélection	Ordenamiento por selección	Сортировка выбором	الفرز بالاختيار	مرتب‌سازی انتخابی	选择排序
+selection_sub	Ən kiçiyi tap, başa qoy	Das Kleinste nach vorn	Trouver le plus petit, le mettre devant	Busca el menor y ponlo delante	Найди наименьший, поставь вперёд	أوجد الأصغر وضعه أولًا	کوچک‌ترین را پیدا کن، اول بگذار	找最小的，放到最前
+insertion	Daxiletmə çeşidləməsi	Insertionsort	Tri par insertion	Ordenamiento por inserción	Сортировка вставками	الفرز بالإدراج	مرتب‌سازی درجی	插入排序
+insertion_sub	Kartları əldə düzmək kimi	Wie Karten in der Hand	Comme des cartes en main	Como ordenar cartas en la mano	Как карты в руке	كترتيب الأوراق في اليد	مثل چیدن کارت در دست	像整理手中的扑克牌
+shell	Şell çeşidləməsi	Shellsort	Tri de Shell	Ordenamiento Shell	Сортировка Шелла	فرز شل	مرتب‌سازی شل	希尔排序
+shell_sub	Uzaq qonşularla daxiletmə	Einfügen mit fernen Nachbarn	Insertion entre voisins éloignés	Inserción con vecinos lejanos	Вставки с дальними соседями	إدراج مع جيران بعيدين	درج با همسایه‌های دور	远距离的插入
+merge	Birləşdirmə çeşidləməsi	Mergesort	Tri fusion	Ordenamiento por mezcla	Сортировка слиянием	الفرز بالدمج	مرتب‌سازی ادغامی	归并排序
+merge_sub	Böl, çeşidlə, birləşdir	Teilen, sortieren, mischen	Diviser, trier, fusionner	Dividir, ordenar, mezclar	Разделяй, сортируй, сливай	قسّم، رتّب، ادمج	تقسیم، مرتب، ادغام	分割、排序、合并
+quick	Sürətli çeşidləmə	Quicksort	Tri rapide	Ordenamiento rápido	Быстрая сортировка	الفرز السريع	مرتب‌سازی سریع	快速排序
+quick_sub	Pivot ətrafında böl	Um einen Pivot teilen	Partitionner autour d’un pivot	Partir alrededor de un pivote	Разбиение по опорному	التقسيم حول المحور	تقسیم حول محور	围绕基准划分
+heap	Yığın çeşidləməsi	Heapsort	Tri par tas	Ordenamiento por montículo	Пирамидальная сортировка	فرز الكومة	مرتب‌سازی هرمی	堆排序
+heap_sub	Ağacdan ən böyüyü çək	Das Größte aus dem Baum	Extraire le plus grand d’un arbre	Saca el mayor de un árbol	Достань наибольший из дерева	اسحب الأكبر من الشجرة	بزرگ‌ترین را از درخت بکش	从树中取出最大的
+counting	Sayma çeşidləməsi	Countingsort	Tri par comptage	Ordenamiento por conteo	Сортировка подсчётом	الفرز بالعد	مرتب‌سازی شمارشی	计数排序
+counting_sub	Müqayisəsiz: say və düz	Ohne Vergleiche: zählen, auslegen	Sans comparaison : compter et placer	Sin comparaciones: contar y colocar	Без сравнений: посчитай и разложи	بلا مقارنات: عُدّ ثم رتّب	بدون مقایسه: بشمار و بچین	不比较：计数后排列
+radix	Rəqəm çeşidləməsi	Radixsort	Tri par base	Ordenamiento radix	Поразрядная сортировка	فرز الأساس	مرتب‌سازی مبنایی	基数排序
+radix_sub	Rəqəm-rəqəm səbətlər	Eimer, Ziffer für Ziffer	Des seaux, chiffre par chiffre	Cubetas, dígito a dígito	Корзины по разрядам	دلاء رقمًا رقمًا	سطل‌ها، رقم به رقم	按位分桶
+linear	Xətti axtarış	Lineare Suche	Recherche linéaire	Búsqueda lineal	Линейный поиск	البحث الخطي	جست‌وجوی خطی	线性查找
+linear_sub	Hər birinə bir-bir bax	Eins nach dem anderen	Un par un	Uno por uno	По очереди	واحدًا تلو الآخر	یکی‌یکی نگاه کن	逐个查看
+binary	İkili axtarış	Binäre Suche	Recherche dichotomique	Búsqueda binaria	Двоичный поиск	البحث الثنائي	جست‌وجوی دودویی	二分查找
+binary_sub	Hər addımda yarıya endir	Jeden Schritt halbieren	Diviser par deux à chaque pas	Divide a la mitad cada paso	Делим пополам каждый шаг	قسّم إلى النصف كل خطوة	هر گام نصف کن	每步减半
+stackqueue	Stek və növbə	Stapel und Schlange	Pile et file	Pila y cola	Стек и очередь	المكدس والطابور	پشته و صف	栈与队列
+stackqueue_sub	LIFO və FIFO	LIFO und FIFO	LIFO et FIFO	LIFO y FIFO	LIFO и FIFO	LIFO و FIFO	LIFO و FIFO	LIFO 与 FIFO
+linkedlist	Bağlı siyahı	Verkettete Liste	Liste chaînée	Lista enlazada	Связный список	القائمة المترابطة	فهرست پیوندی	链表
+linkedlist_sub	Düyünlər və göstəricilər	Knoten und Zeiger	Nœuds et pointeurs	Nodos y punteros	Узлы и указатели	العقد والمؤشرات	گره‌ها و اشاره‌گرها	节点与指针
+bst	İkili axtarış ağacı	Binärer Suchbaum	Arbre binaire de recherche	Árbol binario de búsqueda	Двоичное дерево поиска	شجرة البحث الثنائية	درخت جست‌وجوی دودویی	二叉搜索树
+bst_sub	Əlavə et, tap, sil	Einfügen, finden, löschen	Insérer, chercher, supprimer	Insertar, buscar, borrar	Вставка, поиск, удаление	أدرج، ابحث، احذف	درج، یافتن، حذف	插入、查找、删除
+avl	AVL ağacı	AVL-Baum	Arbre AVL	Árbol AVL	АВЛ-дерево	شجرة AVL	درخت AVL	AVL 树
+avl_sub	Özünü balanslaşdıran ağac	Ein selbstbalancierender Baum	Un arbre qui s’équilibre	Un árbol autoequilibrado	Самобалансирующееся дерево	شجرة تتوازن ذاتيًا	درخت خودمتوازن	自平衡树
+trie	Trie (prefiks ağacı)	Trie (Präfixbaum)	Trie (arbre préfixe)	Trie (árbol de prefijos)	Префиксное дерево	شجرة البادئات	درخت پیشوندی	字典树
+trie_sub	Sözlər hərf-hərf	Wörter Buchstabe für Buchstabe	Les mots lettre par lettre	Palabras letra a letra	Слова по буквам	الكلمات حرفًا حرفًا	واژه‌ها حرف به حرف	单词逐字母存储
+hashtable	Heş cədvəli	Hashtabelle	Table de hachage	Tabla hash	Хеш-таблица	جدول التجزئة	جدول درهم‌سازی	哈希表
+hashtable_sub	Açardan səbətə, O(1)	Vom Schlüssel zum Eimer, O(1)	De la clé au seau, O(1)	De la clave a la cubeta, O(1)	От ключа к корзине, O(1)	من المفتاح إلى الدلو، O(1)	از کلید به سطل، O(1)	键到桶，O(1)
+unionfind	Kəsişməyən çoxluqlar	Disjunkte Mengen	Ensembles disjoints	Conjuntos disjuntos	Непересекающиеся множества	المجموعات المنفصلة	مجموعه‌های مجزا	并查集
+unionfind_sub	Birləşdir və tap	Vereinigen und finden	Unir et trouver	Unir y encontrar	Объединить и найти	ادمج وابحث	ادغام و یافتن	合并与查找
+bfs	Enə görə axtarış	Breitensuche	Parcours en largeur	Búsqueda en anchura	Поиск в ширину	البحث بالعرض	جست‌وجوی سطح‌اول	广度优先搜索
+bfs_sub	BFS · qat-qat	BFS · Schicht für Schicht	BFS · couche par couche	BFS · capa por capa	BFS · слой за слоем	BFS · طبقة بعد طبقة	BFS · لایه به لایه	BFS · 逐层
+dfs	Dərinliyə görə axtarış	Tiefensuche	Parcours en profondeur	Búsqueda en profundidad	Поиск в глубину	البحث بالعمق	جست‌وجوی عمق‌اول	深度优先搜索
+dfs_sub	DFS · dibə en, geri qayıt	DFS · tief hinein, zurück	DFS · descendre, revenir	DFS · bajar y volver	DFS · вглубь и назад	DFS · انزل للعمق ثم ارجع	DFS · به عمق برو، برگرد	DFS · 深入再返回
+dijkstra	Deykstra	Dijkstra	Dijkstra	Dijkstra	Дейкстра	ديكسترا	دایکسترا	迪杰斯特拉
+dijkstra_sub	Çəkili ən qısa yol	Kürzester gewichteter Weg	Plus court chemin pondéré	Camino ponderado más corto	Кратчайший взвешенный путь	أقصر مسار موزون	کوتاه‌ترین مسیر وزن‌دار	带权最短路径
+bellman	Bellman-Ford	Bellman-Ford	Bellman-Ford	Bellman-Ford	Беллман — Форд	بلمان-فورد	بلمن-فورد	贝尔曼-福特
+bellman_sub	Mənfi tillərlə ən qısa yol	Kürzeste Wege mit negativen Kanten	Plus courts chemins avec arêtes négatives	Caminos más cortos con aristas negativas	Пути с отрицательными рёбрами	أقصر المسارات مع حواف سالبة	کوتاه‌ترین مسیر با یال منفی	含负权边的最短路
+floyd	Floyd-Uorşell	Floyd-Warshall	Floyd-Warshall	Floyd-Warshall	Флойд — Уоршелл	فلويد-وارشال	فلوید-وارشال	弗洛伊德算法
+floyd_sub	Hamıdan hamıya ən qısa yol	Kürzeste Wege zwischen allen Paaren	Plus courts chemins entre toutes les paires	Caminos más cortos entre todos los pares	Кратчайшие пути между всеми парами	أقصر المسارات بين كل زوجين	کوتاه‌ترین مسیر بین همهٔ زوج‌ها	所有点对的最短路
+astar	A* axtarışı	A*-Suche	Recherche A*	Búsqueda A*	Поиск A*	بحث A*	جست‌وجوی A*	A* 搜索
+astar_sub	Təxmin hədəfi göstərir	Eine Schätzung zeigt zum Ziel	Une estimation guide vers le but	Una estimación apunta a la meta	Оценка ведёт к цели	تقدير يرشد إلى الهدف	حدس به هدف اشاره می‌کند	启发式指向目标
+mst	Minimal örtücü ağac	Minimaler Spannbaum	Arbre couvrant minimal	Árbol de expansión mínima	Минимальное остовное дерево	شجرة الامتداد الصغرى	درخت پوشای کمینه	最小生成树
+mst_sub	Kruskal · ən ucuz tillər	Kruskal · billigste Kanten	Kruskal · arêtes les moins chères	Kruskal · aristas más baratas	Краскал · самые дешёвые рёбра	كروسكال · أرخص الحواف	کروسکال · ارزان‌ترین یال‌ها	克鲁斯卡尔 · 最便宜的边
+prim	Prim	Prim	Prim	Prim	Прим	بريم	پریم	普里姆
+prim_sub	Ağacı bir düyündən böyüt	Baum aus einem Knoten wachsen lassen	Faire pousser l’arbre d’un nœud	Crecer el árbol desde un nodo	Растим дерево из одной вершины	نمِّ الشجرة من عقدة واحدة	درخت را از یک گره رشد بده	从一个节点生长树
+topo	Topoloji çeşidləmə	Topologische Sortierung	Tri topologique	Ordenación topológica	Топологическая сортировка	الترتيب الطوبولوجي	مرتب‌سازی توپولوژیک	拓扑排序
+topo_sub	Kahn · əvvəl ön şərtlər	Kahn · Voraussetzungen zuerst	Kahn · prérequis d’abord	Kahn · primero los requisitos	Кан · сначала предпосылки	كان · المتطلبات أولًا	کان · اول پیش‌نیازها	卡恩 · 先做前置
+fib	Fibonaççi	Fibonacci	Fibonacci	Fibonacci	Фибоначчи	فيبوناتشي	فیبوناچی	斐波那契
+fib_sub	Rekursiya, yaddaş, cədvəl	Rekursion, Memo, Tabelle	Récursivité, mémo, tableau	Recursión, memo, tabla	Рекурсия, мемо, таблица	عودية، ذاكرة، جدول	بازگشت، یادداشت، جدول	递归、备忘、表格
+coins	Xırda pul	Münzwechsel	Rendu de monnaie	Cambio de monedas	Размен монет	صرف العملات	خرد کردن پول	找零问题
+coins_sub	Ən az sikkə ilə ödəmə	Möglichst wenige Münzen	Le moins de pièces possible	Las menos monedas posibles	Как можно меньше монет	أقل عدد من القطع	کمترین تعداد سکه	最少硬币
+lis	Ən uzun artan alt ardıcıllıq	Längste aufsteigende Teilfolge	Plus longue sous-suite croissante	Subsecuencia creciente más larga	Наибольшая возрастающая подпоследовательность	أطول متتالية جزئية متزايدة	طولانی‌ترین زیردنبالهٔ صعودی	最长递增子序列
+lis_sub	LIS · hər zaman yuxarı	LIS · immer aufwärts	LIS · toujours plus haut	LIS · siempre hacia arriba	LIS · всегда вверх	LIS · دائمًا للأعلى	LIS · همیشه رو به بالا	LIS · 一直向上
+knapsack	Bel çantası	Rucksackproblem	Sac à dos	Mochila	Рюкзак	حقيبة الظهر	کوله‌پشتی	背包问题
+knapsack_sub	0/1 · ən dəyərli yük	0/1 · die wertvollste Ladung	0/1 · la charge la plus précieuse	0/1 · la carga más valiosa	0/1 · самый ценный груз	0/1 · الحمولة الأثمن	0/1 · باارزش‌ترین بار	0/1 · 最有价值的装载
+lcs	Ən uzun ortaq alt ardıcıllıq	Längste gemeinsame Teilfolge	Plus longue sous-suite commune	Subsecuencia común más larga	Наибольшая общая подпоследовательность	أطول متتالية جزئية مشتركة	طولانی‌ترین زیردنبالهٔ مشترک	最长公共子序列
+lcs_sub	LCS · iki mətnin ortağı	LCS · was zwei Texte teilen	LCS · ce que deux textes partagent	LCS · lo que comparten dos textos	LCS · общее у двух текстов	LCS · المشترك بين نصين	LCS · وجه مشترک دو متن	LCS · 两段文本的共同部分
+editdist	Redaktə məsafəsi	Editierdistanz	Distance d’édition	Distancia de edición	Расстояние редактирования	مسافة التحرير	فاصلهٔ ویرایش	编辑距离
+editdist_sub	Levenşteyn · neçə dəyişiklik?	Levenshtein · wie viele Änderungen?	Levenshtein · combien de modifications ?	Levenshtein · ¿cuántos cambios?	Левенштейн · сколько правок?	ليفنشتاين · كم تعديلًا؟	لونشتاین · چند ویرایش؟	莱文斯坦 · 要改几次？
+matrixchain	Matris zənciri	Matrixkettenprodukt	Chaîne de matrices	Cadena de matrices	Цепочка матриц	سلسلة المصفوفات	زنجیرهٔ ماتریس	矩阵链乘法
+matrixchain_sub	Hasil sırasını seç	Reihenfolge der Produkte wählen	Choisir l’ordre des produits	Elegir el orden de los productos	Выбор порядка умножений	اختر ترتيب الضرب	ترتیب ضرب را انتخاب کن	选择相乘顺序
+hanoi	Hanoy qüllələri	Türme von Hanoi	Tours de Hanoï	Torres de Hanói	Ханойская башня	أبراج هانوي	برج‌های هانوی	汉诺塔
+hanoi_sub	Rekursiyanın klassiki	Der Klassiker der Rekursion	Le classique de la récursivité	El clásico de la recursión	Классика рекурсии	كلاسيكية العودية	کلاسیک بازگشت	递归的经典
+nqueens	N vəzir	N-Damen	N reines	N reinas	N ферзей	N ملكات	N وزیر	N 皇后
+nqueens_sub	Geri izləmə ilə yerləşdir	Mit Backtracking platzieren	Placer par retour arrière	Colocar con vuelta atrás	Расстановка перебором с возвратом	الوضع بالتراجع	چیدن با عقبگرد	用回溯放置
+sudoku	Sudoku	Sudoku	Sudoku	Sudoku	Судоку	سودوكو	سودوکو	数独
+sudoku_sub	Geri izləmə ilə həll	Mit Backtracking gelöst	Résolu par retour arrière	Resuelto con vuelta atrás	Решение перебором с возвратом	الحل بالتراجع	حل با عقبگرد	用回溯求解
+kmp	KMP mətn axtarışı	KMP-Textsuche	Recherche KMP	Búsqueda KMP	Поиск КМП	بحث KMP	جست‌وجوی KMP	KMP 字符串查找
+kmp_sub	Mətndə geri qayıtmadan	Nie zurück im Text	Sans jamais reculer dans le texte	Sin retroceder en el texto	Без возврата по тексту	دون الرجوع في النص	بدون برگشت در متن	文本指针从不回退
+rabinkarp	Rabin-Karp	Rabin-Karp	Rabin-Karp	Rabin-Karp	Рабин — Карп	رابين-كارب	رابین-کارپ	拉宾-卡普
+rabinkarp_sub	Sürüşən heş ilə axtar	Suche mit rollendem Hash	Recherche par hachage glissant	Búsqueda con hash rodante	Поиск со скользящим хешем	البحث بتجزئة متدحرجة	جست‌وجو با درهم‌سازی غلتان	滚动哈希查找
+boyermoore	Boyer-Mur	Boyer-Moore	Boyer-Moore	Boyer-Moore	Бойер — Мур	بوير-مور	بویر-مور	博耶-穆尔
+boyermoore_sub	Sağdan oxu, uzağa tullan	Von rechts lesen, weit springen	Lire de droite, sauter loin	Leer desde la derecha, saltar lejos	Читаем справа, прыгаем далеко	اقرأ من اليمين واقفز بعيدًا	از راست بخوان، دور بپر	从右读，远跳
+sieve	Eratosfen ələyi	Sieb des Eratosthenes	Crible d’Ératosthène	Criba de Eratóstenes	Решето Эратосфена	غربال إراتوستينس	غربال اراتوستن	埃拉托斯特尼筛法
+sieve_sub	Sadə ədədləri süz	Die Primzahlen aussieben	Tamiser les nombres premiers	Cribar los primos	Отсеиваем простые	غربلة الأعداد الأولية	اعداد اول را غربال کن	筛出质数
+hull	Qabarıq örtük	Konvexe Hülle	Enveloppe convexe	Envolvente convexa	Выпуклая оболочка	الغلاف المحدب	پوش محدب	凸包
+hull_sub	Nöqtələri saran rezin	Ein Gummiband um Punkte	Un élastique autour des points	Una goma alrededor de los puntos	Резинка вокруг точек	شريط مطاطي حول النقاط	کش دور نقطه‌ها	套住点的橡皮筋
+p_array	Öz massivin	Eigenes Array	Votre tableau	Tu propio arreglo	Свой массив	مصفوفتك	آرایهٔ خودت	自定义数组
+p_size	Element sayı	Anzahl Elemente	Nombre d’éléments	Número de elementos	Число элементов	عدد العناصر	تعداد عناصر	元素个数
+p_order	Başlanğıc düzülüş	Anfangsordnung	Ordre de départ	Orden inicial	Начальный порядок	الترتيب الأولي	ترتیب آغازین	初始顺序
+p_seed	Toxum	Startwert	Graine	Semilla	Зерно	البذرة	بذر	种子
+p_pivot	Pivot	Pivot	Pivot	Pivote	Опорный	المحور	محور	基准
+p_target	Axtarılan dəyər	Gesuchter Wert	Valeur cherchée	Valor buscado	Искомое значение	القيمة المطلوبة	مقدار مورد نظر	目标值
+p_mode	Struktur	Struktur	Structure	Estructura	Структура	البنية	ساختار	结构
+p_ops	Əməliyyatlar	Operationen	Opérations	Operaciones	Операции	العمليات	عملیات	操作
+p_find	Axtarılan açar	Gesuchter Schlüssel	Clé cherchée	Clave buscada	Искомый ключ	المفتاح المطلوب	کلید مورد نظر	查找的键
+p_remove	Silinəcək açar	Zu löschender Schlüssel	Clé à supprimer	Clave a borrar	Удаляемый ключ	المفتاح المحذوف	کلید حذفی	删除的键
+p_buckets	Səbət sayı m	Eimer m	Seaux m	Cubetas m	Корзин m	الدلاء m	سطل‌ها m	桶数 m
+p_method	Toqquşma həlli	Kollisionsbehandlung	Gestion des collisions	Manejo de colisiones	Разрешение коллизий	معالجة التصادم	حل برخورد	冲突处理
+p_method_fib	Üsul	Methode	Méthode	Método	Метод	الطريقة	روش	方法
+p_graph	Qraf	Graph	Graphe	Grafo	Граф	المخطط	گراف	图
+p_start	Başlanğıc düyün	Startknoten	Nœud de départ	Nodo inicial	Начальная вершина	عقدة البداية	گره آغاز	起点
+p_target_dijkstra	Hədəf düyün	Zielknoten	Nœud d’arrivée	Nodo destino	Конечная вершина	عقدة الهدف	گره هدف	终点
+p_maze	Xəritə	Karte	Carte	Mapa	Карта	الخريطة	نقشه	地图
+p_heuristic	Evristika h	Heuristik h	Heuristique h	Heurística h	Эвристика h	الاستدلال h	ابتکاری h	启发函数 h
+p_items	Əşyalar	Gegenstände	Objets	Objetos	Предметы	الأغراض	اشیا	物品
+p_capacity	Tutum W	Kapazität W	Capacité W	Capacidad W	Вместимость W	السعة W	ظرفیت W	容量 W
+p_a	Birinci mətn a	Erster Text a	Premier texte a	Primer texto a	Первый текст a	النص الأول a	متن اول a	第一段文本 a
+p_b	İkinci mətn b	Zweiter Text b	Second texte b	Segundo texto b	Второй текст b	النص الثاني b	متن دوم b	第二段文本 b
+p_disks	Disk sayı	Scheiben	Disques	Discos	Диски	الأقراص	دیسک‌ها	圆盘数
+p_board	Taxta ölçüsü n	Brettgröße n	Taille de l’échiquier n	Tamaño del tablero n	Размер доски n	حجم الرقعة n	اندازهٔ صفحه n	棋盘大小 n
+p_text	Mətn T	Text T	Texte T	Texto T	Текст T	النص T	متن T	文本 T
+p_pattern	Nümunə P	Muster P	Motif P	Patrón P	Образец P	النمط P	الگو P	模式 P
+p_array_bst	Öz açarların	Eigene Schlüssel	Vos clés	Tus claves	Свои ключи	مفاتيحك	کلیدهای خودت	自定义键
+p_size_bst	Açar sayı	Anzahl Schlüssel	Nombre de clés	Número de claves	Число ключей	عدد المفاتيح	تعداد کلیدها	键的个数
+p_array_hashtable	Öz açarların	Eigene Schlüssel	Vos clés	Tus claves	Свои ключи	مفاتيحك	کلیدهای خودت	自定义键
+p_size_hashtable	Açar sayı	Anzahl Schlüssel	Nombre de clés	Número de claves	Число ключей	عدد المفاتيح	تعداد کلیدها	键的个数
+p_array_avl	Öz açarların	Eigene Schlüssel	Vos clés	Tus claves	Свои ключи	مفاتيحك	کلیدهای خودت	自定义键
+p_size_avl	Açar sayı	Anzahl Schlüssel	Nombre de clés	Número de claves	Число ключей	عدد المفاتيح	تعداد کلیدها	键的个数
+p_words_trie	Əlavə olunacaq sözlər	Einzufügende Wörter	Mots à insérer	Palabras a insertar	Слова для вставки	كلمات للإدراج	واژه‌های درج	要插入的单词
+p_find_trie	Axtarılacaq sözlər	Gesuchte Wörter	Mots à chercher	Palabras a buscar	Слова для поиска	كلمات للبحث	واژه‌های جست‌وجو	要查找的单词
+p_n_unionfind	Element sayı	Elemente	Éléments	Elementos	Элементы	العناصر	عناصر	元素
+p_ops_unionfind	Əməliyyatlar	Operationen	Opérations	Operaciones	Операции	العمليات	عملیات	操作
+p_q	Sadə modul q	Primzahlmodul q	Module premier q	Módulo primo q	Простой модуль q	المعامل الأولي q	پیمانهٔ اول q	质数模 q
+p_amount	Məbləğ	Betrag	Montant	Cantidad	Сумма	المبلغ	مبلغ	金额
+p_coins	Sikkələr	Münzen	Pièces	Monedas	Монеты	القطع النقدية	سکه‌ها	硬币
+p_dims	Matrislər	Matrizen	Matrices	Matrices	Матрицы	المصفوفات	ماتریس‌ها	矩阵
+p_puzzle	Tapmaca	Rätsel	Grille	Tablero	Головоломка	اللغز	جدول	谜题
+p_count	Nöqtə sayı	Punkte	Points	Puntos	Точки	النقاط	نقطه‌ها	点数
+p_n_sieve	Yuxarı hədd n	Obergrenze n	Limite n	Límite n	Верхняя граница n	الحد الأعلى n	حد بالا n	上限 n
+auto	avtomatik	automatisch	auto	auto	авто	تلقائي	خودکار	自动
+random_array	Təsadüfi massiv (toxumdan)	Zufälliges Array (aus dem Startwert)	Tableau aléatoire (de la graine)	Arreglo aleatorio (de la semilla)	Случайный массив (из зерна)	مصفوفة عشوائية (من البذرة)	آرایهٔ تصادفی (از بذر)	随机数组（由种子生成）
+c_order_random	Təsadüfi	Zufällig	Aléatoire	Aleatorio	Случайный	عشوائي	تصادفی	随机
+c_order_sorted	Çeşidlənmiş	Sortiert	Trié	Ordenado	Отсортирован	مرتّب	مرتب	已排序
+c_order_reversed	Tərs	Umgekehrt	Inversé	Invertido	Обратный	معكوس	معکوس	逆序
+c_order_nearly	Demək olar çeşidlənmiş	Fast sortiert	Presque trié	Casi ordenado	Почти отсортирован	شبه مرتّب	تقریباً مرتب	几乎有序
+c_order_few	Az fərqli dəyər	Wenige verschiedene Werte	Peu de valeurs distinctes	Pocos valores distintos	Мало разных значений	قيم مختلفة قليلة	مقادیر متمایز کم	少量不同值
+c_pivot_last	Son element	Letztes Element	Dernier élément	Último elemento	Последний элемент	العنصر الأخير	عنصر آخر	最后一个元素
+c_pivot_middle	Orta element	Mittleres Element	Élément du milieu	Elemento central	Средний элемент	العنصر الأوسط	عنصر میانی	中间元素
+c_mode_stack	Stek	Stapel	Pile	Pila	Стек	مكدس	پشته	栈
+c_mode_queue	Növbə	Warteschlange	File	Cola	Очередь	طابور	صف	队列
+c_method_chain	Zəncirləmə	Verkettung	Chaînage	Encadenamiento	Цепочки	التسلسل	زنجیره‌سازی	链地址法
+c_method_probe	Xətti yoxlama	Lineares Sondieren	Sondage linéaire	Sondeo lineal	Линейное зондирование	السبر الخطي	کاوش خطی	线性探测
+c_method_memo	Yaddaşla	Mit Memo	Avec mémo	Con memo	С мемоизацией	مع ذاكرة	با یادداشت	带备忘
+c_method_naive	Sadə rekursiya	Reine Rekursion	Récursivité simple	Recursión simple	Простая рекурсия	عودية بسيطة	بازگشت ساده	朴素递归
+c_method_table	Cədvəl (aşağıdan yuxarı)	Tabelle (von unten)	Tableau (ascendant)	Tabla (ascendente)	Таблица (снизу вверх)	جدول (من الأسفل)	جدول (پایین به بالا)	表格（自底向上）
+c_graph_tree	Ağacvari	Baumartig	Arborescent	Arbóreo	Древовидный	شبيه بالشجرة	درخت‌مانند	树状
+c_graph_city	Şəhər xəritəsi	Stadtplan	Plan de ville	Mapa urbano	Карта города	خريطة مدينة	نقشهٔ شهر	城市地图
+c_graph_web	Şəbəkə	Netz	Réseau	Red	Сеть	شبكة	شبکه	网状
+c_graph_courses	Kurslar və ön şərtlər	Kurse und Voraussetzungen	Cours et prérequis	Cursos y requisitos	Курсы и предпосылки	مقررات ومتطلبات	درس‌ها و پیش‌نیازها	课程与先修
+c_graph_dress	Geyinmək	Anziehen	S’habiller	Vestirse	Одевание	ارتداء الملابس	لباس پوشیدن	穿衣
+c_graph_cycle	Dövrlü	Mit Zyklus	Avec cycle	Con ciclo	С циклом	بها دورة	با دور	含环
+c_graph_neg	Mənfi tillər	Negative Kanten	Arêtes négatives	Aristas negativas	Отрицательные рёбра	حواف سالبة	یال‌های منفی	负权边
+c_graph_negcycle	Mənfi dövr	Negativer Zyklus	Cycle négatif	Ciclo negativo	Отрицательный цикл	دورة سالبة	دور منفی	负环
+c_graph_five	5 düyün (CLRS)	5 Knoten (CLRS)	5 nœuds (CLRS)	5 nodos (CLRS)	5 вершин (CLRS)	5 عقد (CLRS)	۵ گره (CLRS)	5 个节点（CLRS）
+c_maze_wall	İki divar	Zwei Mauern	Deux murs	Dos muros	Две стены	جداران	دو دیوار	两道墙
+c_maze_maze	Labirint	Labyrinth	Labyrinthe	Laberinto	Лабиринт	متاهة	هزارتو	迷宫
+c_maze_rooms	Otaqlar	Räume	Pièces	Habitaciones	Комнаты	غرف	اتاق‌ها	房间
+c_maze_open	Açıq sahə	Offenes Feld	Terrain ouvert	Campo abierto	Открытое поле	ساحة مفتوحة	زمین باز	空地
+c_heuristic_manhattan	Manhetten məsafəsi	Manhattan-Distanz	Distance de Manhattan	Distancia Manhattan	Манхэттенское расстояние	مسافة مانهاتن	فاصلهٔ منهتن	曼哈顿距离
+c_heuristic_zero	Sıfır (Deykstra kimi)	Null (wie Dijkstra)	Zéro (comme Dijkstra)	Cero (como Dijkstra)	Ноль (как Дейкстра)	صفر (مثل ديكسترا)	صفر (مثل دایکسترا)	零（同迪杰斯特拉）
+c_items_camp	Kamp çantası (4 əşya)	Campingrucksack (4)	Sac de camping (4)	Mochila de camping (4)	Походный рюкзак (4)	حقيبة تخييم (4)	کولهٔ کمپ (۴)	露营包（4 件）
+c_items_gold	Xəzinə (5 əşya)	Schatz (5)	Trésor (5)	Tesoro (5)	Клад (5)	كنز (5)	گنج (۵)	宝藏（5 件）
+c_items_small	Kiçik (3 əşya)	Klein (3)	Petit (3)	Pequeño (3)	Маленький (3)	صغير (3)	کوچک (۳)	小（3 件）
+c_coins_tricky	1, 3, 4 (acgöz səhv edir)	1, 3, 4 (gierig irrt)	1, 3, 4 (le glouton se trompe)	1, 3, 4 (el voraz falla)	1, 3, 4 (жадный ошибается)	1، 3، 4 (الجشع يخطئ)	1، 3، 4 (حریصانه اشتباه می‌کند)	1, 3, 4（贪心会错）
+c_dims_four	4 matris	4 Matrizen	4 matrices	4 matrices	4 матрицы	4 مصفوفات	۴ ماتریس	4 个矩阵
+c_dims_five	5 matris	5 Matrizen	5 matrices	5 matrices	5 матриц	5 مصفوفات	۵ ماتریس	5 个矩阵
+c_dims_clrs	6 matris (CLRS)	6 Matrizen (CLRS)	6 matrices (CLRS)	6 matrices (CLRS)	6 матриц (CLRS)	6 مصفوفات (CLRS)	۶ ماتریس (CLRS)	6 个矩阵（CLRS）
+c_puzzle_mini	4×4 mini	4×4 Mini	4×4 mini	4×4 mini	4×4 мини	4×4 صغير	۴×۴ کوچک	4×4 迷你
+c_puzzle_classic	9×9 klassik	9×9 klassisch	9×9 classique	9×9 clásico	9×9 классика	9×9 كلاسيكي	۹×۹ کلاسیک	9×9 经典
+c_q_13	13 (kiçik, çox toqquşma)	13 (klein, viele Kollisionen)	13 (petit, beaucoup de collisions)	13 (pequeño, muchas colisiones)	13 (мало, много коллизий)	13 (صغير، تصادمات كثيرة)	13 (کوچک، برخورد زیاد)	13（小，冲突多）
+c_q_101	101 (böyük, az toqquşma)	101 (groß, wenige Kollisionen)	101 (grand, peu de collisions)	101 (grande, pocas colisiones)	101 (много, мало коллизий)	101 (كبير، تصادمات قليلة)	101 (بزرگ، برخورد کم)	101（大，冲突少）
+lg_compare	müqayisə	Vergleich	comparaison	comparación	сравнение	مقارنة	مقایسه	比较
+lg_swap	yer dəyişmə	Tausch	échange	intercambio	обмен	تبديل	جابه‌جایی	交换
+lg_write	yazma	Schreiben	écriture	escritura	запись	كتابة	نوشتن	写入
+lg_sorted	yerində	am Platz	en place	en su sitio	на месте	في مكانه	سر جایش	已就位
+lg_found	tapıldı	gefunden	trouvé	encontrado	найдено	وُجد	پیدا شد	找到
+lg_pivot	pivot	Pivot	pivot	pivote	опорный	المحور	محور	基准
+lg_min	ən kiçik	Minimum	plus petit	menor	минимум	الأصغر	کوچک‌ترین	最小
+lg_current	cari	aktuell	actuel	actual	текущий	الحالي	فعلی	当前
+lg_queue	növbədə	in der Schlange	dans la file	en la cola	в очереди	في الطابور	در صف	在队列中
+lg_stack	stekdə	im Stapel	sur la pile	en la pila	в стеке	في المكدس	در پشته	在栈中
+lg_reached	çatıldı	erreicht	atteint	alcanzado	достигнут	تم الوصول	رسیده	已到达
+lg_done	bitdi	fertig	terminé	terminado	завершён	انتهى	تمام شد	完成
+lg_edge_now	baxılan til	geprüfte Kante	arête examinée	arista examinada	текущее ребро	الحافة الحالية	یال بررسی‌شده	当前边
+lg_tree	ağacda	im Baum	dans l’arbre	en el árbol	в дереве	في الشجرة	در درخت	在树中
+lg_cycle	dövr yaradır	bildet Zyklus	crée un cycle	forma un ciclo	образует цикл	يكوّن دورة	دور می‌سازد	成环
+lg_open	açıq siyahı	offene Liste	liste ouverte	lista abierta	открытый список	القائمة المفتوحة	فهرست باز	开放列表
+lg_closed	qapalı siyahı	geschlossene Liste	liste fermée	lista cerrada	закрытый список	القائمة المغلقة	فهرست بسته	关闭列表
+lg_wall	divar	Mauer	mur	muro	стена	جدار	دیوار	墙
+lg_queen	vəzir	Dame	reine	reina	ферзь	ملكة	وزیر	皇后
+lg_conflict	toqquşma	Konflikt	conflit	conflicto	конфликт	تعارض	تعارض	冲突
+lg_try	sınaq	Versuch	essai	intento	попытка	محاولة	آزمایش	尝试
+lg_via	k üzərindən	über k	via k	vía k	через k	عبر k	از طریق k	经过 k
+lg_updated	yeniləndi	aktualisiert	mis à jour	actualizado	обновлено	محدّث	به‌روز شد	已更新
+lg_given	verilən	vorgegeben	donné	dado	дано	معطى	داده‌شده	已给出
+lg_placed	yerləşdirilən	gesetzt	placé	colocado	поставлено	موضوع	گذاشته‌شده	已填入
+lg_prime	sadə	Primzahl	premier	primo	простое	أولي	اول	质数
+lg_crossed	silindi	gestrichen	barré	tachado	вычеркнуто	مشطوب	خط‌خورده	已划去
+st_cmp	müqayisə	Vergleiche	comparaisons	comparaciones	сравнения	مقارنات	مقایسه‌ها	比较次数
+st_swap	yer dəyişmə	Vertauschungen	échanges	intercambios	обмены	تبديلات	جابه‌جایی‌ها	交换次数
+st_write	yazma	Schreibvorgänge	écritures	escrituras	записи	كتابات	نوشتن‌ها	写入次数
+st_cost	mürəkkəblik	Komplexität	complexité	complejidad	сложность	التعقيد	پیچیدگی	复杂度
+st_n	element	Elemente	éléments	elementos	элементы	عناصر	عناصر	元素
+st_edges	tillər	Kanten	arêtes	aristas	рёбра	حواف	یال‌ها	边
+st_weight	ümumi çəki	Gesamtgewicht	poids total	peso total	общий вес	الوزن الكلي	وزن کل	总权重
+st_expanded	açılan	expandiert	développés	expandidos	раскрыто	موسَّعة	گسترش‌یافته	已扩展
+st_open	açıq	offen	ouverts	abiertos	открыто	مفتوحة	باز	开放
+st_path	yol uzunluğu	Weglänge	longueur du chemin	longitud del camino	длина пути	طول المسار	طول مسیر	路径长度
+st_tries	cəhd	Versuche	essais	intentos	попытки	محاولات	تلاش‌ها	尝试次数
+st_backs	geri qayıtma	Rücksprünge	retours	retrocesos	возвраты	تراجعات	بازگشت‌ها	回溯次数
+st_moves	gediş	Züge	coups	movimientos	ходы	نقلات	حرکت‌ها	移动次数
+st_cells	xana	Zellen	cases	celdas	ячейки	خلايا	خانه‌ها	单元格
+st_best	ən yaxşı dəyər	bester Wert	meilleure valeur	mejor valor	лучшее значение	أفضل قيمة	بهترین مقدار	最优值
+st_length	uzunluq	Länge	longueur	longitud	длина	الطول	طول	长度
+st_distance	məsafə	Distanz	distance	distancia	расстояние	المسافة	فاصله	距离
+st_calls	çağırış	Aufrufe	appels	llamadas	вызовы	استدعاءات	فراخوانی‌ها	调用次数
+st_hits	yaddaşdan	aus dem Memo	du mémo	del memo	из мемо	من الذاكرة	از یادداشت	命中备忘
+st_size	ölçü	Größe	taille	tamaño	размер	الحجم	اندازه	大小
+st_op	əməliyyat	Operation	opération	operación	операция	العملية	عملیات	操作
+st_height	hündürlük	Höhe	hauteur	altura	высота	الارتفاع	ارتفاع	高度
+st_load	doluluq α	Füllgrad α	charge α	carga α	заполнение α	الحمل α	ضریب بار α	负载 α
+st_method	üsul	Methode	méthode	método	метод	الطريقة	روش	方法
+st_found	uyğunluq	Treffer	occurrences	coincidencias	совпадения	مطابقات	تطابق‌ها	匹配
+st_round	Tur	Runde	Tour	Ronda	Раунд	الجولة	دور	轮次
+st_sets	Çoxluq	Mengen	Ensembles	Conjuntos	Множества	المجموعات	مجموعه‌ها	集合数
+st_amount	Məbləğ	Betrag	Montant	Cantidad	Сумма	المبلغ	مبلغ	金额
+st_primes	Sadə ədəd	Primzahlen	Premiers	Primos	Простые	الأعداد الأولية	اعداد اول	质数
+st_crossed	Silinmə	Streichungen	Barrés	Tachados	Вычеркнуто	المشطوبة	خط‌خورده‌ها	划去次数
+st_empty	Boş xana	Leere Felder	Cases vides	Casillas vacías	Пустые клетки	خانات فارغة	خانه‌های خالی	空格
+st_stack	Stekdəki nöqtə	Punkte im Stapel	Points sur la pile	Puntos en la pila	Точки в стеке	نقاط في المكدس	نقطه‌های پشته	栈中点数
+st_pops	Çıxarılan	Entfernt	Dépilés	Sacados	Извлечено	المُزالة	برداشته‌شده	弹出次数
+st_shift	Son sürüşmə	Letzte Verschiebung	Dernier décalage	Último desplazamiento	Последний сдвиг	آخر إزاحة	آخرین جابه‌جایی	最近移动
+st_spurious	Saxta uyğunluq	Fehltreffer	Fausses alertes	Falsos aciertos	Ложные совпадения	تطابقات زائفة	تطابق کاذب	伪命中
+front	ön	vorn	avant	frente	начало	المقدمة	جلو	队首
+top	üst	oben	sommet	cima	вершина	القمة	بالا	栈顶
+lab_title	Yarış və mürəkkəblik laboratoriyası	Wettlauf- und Komplexitätslabor	Labo course et complexité	Laboratorio de carrera y complejidad	Лаборатория гонки и сложности	مختبر السباق والتعقيد	آزمایشگاه مسابقه و پیچیدگی	赛跑与复杂度实验室
+lab_race	Yarış	Wettlauf	Course	Carrera	Гонка	السباق	مسابقه	赛跑
+lab_curves	Mürəkkəblik	Komplexität	Complexité	Complejidad	Сложность	التعقيد	پیچیدگی	复杂度
+lab_runners	Yarışanlar (2–4)	Teilnehmer (2–4)	Coureurs (2–4)	Participantes (2–4)	Участники (2–4)	المتسابقون (2–4)	شرکت‌کنندگان (۲–۴)	参赛者（2–4）
+lab_array	Ortaq massiv	Gemeinsames Array	Tableau commun	Arreglo común	Общий массив	مصفوفة مشتركة	آرایهٔ مشترک	共同数组
+lab_start	Başla	Start	Démarrer	Iniciar	Старт	ابدأ	شروع	开始
+lab_pause	Fasilə	Pause	Pause	Pausa	Пауза	إيقاف مؤقت	مکث	暂停
+lab_reset	Sıfırla	Zurücksetzen	Réinitialiser	Reiniciar	Сброс	إعادة ضبط	بازنشانی	重置
+lab_again	Yenidən	Nochmal	Encore	Otra vez	Ещё раз	مرة أخرى	دوباره	再来
+lab_m_cmp	Müqayisə	Vergleiche	Comparaisons	Comparaciones	Сравнения	المقارنات	مقایسه‌ها	比较次数
+lab_m_swp	Yer dəyişmə / yazma	Tauschen / Schreiben	Échanges / écritures	Intercambios / escrituras	Обмены / записи	تبديلات / كتابات	جابه‌جایی / نوشتن	交换 / 写入
+lab_m_both	Ümumi iş	Gesamtarbeit	Travail total	Trabajo total	Общая работа	العمل الكلي	کار کل	总工作量
+lab_metric	Ölçü	Maß	Mesure	Medida	Мера	المقياس	سنجه	度量
+lab_nmax	Ən böyük n	Größtes n	n maximal	n máximo	Наибольшее n	أكبر n	بیشترین n	最大 n
+lab_log	Loqarifmik ox	Logarithmische Achse	Axe logarithmique	Eje logarítmico	Логарифмическая ось	محور لوغاريتمي	محور لگاریتمی	对数坐标
+ed_ok	Tətbiq et	Übernehmen	Appliquer	Aplicar	Применить	تطبيق	اعمال	应用
+ed_open	Öz verilənini çək	Eigene Daten zeichnen	Dessiner vos données	Dibuja tus datos	Нарисовать свои данные	ارسم بياناتك	داده‌های خودت را بکش	绘制自己的数据
+ed_using_own	Öz verilənin istifadə olunur	Eigene Daten aktiv	Vos données sont utilisées	Usando tus datos	Используются ваши данные	تُستخدم بياناتك	داده‌های تو به کار می‌رود	正在使用你的数据
+ed_array_title	Massivi redaktə et	Array bearbeiten	Modifier le tableau	Editar el arreglo	Изменить массив	تحرير المصفوفة	ویرایش آرایه	编辑数组
+ed_graph_title	Qrafını çək	Graph zeichnen	Dessiner votre graphe	Dibuja tu grafo	Нарисовать граф	ارسم مخططك	گرافت را بکش	绘制你的图
+ed_grid_title	Xəritəni redaktə et	Karte bearbeiten	Modifier la carte	Editar el mapa	Изменить карту	تحرير الخريطة	ویرایش نقشه	编辑地图
+ed_weight	Çəki	Gewicht	Poids	Peso	Вес	الوزن	وزن	权重
+ed_clear	Divarları təmizlə	Mauern löschen	Effacer les murs	Borrar muros	Убрать стены	مسح الجدران	پاک کردن دیوارها	清除墙
+ed_builtin	Hazıra qayıt	Zurück zum Vorgegebenen	Revenir au modèle	Volver al predefinido	Вернуть встроенный	العودة إلى الجاهز	بازگشت به نمونهٔ آماده	恢复内置

@@ -24,6 +24,11 @@ def F(size: float, weight=QFont.Weight.Normal, family: str | None = None) -> QFo
     return f
 
 
+def _spaced(text: str) -> bool:
+    """Letter spacing suits Latin, Greek and Cyrillic capitals; it breaks Arabic and Persian joining."""
+    return all(ord(ch) < 0x0590 for ch in str(text))
+
+
 def MF(size: float, weight=QFont.Weight.Normal) -> QFont:
     return F(size, weight, theme.MONO_FONT)
 
@@ -589,7 +594,7 @@ class Canvas(QWidget):
         if title:
             p.setPen(self.pal.faint)
             f = F(10, QFont.Weight.DemiBold)
-            f.setLetterSpacing(QFont.SpacingType.AbsoluteSpacing, 1.4)
+            f.setLetterSpacing(QFont.SpacingType.AbsoluteSpacing, 1.4 if _spaced(title) else 0)
             p.setFont(f)
             p.drawText(QRectF(rect.x() + 16, rect.y() + 10, rect.width() - 32, 18),
                        Qt.AlignmentFlag.AlignLeft | Qt.AlignmentFlag.AlignVCenter, title)

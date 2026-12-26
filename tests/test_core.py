@@ -145,6 +145,8 @@ def test_param_labels_and_choices():
     from algoritmz.core.i18n import has
     for t in topics.TOPICS:
         for k, (kind, spec, _d) in topics.PARAMS[t].items():
+            if kind == "custom":          # drawn in the editor, no row in the settings pane
+                continue
             for lang in ("tr", "en"):
                 assert has(lang, f"p_{k}_{t}") or has(lang, f"p_{k}"), (t, k)
                 if kind == "choice" and k not in ("start", "target"):

@@ -67,8 +67,65 @@ DAGS = {
 }
 
 
-def graph(name: str, directed: bool = False) -> dict:
-    g = (DAGS if directed else GRAPHS).get(name) or (DAGS["courses"] if directed else GRAPHS["city"])
+# directed and weighted, some weights negative (Bellman–Ford, Floyd–Warshall)
+WDIGRAPHS = {
+    "neg": {
+        "pos": {"S": (0.05, 0.50), "A": (0.32, 0.12), "B": (0.32, 0.88), "C": (0.64, 0.12), "D": (0.64, 0.88),
+                "E": (0.95, 0.50)},
+        "edges": [("S", "A", 6), ("S", "B", 7), ("A", "C", 5), ("A", "D", -4), ("A", "B", 8), ("B", "C", -3),
+                  ("B", "D", 9), ("C", "A", -2), ("D", "E", 7), ("C", "E", 3), ("D", "S", 2)],
+    },
+    "negcycle": {
+        "pos": {"S": (0.05, 0.50), "A": (0.36, 0.14), "B": (0.36, 0.86), "C": (0.70, 0.50), "D": (0.95, 0.14)},
+        "edges": [("S", "A", 4), ("S", "B", 5), ("A", "C", 2), ("C", "B", -6), ("B", "A", 3), ("C", "D", 1)],
+    },
+    "five": {
+        "pos": {"A": (0.08, 0.30), "B": (0.45, 0.06), "C": (0.92, 0.30), "D": (0.75, 0.92), "E": (0.22, 0.92)},
+        "edges": [("A", "B", 3), ("A", "C", 8), ("A", "E", -4), ("B", "D", 1), ("B", "E", 7), ("C", "B", 4),
+                  ("D", "A", 2), ("D", "C", -5), ("E", "D", 6)],
+    },
+}
+
+
+MAX_NODES = 12
+
+
+def clean_graph(custom, negative: bool = False) -> dict | None:
+    """A graph drawn in the editor, checked: at most 12 nodes, edges between known nodes, whole weights
+    (−99…99, at least 1 unless negative weights are allowed), no loops or repeats. None if unusable."""
+    if not isinstance(custom, dict):
+        return None
+    pos = {}
+    for name, xy in list((custom.get("pos") or {}).items())[:MAX_NODES]:
+        try:
+            x, y = float(xy[0]), float(xy[1])
+        except (TypeError, ValueError, IndexError):
+            continue
+        name = str(name).strip()[:2]
+        if name:
+            pos[name] = [round(min(1.0, max(0.0, x)), 3), round(min(1.0, max(0.0, y)), 3)]
+    edges, seen = [], set()
+    for e in custom.get("edges") or []:
+        try:
+            u, v, w = str(e[0]), str(e[1]), int(e[2])
+        except (TypeError, ValueError, IndexError):
+            continue
+        if u not in pos or v not in pos or u == v or (u, v) in seen:
+            continue
+        seen.add((u, v))
+        edges.append([u, v, max(-99 if negative else 1, min(99, w))])
+    if len(pos) < 2:
+        return None
+    return {"pos": pos, "edges": edges}
+
+
+def graph(name: str, directed: bool = False, custom: dict | None = None) -> dict:
+    if custom:
+        g = custom
+    elif name in WDIGRAPHS:
+        g, directed = WDIGRAPHS[name], True
+    else:
+        g = (DAGS if directed else GRAPHS).get(name) or (DAGS["courses"] if directed else GRAPHS["city"])
     nodes = sorted(g["pos"])
     adj: dict[str, list[tuple[str, int]]] = {u: [] for u in nodes}
     for u, v, w in g["edges"]:
@@ -90,8 +147,8 @@ def _start(name: str, g: dict, start: str) -> str:
 
 
 # ====================================================================== breadth-first search
-def build_bfs(graph_name="tree", start="A") -> Trace:
-    g = graph(graph_name)
+def build_bfs(graph_name="tree", start="A", custom=None) -> Trace:
+    g = graph(graph_name, False, custom)
     s = _start(graph_name, g, start)
     rec = _rec(g)
     rec.set(seen=[s], frontier=[s], dist={s: 0})
@@ -125,8 +182,8 @@ def build_bfs(graph_name="tree", start="A") -> Trace:
 
 
 # ====================================================================== depth-first search
-def build_dfs(graph_name="tree", start="A") -> Trace:
-    g = graph(graph_name)
+def build_dfs(graph_name="tree", start="A", custom=None) -> Trace:
+    g = graph(graph_name, False, custom)
     s = _start(graph_name, g, start)
     rec = _rec(g)
     rec.add("df_start", f"dfs({s})", "dfs_stack", active=[f"node:{s}"], s=s)
@@ -173,8 +230,8 @@ def _path(prev: dict, t: str) -> list[str]:
     return out[::-1]
 
 
-def build_dijkstra(graph_name="city", start="A", target="G") -> Trace:
-    g = graph(graph_name)
+def build_dijkstra(graph_name="city", start="A", target="G", custom=None) -> Trace:
+    g = graph(graph_name, False, custom)
     s = _start(graph_name, g, start)
     tgt = target if target in g["nodes"] else g["nodes"][-1]
     rec = _rec(g)
@@ -233,8 +290,8 @@ def build_dijkstra(graph_name="city", start="A", target="G") -> Trace:
 
 
 # ====================================================================== Kruskal's minimum spanning tree
-def build_mst(graph_name="city") -> Trace:
-    g = graph(graph_name)
+def build_mst(graph_name="city", custom=None) -> Trace:
+    g = graph(graph_name, False, custom)
     rec = _rec(g)
     parent = {u: u for u in g["nodes"]}
 
@@ -274,8 +331,8 @@ def build_mst(graph_name="city") -> Trace:
 
 
 # ====================================================================== topological sort (Kahn)
-def build_topo(graph_name="courses") -> Trace:
-    g = graph(graph_name, directed=True)
+def build_topo(graph_name="courses", custom=None) -> Trace:
+    g = graph(graph_name, True, custom)
     rec = _rec(g)
     indeg = {u: 0 for u in g["nodes"]}
     for u, v, _w in g["edges"]:
@@ -322,14 +379,32 @@ MAZES = {
     "rooms": ([(x, 4) for x in range(0, 14) if x not in (2, 10)] + [(7, y) for y in range(0, 9) if y not in (2, 6)]),
 }
 START, GOAL = (1, 4), (12, 4)
+DEFAULT_START, DEFAULT_GOAL = START, GOAL
+
+
+def _inside(c, default):
+    try:
+        x, y = int(c[0]), int(c[1])
+    except (TypeError, ValueError, IndexError):
+        return default
+    return (x, y) if 0 <= x < COLS and 0 <= y < ROWS else default
 
 
 def _cell(c) -> str:
     return f"{c[0]},{c[1]}"
 
 
-def build_astar(maze="wall", heuristic="manhattan") -> Trace:
-    walls = set(MAZES.get(maze, MAZES["wall"]))
+def build_astar(maze="wall", heuristic="manhattan", grid=None) -> Trace:
+    """grid (optional, from the editor): {"walls": [[x, y], …], "start": [x, y], "goal": [x, y]}."""
+    START, GOAL = DEFAULT_START, DEFAULT_GOAL
+    if grid:
+        walls = {(int(x), int(y)) for x, y in grid.get("walls", []) if 0 <= int(x) < COLS and 0 <= int(y) < ROWS}
+        START = _inside(grid.get("start"), DEFAULT_START)
+        GOAL = _inside(grid.get("goal"), DEFAULT_GOAL)
+        if GOAL == START:
+            GOAL = DEFAULT_GOAL if START != DEFAULT_GOAL else DEFAULT_START
+    else:
+        walls = set(MAZES.get(maze, MAZES["wall"]))
     walls.discard(START)
     walls.discard(GOAL)
 
@@ -395,3 +470,169 @@ def build_astar(maze="wall", heuristic="manhattan") -> Trace:
     else:
         rec.add("as_none", f"expanded = {len(closed)}", "heuristic", k=len(closed))
     return rec.trace("astar", h0=heuristic == "zero", result={"length": len(path) - 1 if path else -1, "expanded": len(closed)})
+
+
+# ====================================================================== Bellman–Ford
+def build_bellman(graph_name="neg", start="S", custom=None) -> Trace:
+    g = graph(graph_name, True, custom)
+    s = start if start in g["nodes"] else g["nodes"][0]
+    edges = sorted(g["edges"], key=lambda e: (e[0], e[1]))
+    rec = _rec(g)
+    dist = {u: INF for u in g["nodes"]}
+    dist[s] = 0
+    prev: dict = {s: None}
+
+    def show() -> dict:
+        return {u: (d if d < INF else None) for u, d in dist.items()}
+
+    rec.set(dist=show(), seen=[s])
+    n = len(g["nodes"])
+    rec.add("be_start", f"d({s}) = 0   ·   {n} − 1 = {n - 1} rounds × {len(edges)} edges", "bellman_idea",
+            active=[f"node:{s}"], s=s, r=n - 1, m=len(edges))
+    rounds = 0
+    for r in range(1, n):
+        rec.t = r - 1
+        rounds = r
+        changed = False
+        rec.set(cur=None, edge=[], rnd=r)
+        rec.add("be_round", f"round {r} / {n - 1}", "bellman_idea", r=r, rr=n - 1)
+        for u, v, w in edges:
+            rec.set(edge=[u, v], cur=u)
+            if dist[u] >= INF:
+                rec.add("be_skip", f"d({u}) = ∞", "relaxation", wires=[f"edge:{u}:{v}"], u=u, v=v)
+                continue
+            new = dist[u] + w
+            if new < dist[v]:
+                old = dist[v]
+                dist[v] = new
+                prev[v] = u
+                changed = True
+                if v not in rec.state["seen"]:
+                    rec.state["seen"].append(v)
+                rec.set(dist=show(), tree=[[prev[x], x] for x in g["nodes"] if prev.get(x)])
+                rec.add("be_relax", f"d({v}) = min({'∞' if old >= INF else old}, {dist[u]} + ({w})) = {new}", "relaxation",
+                        active=[f"node:{v}"], wires=[f"edge:{u}:{v}"], u=u, v=v, w=w, new=new,
+                        old="∞" if old >= INF else old)
+            else:
+                rec.add("be_keep", f"d({v}) = {dist[v]} ≤ {dist[u]} + ({w})", "relaxation", wires=[f"edge:{u}:{v}"], u=u,
+                        v=v, w=w, old=dist[v], new=new)
+        if not changed:
+            rec.set(edge=[], cur=None)
+            rec.add("be_early", f"round {r}: 0 changes", "early_exit", r=r)
+            break
+    rec.t = n
+    rec.set(cur=None, edge=[])
+    rec.add("be_check", "∀(u, v, w): d(u) + w ≥ d(v) ?", "negative_cycle")
+    bad = None
+    for u, v, w in edges:
+        if dist[u] < INF and dist[u] + w < dist[v]:
+            bad = (u, v, w)
+            break
+    if bad:
+        u, v, w = bad
+        rec.set(edge=[u, v])
+        rec.add("be_cycle", f"d({u}) + ({w}) = {dist[u] + w} < {dist[v]} = d({v})", "negative_cycle",
+                wires=[f"edge:{u}:{v}"], u=u, v=v)
+    else:
+        rec.set(done=list(g["nodes"]), edge=[])
+        rec.add("be_done", "d = " + ", ".join(f"{k}:{'∞' if d >= INF else d}" for k, d in dist.items()), "shortest_path",
+                r=rounds)
+    return rec.trace("bellman", graph=g, result={"dist": show(), "neg_cycle": bool(bad), "rounds": rounds})
+
+
+# ====================================================================== Floyd–Warshall
+def build_floyd(graph_name="five", custom=None) -> Trace:
+    g = graph(graph_name, True, custom)
+    nodes = g["nodes"]
+    n = len(nodes)
+    ix = {u: i for i, u in enumerate(nodes)}
+    D = [[0 if i == j else INF for j in range(n)] for i in range(n)]
+    for u, v, w in g["edges"]:
+        D[ix[u]][ix[v]] = min(D[ix[u]][ix[v]], w)
+
+    def show():
+        return [[None if x >= INF else x for x in row] for row in D]
+
+    rec = _rec(g)
+    rec.set(matrix=show(), k=-1, cell=None, src=[])
+    rec.add("fw_start", f"D⁰ = w   ·   n = {n}   ·   n³ = {n ** 3}", "floyd_idea", n=n)
+    for k in range(n):
+        rec.t = k
+        rec.set(k=k, cell=None, src=[], cur=nodes[k], edge=[])
+        rec.add("fw_k", f"k = {nodes[k]}", "floyd_idea", active=[f"node:{nodes[k]}"], kk=nodes[k])
+        for i in range(n):
+            for j in range(n):
+                if i == j or i == k or j == k:
+                    continue
+                a, b = D[i][k], D[k][j]
+                if a >= INF or b >= INF:
+                    continue
+                old = D[i][j]
+                rec.set(cell=[i, j], src=[[i, k], [k, j]])
+                if a + b < old:
+                    D[i][j] = a + b
+                    rec.set(matrix=show())
+                    rec.add("fw_better", f"D[{nodes[i]}][{nodes[j]}] = min({'∞' if old >= INF else old}, {a} + {b}) = {a + b}",
+                            "floyd_idea", wires=[f"edge:{nodes[i]}:{nodes[k]}", f"edge:{nodes[k]}:{nodes[j]}"],
+                            i=nodes[i], j=nodes[j], kk=nodes[k], new=a + b, old="∞" if old >= INF else old)
+                else:
+                    rec.add("fw_keep", f"D[{nodes[i]}][{nodes[j]}] = {old} ≤ {a} + {b}", "floyd_idea", i=nodes[i],
+                            j=nodes[j], kk=nodes[k], old=old, new=a + b)
+    rec.t = n
+    rec.set(k=-1, cell=None, src=[], cur=None)
+    neg = any(D[i][i] < 0 for i in range(n))
+    rec.add("fw_done", f"{n}³ = {n ** 3}", "floyd_idea", n=n, neg=int(neg))
+    return rec.trace("floyd", graph=g, result={"dist": show()})
+
+
+# ====================================================================== Prim
+def build_prim(graph_name="city", start="A", custom=None) -> Trace:
+    g = graph(graph_name, False, custom)
+    s = start if start in g["nodes"] else g["nodes"][0]
+    rec = _rec(g)
+    key = {u: INF for u in g["nodes"]}
+    par: dict = {u: None for u in g["nodes"]}
+    key[s] = 0
+    intree: list[str] = []
+
+    def show() -> dict:
+        return {u: (d if d < INF else None) for u, d in key.items()}
+
+    rec.set(dist=show(), seen=[s])
+    rec.add("pr_start", f"key({s}) = 0   ·   key(·) = ∞", "prim_idea", active=[f"node:{s}"], s=s)
+    total = 0
+    order = []
+    while True:
+        cand = [u for u in g["nodes"] if u not in intree and key[u] < INF]
+        if not cand:
+            break
+        u = min(cand, key=lambda x: (key[x], x))
+        rec.t = len(intree)
+        intree.append(u)
+        total += key[u]
+        if par[u] is not None:
+            order.append([par[u], u])
+            rec.state["tree"].append([par[u], u])
+        rec.set(cur=u, edge=[], done=list(intree))
+        rec.add("pr_pick", f"u = {u}   ·   key = {key[u]}   ·   Σw = {total}", "greedy_choice", active=[f"node:{u}"], u=u,
+                k=key[u], total=total)
+        for v, w in g["adj"][u]:
+            if v in intree:
+                continue
+            rec.set(edge=[u, v])
+            if w < key[v]:
+                old = key[v]
+                key[v] = w
+                par[v] = u
+                if v not in rec.state["seen"]:
+                    rec.state["seen"].append(v)
+                rec.set(dist=show())
+                rec.add("pr_update", f"key({v}) = min({'∞' if old >= INF else old}, {w}) = {w}", "cut_property",
+                        active=[f"node:{v}"], wires=[f"edge:{u}:{v}"], u=u, v=v, w=w, old="∞" if old >= INF else old)
+            else:
+                rec.add("pr_keep", f"key({v}) = {key[v]} ≤ {w}", "cut_property", wires=[f"edge:{u}:{v}"], u=u, v=v, w=w,
+                        k=key[v])
+    rec.t = len(intree)
+    rec.set(cur=None, edge=[])
+    rec.add("pr_done", f"|T| = {len(order)}   ·   Σw = {total}", "spanning_tree", total=total, k=len(order))
+    return rec.trace("prim", graph=g, result={"tree": order, "total": total})

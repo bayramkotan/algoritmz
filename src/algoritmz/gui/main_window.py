@@ -17,6 +17,7 @@ from ..core.i18n import LANGS, has, is_rtl, lang_name, phase, ui
 from ..settings import Settings
 from . import theme
 from .actions import ISSUES, RELEASES, ActionsMixin
+from .code_panel import CodePanel
 from .dialogs import SettingsDialog
 from .player import SPEEDS, Player
 from .theme import THEME_ORDER, Palette, stylesheet
@@ -92,7 +93,7 @@ class LessonPanel(QWidget):
 
     def __init__(self, parent=None) -> None:
         super().__init__(parent)
-        self.steps, self.quiz, self.i, self.lang = [], None, 0, "tr"
+        self.steps, self.quizzes, self.i, self.qi, self.score, self.lang = [], [], 0, 0, {}, "tr"
         lay = QVBoxLayout(self)
         lay.setContentsMargins(0, 8, 0, 0)
         lay.setSpacing(10)
@@ -119,10 +120,16 @@ class LessonPanel(QWidget):
         lay.addWidget(self.text)
         lay.addLayout(row)
         lay.addSpacing(16)
+        qrow = QHBoxLayout()
         self.q_eye = eyebrow()
+        self.q_count = QLabel()
+        self.q_count.setObjectName("counter")
+        qrow.addWidget(self.q_eye)
+        qrow.addStretch(1)
+        qrow.addWidget(self.q_count)
         self.q = QLabel()
         self.q.setWordWrap(True)
-        lay.addWidget(self.q_eye)
+        lay.addLayout(qrow)
         lay.addWidget(self.q)
         self.opts = [QRadioButton() for _ in range(4)]
         for o in self.opts:
@@ -131,31 +138,59 @@ class LessonPanel(QWidget):
         self.b_check = QPushButton()
         self.b_check.clicked.connect(self._check)
         self.result = QLabel()
+        self.b_qnext = QPushButton()
+        self.b_qnext.setObjectName("link")
+        self.b_qnext.setCursor(Qt.CursorShape.PointingHandCursor)
+        self.b_qnext.clicked.connect(lambda: self._q_move(1))
         crow.addWidget(self.b_check)
         crow.addWidget(self.result, 1)
+        crow.addWidget(self.b_qnext)
         lay.addLayout(crow)
+        self.why = QLabel()
+        self.why.setWordWrap(True)
+        self.why.setObjectName("why")
+        lay.addWidget(self.why)
         lay.addStretch(1)
 
     def load(self, model: str, lang: str) -> None:
         self.lang = lang
-        self.steps, self.quiz = lessons.lesson(model, lang)
-        self.i = 0
+        self.steps, _first = lessons.lesson(model, lang)
+        self.quizzes = lessons.quizzes(model, lang)
+        self.i, self.qi, self.score = 0, 0, {}
         self.b_prev.setText("← " + ui(lang, "prev"))
         self.b_next.setText(ui(lang, "next") + " →")
         self.b_go.setText(ui(lang, "lesson_go"))
         self.q_eye.setText(ui(lang, "quiz"))
         self.b_check.setText(ui(lang, "check"))
-        self.result.setText("")
-        if self.quiz:
-            self.q.setText(self.quiz["q"])
-            for o, t in zip(self.opts, self.quiz["options"]):
-                o.setText(t)
-                o.setAutoExclusive(False)
-                o.setChecked(False)
-                o.setAutoExclusive(True)
-        for w in (self.q_eye, self.q, self.b_check, *self.opts):
-            w.setVisible(self.quiz is not None)
+        self.b_qnext.setText(ui(lang, "q_next") + " →")
+        for w in (self.q_eye, self.q_count, self.q, self.b_check, self.b_qnext, self.why, *self.opts):
+            w.setVisible(bool(self.quizzes))
+        self._show_q()
         self._show()
+
+    @property
+    def quiz(self):
+        return self.quizzes[self.qi] if self.quizzes else None
+
+    def _show_q(self) -> None:
+        self.result.setText("")
+        self.why.setText("")
+        if not self.quizzes:
+            return
+        qz = self.quiz
+        done = sum(1 for v in self.score.values() if v)
+        self.q_count.setText(f"{self.qi + 1} / {len(self.quizzes)}   ·   ✓ {done}")
+        self.q.setText(qz["q"])
+        for o, t in zip(self.opts, qz["options"]):
+            o.setText(t)
+            o.setAutoExclusive(False)
+            o.setChecked(False)
+            o.setAutoExclusive(True)
+
+    def _q_move(self, d: int) -> None:
+        if self.quizzes:
+            self.qi = (self.qi + d) % len(self.quizzes)
+            self._show_q()
 
     def _show(self) -> None:
         if not self.steps:
@@ -180,8 +215,13 @@ class LessonPanel(QWidget):
         if picked is None:
             return
         ok = picked == self.quiz["answer"]
+        self.score[self.qi] = ok or self.score.get(self.qi, False)
         self.result.setText(("✓ " + ui(self.lang, "right")) if ok else ("✗ " + ui(self.lang, "try_again")))
         self.result.setStyleSheet(f"color: {'#8DCB7C' if ok else '#EC6B6B'}; font-weight: 600;")
+        if ok and self.quiz.get("why"):
+            self.why.setText(f"<div style='line-height:145%'>{self.quiz['why']}</div>")
+        done = sum(1 for v in self.score.values() if v)
+        self.q_count.setText(f"{self.qi + 1} / {len(self.quizzes)}   ·   ✓ {done}")
 
 
 class MainWindow(ActionsMixin, QMainWindow):
@@ -464,6 +504,10 @@ class MainWindow(ActionsMixin, QMainWindow):
         self.b_follow.clicked.connect(self._follow_again)
         pl.addWidget(self.b_follow, 0, Qt.AlignmentFlag.AlignLeft)
         self.tabs.addTab(page, "")
+        self.code = CodePanel()
+        self.code.on_kind = lambda k: (self.s.__setitem__("code_kind", k), self.s.save())
+        self.code.load(self.s.get("topic") or "bubble", self.s.get("code_kind") or "pseudo")
+        self.tabs.addTab(self.code, "")
         self.lesson = LessonPanel()
         self.lesson.go.connect(self._go_phase)
         self.tabs.addTab(self.lesson, "")
@@ -489,7 +533,10 @@ class MainWindow(ActionsMixin, QMainWindow):
         return out
 
     def _set_param(self, key: str, value) -> None:
-        self.s["params"].setdefault(self.topic, {})[key] = value
+        mine = self.s["params"].setdefault(self.topic, {})
+        mine[key] = value
+        if key in ("graph", "maze") and (mine.pop("custom", None) or mine.pop("grid", None)):
+            QTimer.singleShot(0, self._build_params)     # a built-in graph replaces your own
         self.s.save()
         self.rebuild()
 
@@ -506,6 +553,8 @@ class MainWindow(ActionsMixin, QMainWindow):
         vals = self.params()
         L = self.lang
         for key, (kind, spec, _default) in topics.PARAMS[self.topic].items():
+            if kind == "custom":
+                continue
             label = QLabel(ui(L, f"p_{key}_{self.topic}") if has(L, f"p_{key}_{self.topic}") else ui(L, "p_" + key))
             label.setObjectName("muted")
             if kind == "choice":
@@ -580,6 +629,22 @@ class MainWindow(ActionsMixin, QMainWindow):
         self.params_lay.addRow(reset)
 
     # ---------------- sliders: the run is recomputed while you drag (or when you let go)
+        if self.edit_kind():
+            box = QWidget()
+            v = QVBoxLayout(box)
+            v.setContentsMargins(0, 6, 0, 0)
+            v.setSpacing(4)
+            b = QPushButton("✎  " + ui(L, "ed_open"))
+            b.setCursor(Qt.CursorShape.PointingHandCursor)
+            b.clicked.connect(self.open_editor)
+            v.addWidget(b)
+            mine = self.params().get("custom") or self.params().get("grid")
+            if mine:
+                note = QLabel("● " + ui(L, "ed_using_own"))
+                note.setObjectName("muted")
+                v.addWidget(note)
+            self.params_lay.addRow(box)
+
     def _slider_row(self, key: str, slider: QSlider, text: str) -> QWidget:
         box = QWidget()
         box.setProperty("slider", True)
@@ -735,10 +800,14 @@ class MainWindow(ActionsMixin, QMainWindow):
         self._act(m, ui(L, "prev_topic"), lambda: self._step_topic(-1), "Ctrl+PgUp")
         self._act(m, ui(L, "next_topic"), lambda: self._step_topic(1), "Ctrl+PgDown")
         self._act(m, ui(L, "reset_params"), self.reset_params, "Ctrl+R")
+        self._act(m, ui(L, "ed_open") + " …", self.open_editor, "Ctrl+D")
 
         m = mb.addMenu(ui(L, "menu_learn"))
         self._act(m, ui(L, "lesson"), lambda: (self._panel("show_right", self.explain, True),
-                                                self.tabs.setCurrentIndex(1)), "Ctrl+L")
+                                                self.tabs.setCurrentIndex(2)), "Ctrl+L")
+        self._act(m, ui(L, "code_menu"), lambda: (self._panel("show_right", self.explain, True),
+                                                  self.tabs.setCurrentIndex(1)), "Ctrl+K")
+        self._act(m, ui(L, "lab_title") + " …", self.open_lab, "Ctrl+J")
         m.addSeparator()
         for n, k in enumerate(glossary.LEVELS, 1):
             self._act(m, ui(L, "level_" + k), lambda _=False, k=k: self.set_level(k), f"F{n}")
@@ -784,7 +853,7 @@ class MainWindow(ActionsMixin, QMainWindow):
 
     def apply_theme(self) -> None:
         self.setStyleSheet(stylesheet(self.pal) + self._extra_qss())
-        for w in [self.logo, self.timeline, *self.cards.values(), *self.views.values()]:
+        for w in [self.logo, self.timeline, self.code, *self.cards.values(), *self.views.values()]:
             if hasattr(w, "set_palette"):
                 w.set_palette(self.pal)
             else:
@@ -797,7 +866,11 @@ class MainWindow(ActionsMixin, QMainWindow):
     def _extra_qss(self) -> str:
         h = self.pal.hex
         k = theme.UI_SCALE
-        return f"""
+        plain = ""
+        if getattr(self, "lang", "tr") in ("ar", "fa", "zh"):
+            plain = (f'QLabel#eyebrow {{ letter-spacing: 0px; }} '
+                     f'QLabel#chip {{ font-family: "{theme.UI_FONT}"; }}')
+        return plain + f"""
 QWidget#sideInner {{ background: {h['surface']}; }}
 QLineEdit {{ background: {h['bg']}; border: 1px solid {h['line']}; border-radius: 8px; padding: 6px 9px;
             font-family: "{theme.MONO_FONT}"; font-size: {10.5 * k:.1f}pt; }}
@@ -809,6 +882,9 @@ QRadioButton {{ color: {h['text']}; spacing: 8px; padding: 3px 0; }}
 QRadioButton::indicator {{ width: 14px; height: 14px; border-radius: 8px; border: 2px solid {h['line2']}; background: {h['bg']}; }}
 QRadioButton::indicator:checked {{ border-color: {h['accent']}; background: {h['accent']}; }}
 QTabWidget::pane {{ border: none; }}
+QLabel#why {{ color: {h['muted']}; background: {h['surface2']}; border-left: 2px solid {h['i']};
+             border-radius: 6px; padding: 8px 10px; }}
+QLabel#why[text=""] {{ background: transparent; border: none; padding: 0; }}
 QTabBar::tab {{ background: transparent; color: {h['muted']}; padding: 7px 14px; border: none;
                border-bottom: 2px solid transparent; font-weight: 600; }}
 QTabBar::tab:selected {{ color: {h['text']}; border-bottom: 2px solid {h['accent']}; }}
@@ -852,6 +928,8 @@ QPlainTextEdit {{ background: {h['bg']}; border: 1px solid {h['line']}; border-r
 
     def retranslate(self) -> None:
         L = self.lang
+        if hasattr(self, "pal"):
+            self.setStyleSheet(stylesheet(self.pal) + self._extra_qss())
         QApplication.setLayoutDirection(Qt.LayoutDirection.RightToLeft if is_rtl(L) else Qt.LayoutDirection.LeftToRight)
         self.logo.tagline = ui(L, "app_tagline")
         self.logo.update()
@@ -869,7 +947,9 @@ QPlainTextEdit {{ background: {h['bg']}; border: 1px solid {h['line']}; border-r
         for k, b in self.level_btns.items():
             b.setText(ui(L, "level_" + k))
         self.tabs.setTabText(0, ui(L, "tab_explain"))
-        self.tabs.setTabText(1, ui(L, "tab_lesson"))
+        self.tabs.setTabText(1, ui(L, "tab_code"))
+        self.tabs.setTabText(2, ui(L, "tab_lesson"))
+        self.code.retranslate(L)
         self.lbl_speed.setText(ui(L, "speed"))
         self.hint.setText(ui(L, "click_hint"))
         self.b_follow.setText("↺  " + ui(L, "follow"))
@@ -894,6 +974,7 @@ QPlainTextEdit {{ background: {h['bg']}; border: 1px solid {h['line']}; border-r
         self._build_params()
         self._fill_concepts()
         self.lesson.load(key, self.lang)
+        self.code.load(key)
         self.rebuild()
         self._build_menu()
         if self.s.get("autoplay"):
@@ -974,6 +1055,7 @@ QPlainTextEdit {{ background: {h['bg']}; border: 1px solid {h['line']}; border-r
         self.t_chip.setText(self._chapter())
         self.now_text.setText(f"<div style='line-height:145%'>{body}</div>")
         self.formula.setText(fr.formula)
+        self.code.show_phase(fr.phase)
         self._fit_labels()
         if self.follow:
             self.show_concept(fr.concept, pin=False)
@@ -1048,6 +1130,52 @@ QPlainTextEdit {{ background: {h['bg']}; border: 1px solid {h['line']}; border-r
         self._refresh_text()
 
     # ================================================================== windows
+    def edit_kind(self, topic: str | None = None) -> str:
+        t = topic or self.topic
+        if t in topics.GRAPH_TOPICS:
+            return "graph"
+        if t == "astar":
+            return "grid"
+        return "array" if "array" in topics.PARAMS[t] else ""
+
+    def open_editor(self) -> None:
+        from .editors import ArrayEditor, GraphEditor, GridEditor
+        kind = self.edit_kind()
+        if not kind or self.trace is None:
+            return
+        self.player.pause()
+        v0 = self.trace.frames[0].values
+        if kind == "array":
+            vals = list(v0.get("a") or v0.get("keys") or [])
+            hi = {"counting": 20, "radix": 999, "hashtable": 999}.get(self.topic, 99)
+            dlg = ArrayEditor(self.lang, self.pal, [min(hi, x) for x in vals if x is not None], 0, hi, 20, self)
+            if dlg.exec():
+                self._set_param("array", ", ".join(map(str, dlg.values())))
+                self._build_params()
+        elif kind == "graph":
+            g = self.trace.meta.get("graph") or {}
+            data = {"pos": {k: list(p) for k, p in g.get("pos", {}).items()}, "edges": [list(e) for e in g.get("edges", [])]}
+            dlg = GraphEditor(self.lang, self.pal, data, self.topic in topics.DIRECTED, self.topic in topics.NEGATIVE,
+                              data, self)
+            if dlg.exec():
+                self._set_param("custom", dlg.data())
+                self._build_params()
+        else:
+            def cell(t):
+                return [int(x) for x in str(t).split(",")]
+            grid = {"walls": [cell(w) for w in v0.get("walls", [])], "start": cell(v0.get("start", "1,4")),
+                    "goal": cell(v0.get("goal", "12,4"))}
+            dlg = GridEditor(self.lang, self.pal, grid, self)
+            if dlg.exec():
+                self._set_param("grid", dlg.data())
+                self._build_params()
+
+    def open_lab(self) -> None:
+        from .lab_dialog import LabDialog
+        self.player.pause()
+        dlg = LabDialog(self.lang, self.pal, self)
+        dlg.exec()
+
     def open_settings(self) -> None:
         dlg = SettingsDialog(self.s, self.lang, self, self.latest_version)
         dlg.setStyleSheet(self.styleSheet())

@@ -505,3 +505,101 @@ def build_binary(size=12, order="random", seed=7, array="", target=0) -> Trace:
     else:
         rec.add("bi_none", f"lo = {lo} > hi = {hi}   ·   {x} ∉ a", "log_time", x=x, c=step, n=n)
     return rec.trace("binary", n=n, result={"index": found, "cmp": rec.state["ncmp"], "target": x, "array": a})
+
+
+# ====================================================================== counting sort
+COUNT_SPAN = 20
+
+
+def make_small_array(size: int = 10, seed: int = 7, array: str = "", order: str = "random") -> list[int]:
+    """Counting sort needs a small range of keys: values 0…9 from the seed, or your own (max − min ≤ 20)."""
+    if array and array.strip():
+        a = parse_array(array)
+        if max(a) - min(a) > COUNT_SPAN:
+            raise ArrayError("arr_span")
+        return a
+    n = max(2, min(MAX_N, int(size)))
+    r = Rng(int(seed))
+    a = [r.below(10) for _ in range(n)]
+    if order == "sorted":
+        a.sort()
+    elif order == "reversed":
+        a.sort(reverse=True)
+    return a
+
+
+def build_counting(size=10, order="random", seed=7, array="") -> Trace:
+    a = make_small_array(size, seed, array, order)
+    n = len(a)
+    lo, hi = min(a), max(a)
+    k = hi - lo + 1
+    rec = _rec(a)
+    count = [0] * k
+    out: list = [None] * n
+    rec.set(counts=list(count), clo=lo, out=list(out), cidx=-1)
+    rec.add("co_start", f"n = {n}   ·   {lo} … {hi}   ·   k = {k}", "counting_idea", n=n, lo=lo, hi=hi, k=k)
+    rec.t = 0
+    for i, v in enumerate(a):
+        count[v - lo] += 1
+        rec.state["nswp"] += 1
+        rec.set(counts=list(count), cidx=v - lo, cmp=[i], marks={"i": i})
+        rec.add("co_count", f"count[{v}] = {count[v - lo]}", "count_array", active=[f"count:{v - lo}"], v=v, c=count[v - lo])
+    rec.t = 1
+    rec.set(cmp=[], marks={})
+    for j in range(1, k):
+        count[j] += count[j - 1]
+        rec.set(counts=list(count), cidx=j)
+        rec.add("co_prefix", f"count[{j + lo}] += count[{j + lo - 1}]  →  {count[j]}", "prefix_sum", active=[f"count:{j}"],
+                v=j + lo, c=count[j])
+    rec.t = 2
+    for i in range(n - 1, -1, -1):
+        v = a[i]
+        count[v - lo] -= 1
+        pos = count[v - lo]
+        out[pos] = v
+        rec.state["nswp"] += 1
+        rec.set(counts=list(count), cidx=v - lo, out=list(out), cmp=[i], marks={"i": i}, opos=pos)
+        rec.add("co_place", f"out[{pos}] ← {v}   ·   count[{v}] = {pos}", "stable_sort", active=[f"out:{pos}"], v=v, p=pos,
+                i=i)
+    rec.t = 3
+    a[:] = out
+    rec.set(a=list(a), out=list(out), cidx=-1, cmp=[], marks={}, opos=-1)
+    _done(rec, "co_done", n, "counting_cost")
+    return rec.trace("counting", n=n, result=_result(rec))
+
+
+# ====================================================================== shell sort
+def build_shell(size=12, order="random", seed=7, array="") -> Trace:
+    a = make_array(size, order, seed, array)
+    n = len(a)
+    rec = _rec(a)
+    rec.set(gap=0)
+    rec.add("sh_start", f"n = {n}   ·   gap = {n // 2}, {n // 4}, … 1", "shell_idea", n=n)
+    gap = n // 2
+    rnd = 0
+    while gap > 0:
+        rec.t = rnd
+        rnd += 1
+        rec.set(gap=gap, cmp=[], swap=[], marks={})
+        rec.add("sh_gap", f"gap = {gap}", "gap_sequence", g=gap)
+        for i in range(gap, n):
+            j = i
+            while j >= gap:
+                rec.state["ncmp"] += 1
+                big = a[j - gap] > a[j]
+                rec.set(cmp=[j - gap, j], swap=[], marks={"j−g": j - gap, "j": j})
+                rec.add("sh_compare", f"a[{j - gap}] = {a[j - gap]}  {'>' if big else '≤'}  {a[j]} = a[{j}]   ·   gap {gap}",
+                        "comparison", active=[f"bar:{j - gap}", f"bar:{j}"], a=a[j - gap], b=a[j], g=gap)
+                if not big:
+                    break
+                a[j - gap], a[j] = a[j], a[j - gap]
+                rec.state["nswp"] += 1
+                rec.set(a=list(a), cmp=[], swap=[j - gap, j])
+                rec.add("sh_swap", f"a[{j - gap}] ⇄ a[{j}]", "swap", active=[f"bar:{j - gap}", f"bar:{j}"], a=a[j], b=a[j - gap],
+                        g=gap)
+                j -= gap
+        gap //= 2
+    rec.t = rnd
+    rec.set(gap=0)
+    _done(rec, "sh_done", n, "shell_cost")
+    return rec.trace("shell", n=n, result=_result(rec))

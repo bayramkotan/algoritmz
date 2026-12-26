@@ -213,3 +213,149 @@ def build_editdist(a="kitten", b="sitting") -> Trace:
     rec.add("ed_done", f"d(\"{a}\", \"{b}\") = {T[n][m]}   ·   " + ", ".join(ops[::-1]), "dp_cost", a=a, b=b, d=T[n][m],
             cells=n * m)
     return rec.trace("editdist", result={"distance": T[n][m], "ops": ops[::-1]})
+
+
+# ====================================================================== coin change (fewest coins)
+COINS = {"tricky": [1, 3, 4], "euro": [1, 2, 5, 10], "odd": [2, 5], "lira": [1, 5, 10, 25]}
+
+
+def build_coins(coins="tricky", amount=6) -> Trace:
+    cs = COINS.get(coins, COINS["tricky"])
+    A = max(1, min(30, int(amount)))
+    INF = 10 ** 9
+    T: list = [0] + [None] * A
+    use: list = [None] * (A + 1)
+    def tab() -> list:
+        return ["∞" if v is not None and v >= INF else v for v in T]
+
+    rec = Recorder(table=tab(), coins=list(cs), A=A, cell=None, src=[], coin=None, path=[], pick=[])
+    rec.add("cc_start", f"coins = {cs}   ·   A = {A}   ·   T[x] = fewest coins for x", "coin_problem", cs=", ".join(map(str, cs)),
+            A=A)
+    for x in range(1, A + 1):
+        rec.t = x
+        best = INF
+        for c in cs:
+            if c > x:
+                continue
+            prev = T[x - c]
+            cand = INF if prev is None or prev >= INF else prev + 1
+            rec.set(cell=x, src=[x - c], coin=c)
+            if cand < best:
+                best = cand
+                use[x] = c
+                T[x] = best
+                rec.set(table=tab())
+                rec.add("cc_better", f"T[{x}] = T[{x} − {c}] + 1 = {best}", "optimal_substructure", active=[f"cell:{x}"], x=x,
+                        c=c, v=best)
+            else:
+                rec.add("cc_keep", f"T[{x} − {c}] + 1 = {'∞' if cand >= INF else cand} ≥ {T[x] if T[x] is not None else '∞'}",
+                        "subproblem", active=[f"cell:{x}"], x=x, c=c, v="∞" if cand >= INF else cand)
+        if best >= INF:
+            T[x] = INF
+            rec.set(table=tab(), cell=x, src=[], coin=None)
+            rec.add("cc_none", f"T[{x}] = ∞", "subproblem", active=[f"cell:{x}"], x=x)
+    # trace back the coins used
+    rec.t = A + 1
+    pick = []
+    x = A
+    if T[A] < INF:
+        while x > 0:
+            c = use[x]
+            pick.append(c)
+            rec.set(cell=x, src=[x - c], coin=c, pick=list(pick), path=rec.state["path"] + [x])
+            rec.add("cc_back", f"T[{x}] ← coin {c}   ·   {x} − {c} = {x - c}", "traceback", active=[f"cell:{x}"], x=x, c=c)
+            x -= c
+    # what a greedy cashier would do
+    g, rest = 0, A
+    for c in sorted(cs, reverse=True):
+        g += rest // c
+        rest %= c
+    greedy = g if rest == 0 else -1
+    best = T[A] if T[A] < INF else -1
+    rec.set(cell=None, src=[], coin=None)
+    rec.add("cc_done", f"min = {best if best >= 0 else '∞'}   ·   {sorted(pick, reverse=True)}   ·   greedy = {greedy if greedy >= 0 else '∞'}",
+            "dp_cost", v=best if best >= 0 else "∞", coins=" + ".join(map(str, sorted(pick, reverse=True))) or "—",
+            g=greedy if greedy >= 0 else "∞")
+    return rec.trace("coins", result={"min": best, "use": sorted(pick, reverse=True), "greedy": greedy})
+
+
+# ====================================================================== longest increasing subsequence
+def build_lis(size=10, seed=7, array="") -> Trace:
+    from .sorting import make_array
+    a = make_array(size, "random", seed, array)
+    n = len(a)
+    L = [1] * n
+    P = [-1] * n
+    rec = Recorder(a=list(a), L=list(L), P=list(P), i=-1, j=-1, path=[])
+    rec.add("ls_start", f"n = {n}   ·   L[i] = longest increasing run ending at a[i]", "lis_problem", n=n)
+    for i in range(n):
+        rec.t = i
+        for j in range(i):
+            rec.set(i=i, j=j)
+            if a[j] < a[i] and L[j] + 1 > L[i]:
+                L[i] = L[j] + 1
+                P[i] = j
+                rec.set(L=list(L), P=list(P))
+                rec.add("ls_better", f"a[{j}] = {a[j]} < {a[i]}   ⇒   L[{i}] = L[{j}] + 1 = {L[i]}", "optimal_substructure",
+                        active=[f"cell:{i}"], i=i, j=j, a=a[j], b=a[i], v=L[i])
+            else:
+                why = "≥" if a[j] >= a[i] else "<"
+                rec.add("ls_keep", f"a[{j}] = {a[j]} {why} {a[i]}   ·   L[{i}] = {L[i]}", "subproblem", active=[f"cell:{i}"],
+                        i=i, j=j, a=a[j], b=a[i], v=L[i])
+    best = max(range(n), key=lambda k: (L[k], -k))
+    rec.t = n
+    seq = []
+    k = best
+    while k != -1:
+        seq.append(k)
+        rec.set(i=k, j=P[k], path=list(seq))
+        rec.add("ls_back", f"a[{k}] = {a[k]}   ·   prev = {P[k]}", "traceback", active=[f"cell:{k}"], i=k, v=a[k])
+        k = P[k]
+    seq.reverse()
+    vals = [a[k] for k in seq]
+    rec.set(i=-1, j=-1, path=seq)
+    rec.add("ls_done", f"LIS = {vals}   ·   length {L[best]}", "dp_cost", s=", ".join(map(str, vals)), k=L[best], n=n)
+    return rec.trace("lis", result={"length": L[best], "seq": vals})
+
+
+# ====================================================================== matrix chain multiplication
+CHAINS = {"four": [10, 30, 5, 60, 10], "five": [40, 20, 30, 10, 30, 15], "clrs": [30, 35, 15, 5, 10, 20, 25]}
+
+
+def build_matrixchain(dims="four") -> Trace:
+    d = CHAINS.get(dims, CHAINS["four"])
+    n = len(d) - 1
+    M = [[0 if i == j else None for j in range(n)] for i in range(n)]
+    S = [[None] * n for _ in range(n)]
+    rec = Recorder(table=[list(r) for r in M], dims=list(d), cell=None, src=[], split=None, order="")
+    rec.add("mc_start", f"A₁ … A{n}:  " + " · ".join(f"{d[i]}×{d[i + 1]}" for i in range(n)), "matrix_chain", n=n)
+    for length in range(2, n + 1):
+        rec.t = length
+        for i in range(n - length + 1):
+            j = i + length - 1
+            best = None
+            for k in range(i, j):
+                cost = M[i][k] + M[k + 1][j] + d[i] * d[k + 1] * d[j + 1]
+                rec.set(cell=[i, j], src=[[i, k], [k + 1, j]], split=k)
+                if best is None or cost < best:
+                    best = cost
+                    M[i][j] = cost
+                    S[i][j] = k
+                    rec.set(table=[list(r) for r in M])
+                    rec.add("mc_better", f"m[{i + 1},{j + 1}] = m[{i + 1},{k + 1}] + m[{k + 2},{j + 1}] + {d[i]}·{d[k + 1]}·{d[j + 1]} = {cost}",
+                            "optimal_substructure", active=[f"cell:{i}:{j}"], i=i + 1, j=j + 1, k=k + 1, v=cost)
+                else:
+                    rec.add("mc_keep", f"k = {k + 1}: {cost} ≥ {best}", "subproblem", active=[f"cell:{i}:{j}"], i=i + 1,
+                            j=j + 1, k=k + 1, v=cost, b=best)
+
+    def paren(i, j) -> str:
+        return f"A{i + 1}" if i == j else "(" + paren(i, S[i][j]) + paren(S[i][j] + 1, j) + ")"
+
+    order = paren(0, n - 1)
+    naive = 0
+    rows = d[0]
+    for k in range(1, n):
+        naive += rows * d[k] * d[k + 1]
+    rec.set(cell=None, src=[], split=None, order=order)
+    rec.add("mc_done", f"{order}   ·   {M[0][n - 1]} ×   (left to right: {naive})", "dp_cost", o=order, v=M[0][n - 1], nv=naive)
+    return rec.trace("matrixchain", result={"cost": M[0][n - 1], "order": order})

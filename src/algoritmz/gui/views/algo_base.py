@@ -5,7 +5,7 @@ from PySide6.QtCore import QPointF, QRectF, Qt
 from PySide6.QtGui import QColor, QFont, QPainter, QPen
 
 from ...core.i18n import ui
-from .base import DF, MF, Canvas, F
+from .base import _spaced, DF, MF, Canvas, F
 
 
 def ease(t: float) -> float:
@@ -35,7 +35,7 @@ class AlgoCanvas(Canvas):
     def eyebrow(self, p: QPainter, x: float, y: float, text: str, w: float = 400, color: QColor | None = None) -> None:
         p.setPen(color or self.pal.faint)
         f = F(10, QFont.Weight.DemiBold)
-        f.setLetterSpacing(QFont.SpacingType.AbsoluteSpacing, 1.4)
+        f.setLetterSpacing(QFont.SpacingType.AbsoluteSpacing, 1.4 if _spaced(text) else 0)
         p.setFont(f)
         p.drawText(QRectF(x, y, w, 18), Qt.AlignmentFlag.AlignLeft | Qt.AlignmentFlag.AlignVCenter, text)
 

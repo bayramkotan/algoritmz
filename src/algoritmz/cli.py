@@ -45,7 +45,7 @@ def main(argv: list[str] | None = None) -> int:
 
     ap = argparse.ArgumentParser(prog="algoritmz", description="Learn algorithms step by step: sorting, searching, "
                                  "data structures, graphs, dynamic programming, recursion")
-    ap.add_argument("--lang", choices=list(LANGS), default=None, help="tr or en")
+    ap.add_argument("--lang", choices=list(LANGS), default=None, help="interface language: tr, en, az, de, fr, es, ru, ar, fa or zh")
     sub = ap.add_subparsers(dest="cmd")
     sub.add_parser("topics")
     r = sub.add_parser("run")

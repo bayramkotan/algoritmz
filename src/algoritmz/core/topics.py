@@ -6,16 +6,18 @@ frames back, so every value on screen is a value the algorithm actually produced
 """
 from __future__ import annotations
 
-from . import dp, graphs, recursion, sorting, structures
+from . import dp, graphs, mathgeo, recursion, sorting, strings, structures
 from .trace import Trace
 
 CHAPTERS = [
-    ("sort", ["bubble", "selection", "insertion", "merge", "quick", "heap", "radix"]),
+    ("sort", ["bubble", "selection", "insertion", "shell", "merge", "quick", "heap", "counting", "radix"]),
     ("search", ["linear", "binary"]),
-    ("ds", ["stackqueue", "linkedlist", "bst", "hashtable"]),
-    ("graph", ["bfs", "dfs", "dijkstra", "astar", "mst", "topo"]),
-    ("dp", ["fib", "knapsack", "lcs", "editdist"]),
-    ("rec", ["hanoi", "nqueens", "kmp"]),
+    ("ds", ["stackqueue", "linkedlist", "bst", "avl", "trie", "hashtable", "unionfind"]),
+    ("graph", ["bfs", "dfs", "dijkstra", "bellman", "floyd", "astar", "mst", "prim", "topo"]),
+    ("dp", ["fib", "coins", "lis", "knapsack", "lcs", "editdist", "matrixchain"]),
+    ("rec", ["hanoi", "nqueens", "sudoku"]),
+    ("str", ["kmp", "rabinkarp", "boyermoore"]),
+    ("math", ["sieve", "hull"]),
 ]
 TOPICS = [k for _, keys in CHAPTERS for k in keys]
 
@@ -31,13 +33,19 @@ def _sort_params(size: int = 10) -> dict:
 PARAMS: dict[str, dict] = {
     "bubble": _sort_params(), "selection": _sort_params(), "insertion": _sort_params(), "merge": _sort_params(),
     "quick": {**_sort_params(), "pivot": ("choice", ["last", "middle"], "last")},
-    "heap": _sort_params(), "radix": _sort_params(),
+    "heap": _sort_params(), "radix": _sort_params(), "shell": _sort_params(12),
+    "counting": {"array": ("array", None, ""), "size": ("int", (4, 20), 10),
+                 "order": ("choice", ["random", "sorted", "reversed"], "random"), "seed": ("int", (0, 9999), 7)},
     "linear": {**_sort_params(), "target": ("int", (0, 999), 0)},
     "binary": {**_sort_params(12), "target": ("int", (0, 999), 0)},
     "stackqueue": {"mode": ("choice", ["stack", "queue"], "stack"), "ops": ("ops", None, "")},
     "linkedlist": {"ops": ("ops", None, "")},
     "bst": {"array": ("array", None, ""), "size": ("int", (3, 15), 9), "seed": ("int", (0, 9999), 5),
             "find": ("int", (0, 999), 0), "remove": ("int", (0, 999), 0)},
+    "avl": {"array": ("array", None, ""), "size": ("int", (3, 15), 9), "order": ("choice", ["sorted", "random"], "sorted"),
+            "seed": ("int", (0, 9999), 5)},
+    "trie": {"words": ("words", None, ""), "find": ("words", None, "")},
+    "unionfind": {"n": ("int", (2, 12), 8), "ops": ("ops", None, "")},
     "hashtable": {"array": ("array", None, ""), "size": ("int", (3, 14), 8), "buckets": ("int", (3, 13), 7),
                   "method": ("choice", ["chain", "probe"], "chain"), "seed": ("int", (0, 9999), 11)},
     "bfs": {"graph": ("choice", ["tree", "city", "web"], "tree"), "start": ("choice", LETTERS, "A")},
@@ -46,15 +54,32 @@ PARAMS: dict[str, dict] = {
                  "target": ("choice", LETTERS + ["I", "J"], "G")},
     "astar": {"maze": ("choice", list(graphs.MAZES), "wall"), "heuristic": ("choice", ["manhattan", "zero"], "manhattan")},
     "mst": {"graph": ("choice", ["city", "tree", "web"], "city")},
+    "prim": {"graph": ("choice", ["city", "tree", "web"], "city"), "start": ("choice", LETTERS, "A")},
+    "bellman": {"graph": ("choice", ["neg", "negcycle"], "neg"), "start": ("choice", ["S"] + LETTERS[:5], "S")},
+    "floyd": {"graph": ("choice", ["five", "neg"], "five")},
     "topo": {"graph": ("choice", list(graphs.DAGS), "courses")},
     "fib": {"n": ("int", (2, 12), 6), "method": ("choice", ["memo", "naive", "table"], "memo")},
+    "coins": {"coins": ("choice", list(dp.COINS), "tricky"), "amount": ("int", (1, 30), 6)},
+    "lis": {"array": ("array", None, ""), "size": ("int", (4, 16), 10), "seed": ("int", (0, 9999), 7)},
+    "matrixchain": {"dims": ("choice", list(dp.CHAINS), "four")},
     "knapsack": {"items": ("choice", list(dp.ITEMS), "camp"), "capacity": ("int", (1, 12), 7)},
     "lcs": {"a": ("text", None, "ABCBDAB"), "b": ("text", None, "BDCABA")},
     "editdist": {"a": ("text", None, "kitten"), "b": ("text", None, "sitting")},
     "hanoi": {"disks": ("int", (1, 6), 3)},
     "nqueens": {"board": ("int", (4, 7), 4)},
+    "sudoku": {"puzzle": ("choice", list(recursion.PUZZLES), "mini")},
+    "rabinkarp": {"text": ("text", None, "2359023141526739921"), "pattern": ("text", None, "31415"),
+                  "q": ("choice", [13, 101], 13)},
+    "boyermoore": {"text": ("text", None, "HEREISASIMPLEEXAMPLE"), "pattern": ("text", None, "EXAMPLE")},
+    "sieve": {"n": ("int", (10, 120), 60)},
+    "hull": {"count": ("int", (3, 24), 12), "seed": ("int", (0, 9999), 4)},
     "kmp": {"text": ("text", None, "ABABDABACDABABCABAB"), "pattern": ("text", None, "ABABCABAB")},
 }
+
+# data drawn in the editor (hidden settings: no row in the settings pane)
+for _t in ("bfs", "dfs", "dijkstra", "mst", "prim", "topo", "bellman", "floyd"):
+    PARAMS[_t]["custom"] = ("custom", None, None)
+PARAMS["astar"]["grid"] = ("custom", None, None)
 
 # ready-made inputs offered under every text field
 PRESETS = {
@@ -66,6 +91,14 @@ PRESETS = {
                        "prepend 3, prepend 2, prepend 1, delete 2, find 3, find 8"],
     "a_lcs": ["ABCBDAB", "AGGTAB", "algoritma", "kitap"], "b_lcs": ["BDCABA", "GXTXAYB", "logaritma", "kayıt"],
     "a_editdist": ["kitten", "sunday", "algoritma", "kalem"], "b_editdist": ["sitting", "saturday", "logaritma", "kelime"],
+    "ops_unionfind": [structures.UF_OPS, "union 0 1, union 1 2, union 2 3, find 3, find 0",
+                      "union 4 5, union 6 7, union 4 6, find 7, union 0 4, find 5"],
+    "words_trie": [structures.TRIE_WORDS, "tea, ten, to, inn, in, i", "ağaç, ağa, ağır, at, ata, atlas"],
+    "find_trie": [structures.TRIE_FIND, "te, tea, inn, ink", "ağa, ağ, at, ay"],
+    "text_rabinkarp": ["2359023141526739921", "3141592653589793238", "ABRACADABRA"],
+    "pattern_rabinkarp": ["31415", "26", "ABRA"],
+    "text_boyermoore": ["HEREISASIMPLEEXAMPLE", "ABABDABACDABABCABAB", "TRUSTHARDTOOTHBRUSHES"],
+    "pattern_boyermoore": ["EXAMPLE", "ABAB", "TOOTH"],
     "text_kmp": ["ABABDABACDABABCABAB", "AABAACAADAABAABA", "bir ar bir arı bir arıza"],
     "pattern_kmp": ["ABABCABAB", "AABA", "arı"],
 }
@@ -107,6 +140,22 @@ CONCEPTS = {
     "hanoi": ["recursion", "hanoi_rule", "base_case", "call_stack", "exponential"],
     "nqueens": ["backtracking", "constraint", "dead_end", "search_tree"],
     "kmp": ["string_matching", "prefix_function", "kmp_skip", "big_o"],
+    "shell": ["shell_idea", "gap_sequence", "comparison", "swap", "shell_cost", "insertion_idea"],
+    "counting": ["counting_idea", "count_array", "prefix_sum", "stable_sort", "counting_cost", "comparison"],
+    "avl": ["avl_balance", "avl_rotation", "bst_property", "tree_height", "big_o"],
+    "trie": ["trie_idea", "shared_prefix", "trie_search", "tree"],
+    "unionfind": ["disjoint_sets", "union_find", "union_rank", "path_compression"],
+    "bellman": ["weighted_graph", "bellman_idea", "relaxation", "negative_cycle", "early_exit", "shortest_path"],
+    "floyd": ["floyd_idea", "dynamic_programming", "weighted_graph", "shortest_path"],
+    "prim": ["spanning_tree", "prim_idea", "cut_property", "greedy_choice", "priority_queue"],
+    "coins": ["coin_problem", "subproblem", "optimal_substructure", "greedy_choice", "traceback", "dp_cost"],
+    "lis": ["lis_problem", "subproblem", "optimal_substructure", "traceback", "dp_cost"],
+    "matrixchain": ["matrix_chain", "subproblem", "optimal_substructure", "dp_cost"],
+    "sudoku": ["sudoku_rules", "backtracking", "constraint", "dead_end", "search_tree"],
+    "rabinkarp": ["string_matching", "hash_function", "rolling_hash", "hash_collision"],
+    "boyermoore": ["string_matching", "bad_character", "right_to_left"],
+    "sieve": ["sieve_idea", "prime", "multiple", "sqrt_bound", "sieve_cost"],
+    "hull": ["convex_hull", "orientation", "hull_cost", "stack"],
 }
 
 # what kind of own data a lesson takes (shown in the sidebar)
@@ -116,14 +165,23 @@ _BUILD = {
     "linear": sorting.build_linear, "binary": sorting.build_binary,
     "stackqueue": structures.build_stackqueue, "linkedlist": structures.build_linkedlist, "bst": structures.build_bst,
     "hashtable": structures.build_hashtable,
-    "bfs": lambda graph="tree", start="A": graphs.build_bfs(graph, start),
-    "dfs": lambda graph="tree", start="A": graphs.build_dfs(graph, start),
-    "dijkstra": lambda graph="city", start="A", target="G": graphs.build_dijkstra(graph, start, target),
+    "bfs": lambda graph="tree", start="A", custom=None: graphs.build_bfs(graph, start, custom),
+    "dfs": lambda graph="tree", start="A", custom=None: graphs.build_dfs(graph, start, custom),
+    "dijkstra": lambda graph="city", start="A", target="G", custom=None: graphs.build_dijkstra(graph, start, target,
+                                                                                              custom),
     "astar": graphs.build_astar,
-    "mst": lambda graph="city": graphs.build_mst(graph),
-    "topo": lambda graph="courses": graphs.build_topo(graph),
+    "mst": lambda graph="city", custom=None: graphs.build_mst(graph, custom),
+    "topo": lambda graph="courses", custom=None: graphs.build_topo(graph, custom),
     "fib": dp.build_fib, "knapsack": dp.build_knapsack, "lcs": dp.build_lcs, "editdist": dp.build_editdist,
     "hanoi": recursion.build_hanoi, "nqueens": lambda board=4: recursion.build_nqueens(board), "kmp": recursion.build_kmp,
+    "shell": sorting.build_shell, "counting": sorting.build_counting,
+    "avl": structures.build_avl, "trie": structures.build_trie, "unionfind": structures.build_unionfind,
+    "bellman": lambda graph="neg", start="S", custom=None: graphs.build_bellman(graph, start, custom),
+    "floyd": lambda graph="five", custom=None: graphs.build_floyd(graph, custom),
+    "prim": lambda graph="city", start="A", custom=None: graphs.build_prim(graph, start, custom),
+    "coins": dp.build_coins, "lis": dp.build_lis, "matrixchain": dp.build_matrixchain,
+    "sudoku": recursion.build_sudoku, "rabinkarp": strings.build_rabinkarp, "boyermoore": strings.build_boyermoore,
+    "sieve": mathgeo.build_sieve, "hull": mathgeo.build_hull,
 }
 
 INPUT_ERRORS = (sorting.ArrayError, structures.OpsError)
@@ -133,10 +191,17 @@ def defaults(topic: str) -> dict:
     return {k: v[2] for k, v in PARAMS[topic].items()}
 
 
+GRAPH_TOPICS = ("bfs", "dfs", "dijkstra", "mst", "prim", "topo", "bellman", "floyd")
+DIRECTED = ("topo", "bellman", "floyd")
+NEGATIVE = ("bellman", "floyd")
+
+
 def build(topic: str, lang: str = "en", **params) -> Trace:
     """Run ``topic`` with its defaults overridden by ``params`` (unknown keys are ignored)."""
     p = defaults(topic)
     p.update({k: v for k, v in params.items() if k in p and v is not None})
+    if p.get("custom") is not None:
+        p["custom"] = graphs.clean_graph(p["custom"], topic in NEGATIVE)
     for k, (kind, spec, _d) in PARAMS[topic].items():
         if kind == "int":
             p[k] = max(spec[0], min(spec[1], int(p[k])))

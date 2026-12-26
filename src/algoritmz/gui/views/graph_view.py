@@ -71,11 +71,15 @@ class GraphView(AlgoCanvas):
 
     def _edges(self, p: QPainter, model: str) -> None:
         pal = self.pal
-        weighted = model in ("dijkstra", "mst")
-        reject = self.frame.phase == "ms_reject"
+        weighted = model in ("dijkstra", "mst", "bellman", "floyd", "prim")
+        reject = self.frame.phase in ("ms_reject", "be_cycle")
+        pairs = {(e[0], e[1]) for e in self.g["edges"]}
         for u, v, w in self.g["edges"]:
             a, b = self.pos[u], self.pos[v]
             ang = math.atan2(b.y() - a.y(), b.x() - a.x())
+            off = 9.0 if self.g["directed"] and (v, u) in pairs else 0.0
+            ox, oy = -math.sin(ang) * off, math.cos(ang) * off
+            a, b = QPointF(a.x() + ox, a.y() + oy), QPointF(b.x() + ox, b.y() + oy)
             pa = QPointF(a.x() + R * math.cos(ang), a.y() + R * math.sin(ang))
             pb = QPointF(b.x() - (R + 3) * math.cos(ang), b.y() - (R + 3) * math.sin(ang))
             on = self._edge_on(u, v)
@@ -104,11 +108,12 @@ class GraphView(AlgoCanvas):
             from PySide6.QtGui import QPainterPathStroker
             sk = QPainterPathStroker()
             sk.setWidth(14)
-            concept = {"mst": "union_find", "dijkstra": "relaxation", "topo": "dag"}.get(model, "graph")
+            concept = {"mst": "union_find", "dijkstra": "relaxation", "topo": "dag", "bellman": "relaxation",
+                       "floyd": "floyd_idea", "prim": "cut_property"}.get(model, "graph")
             self.hit(sk.createStroke(st), f"edge:{u}:{v}", concept)
             if weighted:
-                m = QPointF((a.x() + b.x()) / 2, (a.y() + b.y()) / 2)
-                r = QRectF(m.x() - 15, m.y() - 12, 30, 24)
+                m = QPointF((a.x() + b.x()) / 2 + ox * 1.6, (a.y() + b.y()) / 2 + oy * 1.6)
+                r = QRectF(m.x() - 16, m.y() - 12, 32, 24)
                 fill = col if (on or path or tree) else pal.surface
                 p.setPen(QPen(pal.line2 if fill == pal.surface else fill, 1))
                 p.setBrush(fill)
@@ -140,7 +145,7 @@ class GraphView(AlgoCanvas):
                 fill, border, fg = self.mix(pal.surface2, k, 0.55), k, pal.text
             elif u in done:
                 fill, border, fg = self.mix(pal.surface2, pal.i, 0.8), pal.i, self.ink_on(pal.i)
-            elif u in front or (model == "dijkstra" and u in seen):
+            elif u in front or (model in ("dijkstra", "bellman", "prim") and u in seen):
                 fill, border = self.mix(pal.surface2, pal.o, 0.22), pal.o
             if u in path:
                 border = pal.accent
@@ -156,10 +161,10 @@ class GraphView(AlgoCanvas):
             self.hit(rect, f"node:{u}", "graph")
             self.hover_ring(p, rect.adjusted(-5, -5, 5, 5), f"node:{u}", 30)
             badge = None
-            if model in ("dijkstra", "bfs") and u in dist:
+            if model in ("dijkstra", "bfs", "bellman", "prim") and u in dist:
                 d = dist[u]
                 badge = ("∞" if d is None else str(d))
-            elif model == "dijkstra":
+            elif model in ("dijkstra", "bellman", "prim"):
                 badge = "∞"
             elif model == "topo" and u in indeg:
                 badge = f"in {indeg[u]}"
@@ -206,6 +211,24 @@ class GraphView(AlgoCanvas):
             y = self._chips_box(p, y, self.tx("ds_tree"), [f"{a}{b}" for a, b in tree], "spanning_tree", fill=pal.i)
             rest = [s.replace(":", " · ") for s in (self.val("frontier") or [])]
             self._chips_box(p, y, self.tx("ds_edges_left"), rest, "greedy_choice", front=True)
+        elif model == "bellman":
+            n = len(self.g["nodes"])
+            self.stat(p, QRectF(x, y, w / 2 - 5, 68), self.tx("st_round"), f"{self.val('rnd', 0) or 0} / {n - 1}", pal.g,
+                      "stat:round", "bellman_idea")
+            self.stat(p, QRectF(x + w / 2 + 5, y, w / 2 - 5, 68), self.tx("st_edges"), len(self.g["edges"]), pal.muted,
+                      "stat:edges", "relaxation")
+            y += 84
+            self._table(p, y, self.tx("ds_dist"), self.val("dist") or {}, "relaxation", all_nodes=True)
+        elif model == "prim":
+            tree = self.val("tree") or []
+            total = sum(w_ for a, b, w_ in self.g["edges"] for t in tree if {a, b} == set(t))
+            self.stat(p, QRectF(x, y, w / 2 - 5, 68), self.tx("st_edges"), f"{len(tree)} / {len(self.g['nodes']) - 1}",
+                      pal.i, "stat:edges", "spanning_tree")
+            self.stat(p, QRectF(x + w / 2 + 5, y, w / 2 - 5, 68), self.tx("st_weight"), total, pal.accent,
+                      "stat:weight", "greedy_choice")
+            y += 84
+            y = self._table(p, y, self.tx("ds_key"), self.val("dist") or {}, "cut_property", all_nodes=True)
+            self._chips_box(p, y, self.tx("ds_tree"), [f"{a}{b}" for a, b in tree], "spanning_tree", fill=pal.i)
         elif model == "topo":
             y = self._table(p, y, self.tx("ds_indeg"), self.val("indeg") or {}, "in_degree", all_nodes=True)
             y = self._chips_box(p, y, self.tx("ds_queue"), self.val("frontier") or [], "fifo", front=True)
@@ -271,7 +294,8 @@ class GraphView(AlgoCanvas):
             cy = r.y() + 34 + (k // cols) * 50
             d = data.get(u)
             txt = "∞" if d is None else str(d)
-            on = u == cur or (len(e) == 2 and u == e[1] and self.frame.phase in ("dj_relax", "to_dec", "to_ready"))
+            on = u == cur or (len(e) == 2 and u == e[1] and self.frame.phase in ("dj_relax", "to_dec", "to_ready",
+                                                                             "be_relax", "pr_update"))
             done = u in (self.val("done") or [])
             fill = pal.accent if on else (self.mix(pal.surface2, pal.i, 0.35) if done else pal.surface2)
             cell = QRectF(cx, cy, cw, 42)
@@ -285,3 +309,52 @@ class GraphView(AlgoCanvas):
             p.setFont(MF(14, QFont.Weight.DemiBold))
             p.drawText(QRectF(cx, cy + 17, cw, 22), Qt.AlignmentFlag.AlignCenter, txt)
         return y + h + 14
+
+
+class FloydView(GraphView):
+    """Floyd–Warshall: the graph on the left, the distance matrix D on the right."""
+
+    def _panel(self, p: QPainter, model: str) -> None:
+        pal = self.pal
+        nodes = self.g["nodes"]
+        n = len(nodes)
+        M = self.val("matrix") or []
+        k = self.val("k", -1)
+        cell = self.val("cell")
+        src = [tuple(x) for x in (self.val("src") or [])]
+        cs = min(50.0, (PANEL_W - 20) / (n + 1))
+        r = QRectF(PANEL_X, 96, PANEL_W, cs * (n + 1) + 54)
+        self.panel(p, r, self.tx("ds_matrix") + (f"   ·   k = {nodes[k]}" if k >= 0 else ""), "panel:matrix", "floyd_idea")
+        x0, y0 = r.x() + 12, r.y() + 36
+        for j, u in enumerate(nodes):
+            self.caption(p, QRectF(x0 + (j + 1) * cs, y0, cs, cs * 0.7), u, 12, pal.accent if j == k else pal.muted, mono=True)
+            self.caption(p, QRectF(x0, y0 + (j + 1) * cs - cs * 0.15, cs * 0.8, cs), u, 12, pal.accent if j == k else pal.muted,
+                         mono=True)
+        for i in range(n):
+            for j in range(n):
+                v = M[i][j] if M else None
+                rc = QRectF(x0 + (j + 1) * cs + 2, y0 + (i + 1) * cs - cs * 0.15 + 2, cs - 4, cs - 4)
+                fill, fg = pal.surface2, pal.text
+                if i == k or j == k:
+                    fill = self.mix(pal.surface2, pal.g, 0.25)
+                if (i, j) in src:
+                    fill = self.mix(pal.surface2, pal.o, 0.45)
+                if cell is not None and (i, j) == tuple(cell):
+                    fill, fg = pal.accent, self.ink_on(pal.accent)
+                if v is None:
+                    fg = pal.faint if fg == pal.text else fg
+                p.setPen(QPen(pal.line, 1))
+                p.setBrush(fill)
+                p.drawRoundedRect(rc, 6, 6)
+                p.setPen(fg)
+                p.setFont(MF(min(13.0, cs * 0.3), QFont.Weight.DemiBold))
+                p.drawText(rc, Qt.AlignmentFlag.AlignCenter, "∞" if v is None else str(v))
+                self.hit(rc, f"cell:{i}:{j}", "floyd_idea")
+        r2 = QRectF(PANEL_X, r.bottom() + 14, PANEL_W, 96)
+        self.panel(p, r2, self.tx("ds_rule"), "panel:rule", "floyd_idea")
+        self.caption(p, r2.adjusted(16, 28, -16, -10), "D[i][j] = min(D[i][j],\n  D[i][k] + D[k][j])", 12.5, pal.text,
+                     Qt.AlignmentFlag.AlignLeft | Qt.AlignmentFlag.AlignVCenter, mono=True)
+
+    def _head(self, p: QPainter, model: str) -> None:
+        self.legend(p, 60, 36, [(self.role("cur"), "k"), (self.role("cmp"), self.tx("lg_via")),
+                                (self.role("swap"), self.tx("lg_updated"))])

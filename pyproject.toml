@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "algoritmz"
-version = "0.0.1"
-description = "Learn algorithms by watching them run: 26 step-by-step lessons on sorting, searching, data structures, graphs, dynamic programming, recursion and backtracking, with play, pause and scrub."
+version = "0.0.2"
+description = "Learn algorithms by watching them run: 42 step-by-step lessons on sorting, searching, data structures, graphs, dynamic programming, recursion and backtracking, string search, numbers and geometry, with play, pause and scrub."
 readme = "README.md"
 requires-python = ">=3.10"
 license = { text = "MIT" }
@@ -38,6 +38,7 @@ where = ["src"]
 
 [tool.setuptools.package-data]
 "algoritmz.assets" = ["icon.png", "fonts/*.ttf", "fonts/*.txt"]
+"algoritmz.core" = ["locales.tsv"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

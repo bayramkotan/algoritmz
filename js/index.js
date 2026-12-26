@@ -1,4 +1,4 @@
-// algoritmz for JavaScript: the same 26 algorithm runs as the Python desktop app.
+// algoritmz for JavaScript: the same 42 algorithm runs as the Python desktop app.
 // Every function returns the same result as the desktop lesson (counts of comparisons and
 // swaps, visit orders, tables, paths), so the three packages can be checked against each
 // other with tests/golden.json. Random inputs come from the same tiny generator (mulberry32).
@@ -11,12 +11,14 @@ const pkg = JSON.parse(readFileSync(join(here, "..", "package.json"), "utf8"));
 export const version = pkg.version;
 
 export const CHAPTERS = [
-  ["sort", ["bubble", "selection", "insertion", "merge", "quick", "heap", "radix"]],
+  ["sort", ["bubble", "selection", "insertion", "shell", "merge", "quick", "heap", "counting", "radix"]],
   ["search", ["linear", "binary"]],
-  ["ds", ["stackqueue", "linkedlist", "bst", "hashtable"]],
-  ["graph", ["bfs", "dfs", "dijkstra", "astar", "mst", "topo"]],
-  ["dp", ["fib", "knapsack", "lcs", "editdist"]],
-  ["rec", ["hanoi", "nqueens", "kmp"]],
+  ["ds", ["stackqueue", "linkedlist", "bst", "avl", "trie", "hashtable", "unionfind"]],
+  ["graph", ["bfs", "dfs", "dijkstra", "bellman", "floyd", "astar", "mst", "prim", "topo"]],
+  ["dp", ["fib", "coins", "lis", "knapsack", "lcs", "editdist", "matrixchain"]],
+  ["rec", ["hanoi", "nqueens", "sudoku"]],
+  ["str", ["kmp", "rabinkarp", "boyermoore"]],
+  ["math", ["sieve", "hull"]],
 ];
 export const TOPICS = CHAPTERS.flatMap(([, keys]) => keys);
 
@@ -612,9 +614,418 @@ export function kmp({ text = "ABABDABACDABABCABAB", pattern = "ABABCABAB" } = {}
   return { lps, found, cmp };
 }
 
+// ------------------------------------------------------------------ v0.0.2: sixteen more algorithms
+export function shell(o = {}) {
+  const a = makeArray({ size: 12, ...o }), n = a.length;
+  let cmp = 0, swp = 0;
+  for (let gap = Math.floor(n / 2); gap > 0; gap = Math.floor(gap / 2)) {
+    for (let i = gap; i < n; i++) {
+      for (let j = i; j >= gap; j -= gap) {
+        cmp++;
+        if (!(a[j - gap] > a[j])) break;
+        [a[j - gap], a[j]] = [a[j], a[j - gap]];
+        swp++;
+      }
+    }
+  }
+  return { final: a, cmp, swp };
+}
+
+export function makeSmallArray({ size = 10, seed = 7, array = "", order = "random" } = {}) {
+  if (array && String(array).trim()) {
+    const a = parseArray(array);
+    if (Math.max(...a) - Math.min(...a) > 20) throw new Error("arr_span");
+    return a;
+  }
+  const n = Math.max(2, Math.min(20, size | 0));
+  const r = new Rng(seed);
+  const a = Array.from({ length: n }, () => r.below(10));
+  if (order === "sorted") a.sort((p, q) => p - q);
+  else if (order === "reversed") a.sort((p, q) => q - p);
+  return a;
+}
+
+export function counting(o = {}) {
+  const a = makeSmallArray(o), n = a.length;
+  const lo = Math.min(...a), k = Math.max(...a) - lo + 1;
+  const c = Array(k).fill(0), out = Array(n).fill(null);
+  let swp = 0;
+  for (const v of a) { c[v - lo]++; swp++; }
+  for (let j = 1; j < k; j++) c[j] += c[j - 1];
+  for (let i = n - 1; i >= 0; i--) { c[a[i] - lo]--; out[c[a[i] - lo]] = a[i]; swp++; }
+  return { final: out, cmp: 0, swp };
+}
+
+export function avl({ size = 9, seed = 5, array = "", order = "sorted" } = {}) {
+  let keys;
+  if (array && String(array).trim()) keys = [...new Set(parseArray(array))];
+  else {
+    keys = distinctKeys(Math.max(2, Math.min(15, size | 0)), seed);
+    if (order === "sorted") keys.sort((p, q) => p - q);
+  }
+  const T = new Map();
+  let root = null, rot = 0;
+  const h = (x) => (x === null ? 0 : T.get(x).h);
+  const fix = (x) => { T.get(x).h = 1 + Math.max(h(T.get(x).l), h(T.get(x).r)); };
+  const bf = (x) => h(T.get(x).l) - h(T.get(x).r);
+  const rotR = (y) => { const x = T.get(y).l; T.get(y).l = T.get(x).r; T.get(x).r = y; fix(y); fix(x); return x; };
+  const rotL = (x) => { const y = T.get(x).r; T.get(x).r = T.get(y).l; T.get(y).l = x; fix(x); fix(y); return y; };
+  const relink = (p, old, nw) => {
+    if (p === null) root = nw;
+    else if (T.get(p).l === old) T.get(p).l = nw;
+    else T.get(p).r = nw;
+  };
+  for (const key of keys) {
+    const path = [];
+    let c = root;
+    while (c !== null) { path.push(c); c = key < c ? T.get(c).l : T.get(c).r; }
+    T.set(key, { l: null, r: null, h: 1 });
+    if (!path.length) root = key;
+    else if (key < path[path.length - 1]) T.get(path[path.length - 1]).l = key;
+    else T.get(path[path.length - 1]).r = key;
+    for (let d = path.length - 1; d >= 0; d--) {
+      const x = path[d], parent = d > 0 ? path[d - 1] : null;
+      fix(x);
+      const b = bf(x);
+      if (Math.abs(b) <= 1) continue;
+      rot++;
+      let top;
+      if (b > 1 && key < T.get(x).l) top = rotR(x);
+      else if (b < -1 && key > T.get(x).r) top = rotL(x);
+      else if (b > 1) { T.get(x).l = rotL(T.get(x).l); top = rotR(x); }
+      else { T.get(x).r = rotR(T.get(x).r); top = rotL(x); }
+      relink(parent, x, top);
+      break;
+    }
+  }
+  const ino = [];
+  const walk = (x) => { if (x === null) return; walk(T.get(x).l); ino.push(x); walk(T.get(x).r); };
+  walk(root);
+  return { inorder: ino, height: h(root), root, rotations: rot };
+}
+
+export function parseWords(text, def) {
+  const words = String(text || def).replace(/;/g, ",").split(",").map((w) => w.trim().toLowerCase()).filter(Boolean);
+  if (!words.length || words.some((w) => [...w].length > 12 || !/^\p{L}+$/u.test(w))) throw new Error("words_bad");
+  return words.slice(0, 12);
+}
+
+export function trie({ words = "", find = "" } = {}) {
+  const ws = parseWords(words, "car, cat, cart, care, dog, do, dot");
+  const qs = parseWords(find, "cat, ca, cow, dot");
+  const nodes = [{ kids: new Map(), end: false }];
+  for (const w of ws) {
+    let c = 0;
+    for (const ch of w) {
+      if (!nodes[c].kids.has(ch)) { nodes.push({ kids: new Map(), end: false }); nodes[c].kids.set(ch, nodes.length - 1); }
+      c = nodes[c].kids.get(ch);
+    }
+    nodes[c].end = true;
+  }
+  const results = qs.map((q) => {
+    let c = 0;
+    for (const ch of q) {
+      if (!nodes[c].kids.has(ch)) return "none";
+      c = nodes[c].kids.get(ch);
+    }
+    return nodes[c].end ? "word" : "prefix";
+  });
+  return { nodes: nodes.length - 1, results };
+}
+
+const UF_WORDS = { union: "union", "birleştir": "union", birlestir: "union", find: "find", bul: "find" };
+
+export function parseUf(text, n) {
+  const out = [];
+  for (const chunk of String(text || "union 0 1, union 2 3, union 1 3, find 3, union 4 5, union 6 7, union 5 7, find 7, union 3 7, find 6")
+    .replace(/;/g, ",").split(",")) {
+    const words = chunk.trim().toLowerCase().split(/\s+/).filter(Boolean);
+    if (!words.length) continue;
+    const op = UF_WORDS[words[0]];
+    const nums = words.slice(1).map((w) => (/^[+-]?\d+$/.test(w) ? parseInt(w, 10) : NaN));
+    if (nums.some((v) => Number.isNaN(v))) throw new Error("ops_bad");
+    if (!op || nums.length !== (op === "union" ? 2 : 1) || nums.some((v) => v < 0 || v >= n)) throw new Error("ops_bad");
+    out.push([op, ...nums]);
+  }
+  if (!out.length) throw new Error("ops_bad");
+  return out.slice(0, 20);
+}
+
+export function unionfind({ n = 8, ops = "" } = {}) {
+  n = Math.max(2, Math.min(12, n | 0));
+  const seq = parseUf(ops, n);
+  const parent = Array.from({ length: n }, (_, i) => i), rank = Array(n).fill(0), finds = [];
+  const find = (x) => {
+    const path = [x];
+    while (parent[path[path.length - 1]] !== path[path.length - 1]) path.push(parent[path[path.length - 1]]);
+    const r = path[path.length - 1];
+    for (const v of path.slice(0, -1)) parent[v] = r;
+    return r;
+  };
+  for (const op of seq) {
+    if (op[0] === "find") { finds.push(find(op[1])); continue; }
+    let ra = find(op[1]), rb = find(op[2]);
+    if (ra === rb) continue;
+    if (rank[ra] < rank[rb]) [ra, rb] = [rb, ra];
+    parent[rb] = ra;
+    if (rank[ra] === rank[rb]) rank[ra]++;
+  }
+  return { parent, sets: parent.filter((p, i) => p === i).length, finds };
+}
+
+export const WDIGRAPHS = {
+  neg: [["S", "A", 6], ["S", "B", 7], ["A", "C", 5], ["A", "D", -4], ["A", "B", 8], ["B", "C", -3], ["B", "D", 9],
+        ["C", "A", -2], ["D", "E", 7], ["C", "E", 3], ["D", "S", 2]],
+  negcycle: [["S", "A", 4], ["S", "B", 5], ["A", "C", 2], ["C", "B", -6], ["B", "A", 3], ["C", "D", 1]],
+  five: [["A", "B", 3], ["A", "C", 8], ["A", "E", -4], ["B", "D", 1], ["B", "E", 7], ["C", "B", 4], ["D", "A", 2],
+         ["D", "C", -5], ["E", "D", 6]],
+};
+const INF = 1e9;
+
+function wdigraph(name) {
+  const edges = WDIGRAPHS[name] || null;
+  if (!edges) return graph(name, true);
+  const nodes = [...new Set(edges.flatMap(([u, v]) => [u, v]))].sort(byStr);
+  return { nodes, edges };
+}
+
+export function bellman({ graph: name = "neg", start = "S" } = {}) {
+  const g = wdigraph(name), s = g.nodes.includes(start) ? start : g.nodes[0];
+  const edges = [...g.edges].sort((p, q) => byStr(p[0], q[0]) || byStr(p[1], q[1]));
+  const dist = Object.fromEntries(g.nodes.map((u) => [u, INF]));
+  dist[s] = 0;
+  let rounds = 0;
+  for (let r = 1; r < g.nodes.length; r++) {
+    rounds = r;
+    let changed = false;
+    for (const [u, v, w] of edges) {
+      if (dist[u] >= INF) continue;
+      if (dist[u] + w < dist[v]) { dist[v] = dist[u] + w; changed = true; }
+    }
+    if (!changed) break;
+  }
+  const bad = edges.some(([u, v, w]) => dist[u] < INF && dist[u] + w < dist[v]);
+  const show = Object.fromEntries(g.nodes.map((u) => [u, dist[u] < INF ? dist[u] : null]));
+  return { dist: show, neg_cycle: bad, rounds };
+}
+
+export function floyd({ graph: name = "five" } = {}) {
+  const g = wdigraph(name), n = g.nodes.length, ix = Object.fromEntries(g.nodes.map((u, i) => [u, i]));
+  const D = Array.from({ length: n }, (_, i) => Array.from({ length: n }, (_, j) => (i === j ? 0 : INF)));
+  for (const [u, v, w] of g.edges) D[ix[u]][ix[v]] = Math.min(D[ix[u]][ix[v]], w);
+  for (let k = 0; k < n; k++)
+    for (let i = 0; i < n; i++)
+      for (let j = 0; j < n; j++) {
+        if (i === j || i === k || j === k || D[i][k] >= INF || D[k][j] >= INF) continue;
+        if (D[i][k] + D[k][j] < D[i][j]) D[i][j] = D[i][k] + D[k][j];
+      }
+  return { dist: D.map((row) => row.map((x) => (x >= INF ? null : x))) };
+}
+
+export function prim({ graph: name = "city", start = "A" } = {}) {
+  const g = graph(name), s = g.nodes.includes(start) ? start : g.nodes[0];
+  const key = Object.fromEntries(g.nodes.map((u) => [u, INF])), par = {}, intree = new Set(), tree = [];
+  key[s] = 0;
+  let total = 0;
+  for (;;) {
+    const cand = g.nodes.filter((u) => !intree.has(u) && key[u] < INF);
+    if (!cand.length) break;
+    const u = cand.reduce((b, x) => (key[x] < key[b] || (key[x] === key[b] && x < b) ? x : b));
+    intree.add(u);
+    total += key[u];
+    if (par[u] !== undefined) tree.push([par[u], u]);
+    for (const [v, w] of g.adj[u]) {
+      if (intree.has(v)) continue;
+      if (w < key[v]) { key[v] = w; par[v] = u; }
+    }
+  }
+  return { tree, total };
+}
+
+export const COINS = { tricky: [1, 3, 4], euro: [1, 2, 5, 10], odd: [2, 5], lira: [1, 5, 10, 25] };
+
+export function coins({ coins: set = "tricky", amount = 6 } = {}) {
+  const cs = COINS[set] || COINS.tricky, A = Math.max(1, Math.min(30, amount | 0));
+  const T = [0], use = [null];
+  for (let x = 1; x <= A; x++) {
+    let best = INF;
+    for (const c of cs) {
+      if (c > x) continue;
+      const cand = T[x - c] >= INF ? INF : T[x - c] + 1;
+      if (cand < best) { best = cand; use[x] = c; }
+    }
+    T[x] = best;
+  }
+  const pick = [];
+  if (T[A] < INF) for (let x = A; x > 0; x -= use[x]) pick.push(use[x]);
+  let g = 0, rest = A;
+  for (const c of [...cs].sort((p, q) => q - p)) { g += Math.floor(rest / c); rest %= c; }
+  return { min: T[A] < INF ? T[A] : -1, use: pick.sort((p, q) => q - p), greedy: rest === 0 ? g : -1 };
+}
+
+export function lis({ size = 10, seed = 7, array = "" } = {}) {
+  const a = makeArray({ size, seed, array, order: "random" }), n = a.length;
+  const L = Array(n).fill(1), P = Array(n).fill(-1);
+  for (let i = 0; i < n; i++)
+    for (let j = 0; j < i; j++)
+      if (a[j] < a[i] && L[j] + 1 > L[i]) { L[i] = L[j] + 1; P[i] = j; }
+  let best = 0;
+  for (let k = 1; k < n; k++) if (L[k] > L[best]) best = k;
+  const seq = [];
+  for (let k = best; k !== -1; k = P[k]) seq.unshift(a[k]);
+  return { length: L[best], seq };
+}
+
+export const CHAINS = { four: [10, 30, 5, 60, 10], five: [40, 20, 30, 10, 30, 15], clrs: [30, 35, 15, 5, 10, 20, 25] };
+
+export function matrixchain({ dims = "four" } = {}) {
+  const d = CHAINS[dims] || CHAINS.four, n = d.length - 1;
+  const M = Array.from({ length: n }, () => Array(n).fill(0)), S = Array.from({ length: n }, () => Array(n).fill(0));
+  for (let len = 2; len <= n; len++)
+    for (let i = 0; i + len - 1 < n; i++) {
+      const j = i + len - 1;
+      let best = null;
+      for (let k = i; k < j; k++) {
+        const cost = M[i][k] + M[k + 1][j] + d[i] * d[k + 1] * d[j + 1];
+        if (best === null || cost < best) { best = cost; M[i][j] = cost; S[i][j] = k; }
+      }
+    }
+  const paren = (i, j) => (i === j ? `A${i + 1}` : `(${paren(i, S[i][j])}${paren(S[i][j] + 1, j)})`);
+  return { cost: M[0][n - 1], order: paren(0, n - 1) };
+}
+
+export const PUZZLES = {
+  mini: [".....412.2.44..1", 4, [2, 2]],
+  six: ["..3.5.4..1.3......56...13..6.564..1.", 6, [2, 3]],
+  classic: [".34.7.912.7...534....342..7..9.6...34268537.17.3.2..56.61537...28741..3.3452.....", 9, [3, 3]],
+};
+
+export function sudoku({ puzzle = "mini" } = {}) {
+  const [text, n, [bh, bw]] = PUZZLES[puzzle] || PUZZLES.mini;
+  const g = Array.from({ length: n }, (_, r) => [...text.slice(r * n, (r + 1) * n)].map((ch) => (ch === "." ? 0 : +ch)));
+  const empties = [];
+  for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) if (g[r][c] === 0) empties.push([r, c]);
+  let tries = 0, backs = 0;
+  const clash = (r, c, v) => {
+    for (let k = 0; k < n; k++) if (g[r][k] === v || g[k][c] === v) return true;
+    const r0 = Math.floor(r / bh) * bh, c0 = Math.floor(c / bw) * bw;
+    for (let rr = r0; rr < r0 + bh; rr++) for (let cc = c0; cc < c0 + bw; cc++) if (g[rr][cc] === v) return true;
+    return false;
+  };
+  const solve = (idx) => {
+    if (idx === empties.length) return true;
+    const [r, c] = empties[idx];
+    for (let v = 1; v <= n; v++) {
+      tries++;
+      if (clash(r, c, v)) continue;
+      g[r][c] = v;
+      if (solve(idx + 1)) return true;
+      g[r][c] = 0;
+      backs++;
+    }
+    return false;
+  };
+  solve(0);
+  return { grid: g, tries, backs };
+}
+
+function textOf(text, def, limit = 30) {
+  const t = [...String(text ?? "")].filter((ch) => !/\s/.test(ch)).slice(0, limit);
+  return t.length ? t : [...def];
+}
+
+export function rabinkarp({ text = "2359023141526739921", pattern = "31415", q = 13 } = {}) {
+  const T = textOf(text, "2359023141526739921"), P = textOf(pattern, "31415", 12);
+  q = q | 0;
+  const digits = T.every((ch) => /[0-9]/.test(ch)) && P.every((ch) => /[0-9]/.test(ch));
+  const d = digits ? 10 : 256;
+  const code = (ch) => (digits ? +ch : ch.codePointAt(0) % 256);
+  const mod = (x) => ((x % q) + q) % q;
+  const n = T.length, m = P.length;
+  if (m > n) return { found: [], hits: 0, spurious: 0 };
+  let h = 1 % q;
+  for (let k = 0; k < m - 1; k++) h = (h * d) % q;
+  let ph = 0, th = 0;
+  for (let k = 0; k < m; k++) { ph = (d * ph + code(P[k])) % q; th = (d * th + code(T[k])) % q; }
+  const found = [];
+  let hits = 0, spurious = 0;
+  for (let s = 0; s <= n - m; s++) {
+    if (th === ph) {
+      hits++;
+      let ok = true;
+      for (let k = 0; k < m; k++) if (T[s + k] !== P[k]) { ok = false; break; }
+      if (ok) found.push(s); else spurious++;
+    }
+    if (s < n - m) th = mod(d * (th - code(T[s]) * h) + code(T[s + m]));
+  }
+  return { found, hits, spurious };
+}
+
+export function boyermoore({ text = "HEREISASIMPLEEXAMPLE", pattern = "EXAMPLE" } = {}) {
+  const T = textOf(text, "HEREISASIMPLEEXAMPLE"), P = textOf(pattern, "EXAMPLE", 12), n = T.length, m = P.length;
+  const last = new Map();
+  P.forEach((ch, k) => last.set(ch, k));
+  const lastOf = (ch) => (last.has(ch) ? last.get(ch) : -1);
+  let s = 0, cmp = 0, shifts = 0;
+  const found = [];
+  while (s <= n - m) {
+    let j = m - 1;
+    while (j >= 0) { cmp++; if (P[j] !== T[s + j]) break; j--; }
+    let jump;
+    if (j < 0) { found.push(s); jump = s + m < n ? m - lastOf(T[s + m]) : 1; }
+    else jump = Math.max(1, j - lastOf(T[s + j]));
+    s += jump;
+    shifts++;
+  }
+  return { found, cmp, shifts };
+}
+
+export function sieve({ n = 60 } = {}) {
+  n = Math.max(10, Math.min(120, n | 0));
+  const st = Array(n + 1).fill(null);
+  st[0] = st[1] = false;
+  let crossed = 0;
+  for (let p = 2; p * p <= n; p++) {
+    if (st[p] === false) continue;
+    st[p] = true;
+    for (let m = p * p; m <= n; m += p) if (st[m] !== false) { st[m] = false; crossed++; }
+  }
+  const primes = [];
+  for (let k = 2; k <= n; k++) if (st[k] !== false) primes.push(k);
+  return { primes, crossed };
+}
+
+export function makePoints(count = 12, seed = 4) {
+  const r = new Rng(seed), pts = [];
+  let guard = 0;
+  while (pts.length < count && guard < 10000) {
+    guard++;
+    const p = [5 + r.below(91), 5 + r.below(91)];
+    if (!pts.some((q) => q[0] === p[0] && q[1] === p[1])) pts.push(p);
+  }
+  return pts;
+}
+
+export function hull({ count = 12, seed = 4 } = {}) {
+  const pts = makePoints(Math.max(3, Math.min(24, count | 0)), seed).sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+  const cross = (o, a, b) => (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]);
+  let pops = 0;
+  const chain = (seq) => {
+    const st = [];
+    for (const p of seq) {
+      while (st.length >= 2 && cross(st[st.length - 2], st[st.length - 1], p) <= 0) { st.pop(); pops++; }
+      st.push(p);
+    }
+    return st;
+  };
+  const lower = chain(pts), upper = chain([...pts].reverse());
+  return { hull: [...lower.slice(0, -1), ...upper.slice(0, -1)], pops };
+}
+
 export const RUN = { bubble, selection, insertion, merge, quick, heap, radix, linear, binary, stackqueue, linkedlist,
                      bst, hashtable, bfs, dfs, dijkstra, astar, mst, topo, fib, knapsack, lcs, editdist, hanoi,
-                     nqueens, kmp };
+                     nqueens, kmp, shell, counting, avl, trie, unionfind, bellman, floyd, prim, coins, lis,
+                     matrixchain, sudoku, rabinkarp, boyermoore, sieve, hull };
 
 export function run(topic, params = {}) {
   const fn = RUN[topic];
